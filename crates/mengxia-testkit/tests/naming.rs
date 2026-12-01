@@ -56,6 +56,12 @@ fn repository_candidate_inventory_has_no_environment_or_generated_files() {
         forbidden.is_empty(),
         "unintended generated/environment files: {forbidden:?}"
     );
+    for private in [".yunxia/state.json", "docs/.yunxia/answers.json"] {
+        assert!(
+            is_unintended(private),
+            "private state must be rejected even if force-added"
+        );
+    }
 }
 
 #[test]
@@ -74,6 +80,16 @@ fn repository_candidate_inventory_uses_only_approved_project_paths() {
     for allowed in [
         "Cargo.toml",
         "README.md",
+        "LICENSE.md",
+        "PROJECT-RIGHTS.md",
+        "THIRD-PARTY.md",
+        "THIRD-PARTY-NOTICES.md",
+        "DEPENDENCY-LICENSES.md",
+        "licenses/dependencies/manifest.json",
+        "licenses/dependencies/rustix-1.1.6/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "licenses/dependencies/r-efi-6.0.0/AUTHORS",
+        "licenses/dependencies/regex-syntax-0.8.11/src/unicode_tables/LICENSE-UNICODE",
+        "licenses/dependencies/petgraph-0.8.3/assets/images/LICENSE.md",
         "docs/spec/example.md",
         "crates/example/src/lib.rs",
         "third_party/libsqlite3-sys-0.38.2/sqlite3/sqlite3.c",
@@ -88,6 +104,16 @@ fn repository_candidate_inventory_uses_only_approved_project_paths() {
         "downloads/archive.zip",
         "third_party/another-crate/src/lib.rs",
         "third_party/libsqlite3-sys-0.38.3/src/lib.rs",
+        "licenses/private/notes.txt",
+        "licenses/dependencies/secret.json",
+        "licenses/dependencies/tool-1.0.0/src/main.rs",
+        "licenses/dependencies/tool-1.0.0/LICENSE.sh",
+        "licenses/dependencies/tool-1.0.0/bin/LICENSE",
+        "licenses/dependencies/tool-1.0.0/../LICENSE",
+        "licenses/dependencies/../LICENSE",
+        "licenses/dependencies//LICENSE",
+        "licenses/dependencies/.yunxia/LICENSE",
+        ".yunxia/state.json",
     ] {
         assert!(
             !is_approved_project_path(rejected),
@@ -121,6 +147,7 @@ fn ignore_rules_cover_common_generated_environment_and_editor_files() {
         "node_modules/tool/index.js",
         ".venv/bin/python",
         "__pycache__/tool.cpython-398.pyc",
+        ".yunxia/state.json",
     ];
     for ignored_path in paths {
         let output = Command::new("git")
@@ -173,6 +200,7 @@ fn is_unintended(path: &str) -> bool {
         ".venv",
         "venv",
         "__pycache__",
+        ".yunxia",
         ".pytest_cache",
         ".mypy_cache",
         ".ruff_cache",
@@ -224,6 +252,43 @@ fn repository_candidate_inventory(root: &Path) -> String {
 }
 
 fn is_approved_project_path(path: &str) -> bool {
+    if let Some(notice) = path.strip_prefix("licenses/dependencies/") {
+        if notice == "manifest.json" {
+            return true;
+        }
+        let Some((package, file)) = notice.split_once('/') else {
+            return false;
+        };
+        return !package.is_empty()
+            && !package.starts_with('.')
+            && package != "."
+            && package != ".."
+            && package
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"-_.+".contains(&b))
+            && matches!(
+                file,
+                "LICENSE"
+                    | "LICENSE.md"
+                    | "LICENSE.txt"
+                    | "LICENSE-APACHE"
+                    | "LICENSE-MIT"
+                    | "LICENSE.Apache2"
+                    | "LICENSE.MIT"
+                    | "LICENSE-Apache"
+                    | "LICENSE-Apache-2.0_WITH_LLVM-exception"
+                    | "LICENSE-UNICODE"
+                    | "LICENSE-BSD"
+                    | "COPYRIGHT"
+                    | "COPYING"
+                    | "AUTHORS"
+                    | "UNLICENSE"
+                    | "license-apache-2.0"
+                    | "license-mit"
+                    | "src/unicode_tables/LICENSE-UNICODE"
+                    | "assets/images/LICENSE.md"
+            );
+    }
     if path.starts_with("third_party/libsqlite3-sys-0.38.2/") {
         return true;
     }
@@ -256,6 +321,11 @@ fn is_approved_project_path(path: &str) -> bool {
             | "CHANGELOG.md"
             | "CODE_OF_CONDUCT.md"
             | "CONTRIBUTING.md"
+            | "DEPENDENCY-LICENSES.md"
+            | "LICENSE.md"
+            | "PROJECT-RIGHTS.md"
+            | "THIRD-PARTY.md"
+            | "THIRD-PARTY-NOTICES.md"
             | "Makefile"
             | "README.md"
             | "SECURITY.md"

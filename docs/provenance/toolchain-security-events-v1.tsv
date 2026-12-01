@@ -3,3 +3,4 @@
 # Empty inventory means no recorded event, NOT no vulnerabilities or completed review.
 # State: AFFECTED, UNKNOWN, RESOLVED, NOT_APPLICABLE. No automatic exception state.
 RUSTSEC-2026-0386|cargo-product|RESOLVED|https://github.com/RustSec/advisory-db/blob/main/crates/tokio/RUSTSEC-2026-0386.md|https://github.com/XiaTian-X/MengXia/pull/20|2026-10-30
+RUSTSEC-2026-0486|cargo-product|RESOLVED|https://rustsec.org/advisories/RUSTSEC-2026-0486.html|https://github.com/XiaTian-X/MengXia/pull/21|2026-12-01
