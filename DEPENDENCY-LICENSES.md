@@ -1,6 +1,6 @@
 # Cargo 依赖许可清单
 
-核对日期：2026-12-01。采用 `yunxia` 0.9.8 静态扫描及 Cargo 的 locked/offline metadata 格式 1 解析，未执行项目构建脚本或测试，也未更新依赖版本。
+核对日期：2026-12-01。采用 `yunxia` 0.9.8 静态扫描及 Cargo 的 locked/offline metadata 格式 1 解析，依赖解析本身未执行项目构建脚本。本次另将 rustix 从 1.1.4 更新至修复安全公告的 1.1.6；其余包版本和依赖边保持不变，详见[rustix 修复记录](docs/development/rustix-security-update-2026-12-01.md)。
 
 ## 核对范围
 
@@ -124,7 +124,7 @@
 | `regex-automata 0.4.18` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/regex-automata-0.4.18/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/regex-automata-0.4.18/LICENSE-MIT) |
 | `regex-syntax 0.8.11` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/regex-syntax-0.8.11/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/regex-syntax-0.8.11/LICENSE-MIT) · [src/unicode_tables/LICENSE-UNICODE](licenses/dependencies/regex-syntax-0.8.11/src/unicode_tables/LICENSE-UNICODE) |
 | `rusqlite 0.40.2` | 直接 | macOS | `MIT` | `MIT` | [LICENSE](licenses/dependencies/rusqlite-0.40.2/LICENSE) |
-| `rustix 1.1.4` | 直接 | macOS | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` | `MIT` | [COPYRIGHT](licenses/dependencies/rustix-1.1.4/COPYRIGHT) · [LICENSE-APACHE](licenses/dependencies/rustix-1.1.4/LICENSE-APACHE) · [LICENSE-Apache-2.0_WITH_LLVM-exception](licenses/dependencies/rustix-1.1.4/LICENSE-Apache-2.0_WITH_LLVM-exception) · [LICENSE-MIT](licenses/dependencies/rustix-1.1.4/LICENSE-MIT) |
+| `rustix 1.1.6` | 直接 | macOS | `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT` | `MIT` | [COPYRIGHT](licenses/dependencies/rustix-1.1.6/COPYRIGHT) · [LICENSE-APACHE](licenses/dependencies/rustix-1.1.6/LICENSE-APACHE) · [LICENSE-Apache-2.0_WITH_LLVM-exception](licenses/dependencies/rustix-1.1.6/LICENSE-Apache-2.0_WITH_LLVM-exception) · [LICENSE-MIT](licenses/dependencies/rustix-1.1.6/LICENSE-MIT) |
 | `rustversion 1.0.23` | 传递 | 其他锁定项 | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/rustversion-1.0.23/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/rustversion-1.0.23/LICENSE-MIT) |
 | `scopeguard 1.2.0` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/scopeguard-1.2.0/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/scopeguard-1.2.0/LICENSE-MIT) |
 | `semver 1.0.28` | 直接 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/semver-1.0.28/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/semver-1.0.28/LICENSE-MIT) |

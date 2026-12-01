@@ -75,34 +75,60 @@ pub fn validate_task_011_supply(root: &Path) -> Result<(), String> {
 pub fn validate_task_011_lock_inventory(current: &str, historical: &str) -> Result<(), String> {
     let current = third_party_lock_blocks(current);
     let mut expected = third_party_lock_blocks(historical);
-    // Preserve the immutable TASK-010 evidence. The only later accepted delta is
-    // RUSTSEC-2026-0386: Tokio 1.53.1 -> 1.53.3, with the same dependency edges.
-    // See docs/development/tokio-security-update-2026-10-30.md.
-    let old = expected
-        .iter()
-        .find(|block| block.starts_with("name = \"tokio\"\n"))
-        .ok_or("historical Tokio record missing")?
-        .clone();
-    let old_version = "\nversion = \"1.53.1\"\n";
-    let old_checksum =
-        "\nchecksum = \"202caea871b69668250d242070849eb495be178ed697a3e98aebce5bc81a0bed\"\n";
-    if old.matches(old_version).count() != 1 || old.matches(old_checksum).count() != 1 {
-        return Err("historical Tokio identity changed".to_owned());
-    }
-    let patched = old
-        .replace(old_version, "\nversion = \"1.53.3\"\n")
-        .replace(
-            old_checksum,
-            "\nchecksum = \"ce3335fa71841cda333a58d7615b03901380ecf09d59b3296d21f8bbac0dde4e\"\n",
-        );
-    expected.remove(&old);
-    expected.insert(patched);
+    // Preserve the immutable TASK-010 evidence and all dependency edges. Only
+    // these exact incident-specific security updates are accepted; see the
+    // Tokio and rustix security-update records in docs/development/.
+    replace_security_release(
+        &mut expected,
+        "tokio",
+        "1.53.1",
+        "202caea871b69668250d242070849eb495be178ed697a3e98aebce5bc81a0bed",
+        "1.53.3",
+        "ce3335fa71841cda333a58d7615b03901380ecf09d59b3296d21f8bbac0dde4e",
+    )?;
+    replace_security_release(
+        &mut expected,
+        "rustix",
+        "1.1.4",
+        "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
+        "1.1.6",
+        "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+    )?;
     if current != expected {
         return Err(
-            "third-party inventory differs from TASK-011 plus the exact Tokio security update"
+            "third-party inventory differs from TASK-011 plus the exact security updates"
                 .to_owned(),
         );
     }
+    Ok(())
+}
+
+fn replace_security_release(
+    expected: &mut BTreeSet<String>,
+    name: &str,
+    old_version: &str,
+    old_checksum: &str,
+    new_version: &str,
+    new_checksum: &str,
+) -> Result<(), String> {
+    let old = expected
+        .iter()
+        .find(|block| block.starts_with(&format!("name = \"{name}\"\n")))
+        .ok_or_else(|| format!("historical {name} record missing"))?
+        .clone();
+    let version_line = format!("\nversion = \"{old_version}\"\n");
+    let checksum_line = format!("\nchecksum = \"{old_checksum}\"\n");
+    if old.matches(&version_line).count() != 1 || old.matches(&checksum_line).count() != 1 {
+        return Err(format!("historical {name} identity changed"));
+    }
+    let patched = old
+        .replace(&version_line, &format!("\nversion = \"{new_version}\"\n"))
+        .replace(
+            &checksum_line,
+            &format!("\nchecksum = \"{new_checksum}\"\n"),
+        );
+    expected.remove(&old);
+    expected.insert(patched);
     Ok(())
 }
 

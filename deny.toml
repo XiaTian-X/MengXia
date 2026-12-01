@@ -73,7 +73,7 @@ allow = ["default", "proc-macro"]
 exact = true
 
 [[bans.features]]
-crate = "rustix@1.1.4"
+crate = "rustix@1.1.6"
 allow = ["alloc", "default", "fs", "process", "std"]
 exact = true
 

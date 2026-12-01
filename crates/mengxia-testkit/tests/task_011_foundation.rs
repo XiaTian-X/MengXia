@@ -191,6 +191,19 @@ fn task_011_dependency_delta_adds_no_third_party_inventory() {
         historical.clone(),
         current.replace("version = \"1.53.3\"", "version = \"1.53.4\""),
         current.replace(
+            "name = \"rustix\"\nversion = \"1.1.6\"",
+            "name = \"rustix\"\nversion = \"1.1.4\"",
+        ),
+        current.replace(
+            "name = \"rustix\"\nversion = \"1.1.6\"",
+            "name = \"rustix\"\nversion = \"1.1.7\"",
+        ),
+        current.replace(
+            "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+        ),
+        current.replace(" \"bitflags\",\n \"errno\",", " \"errno\","),
+        current.replace(
             "ce3335fa71841cda333a58d7615b03901380ecf09d59b3296d21f8bbac0dde4e",
             "0000000000000000000000000000000000000000000000000000000000000000",
         ),
@@ -208,6 +221,11 @@ fn task_011_dependency_delta_adds_no_third_party_inventory() {
         assert!(plugin_supply::validate_task_011_lock_inventory(&rejected, &historical).is_err());
     }
     let changed_history = historical.replace("version = \"1.53.1\"", "version = \"1.53.2\"");
+    assert!(plugin_supply::validate_task_011_lock_inventory(&current, &changed_history).is_err());
+    let changed_history = historical.replace(
+        "name = \"rustix\"\nversion = \"1.1.4\"",
+        "name = \"rustix\"\nversion = \"1.1.5\"",
+    );
     assert!(plugin_supply::validate_task_011_lock_inventory(&current, &changed_history).is_err());
 }
 

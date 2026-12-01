@@ -3,8 +3,8 @@
   "reviewed_date": "2026-12-01",
   "scope": "Root workspace locked dependency inventory, including development/build and other-platform packages; not a binary distribution bill of materials.",
   "tool": "yunxia 0.9.8 with Cargo metadata format 1",
-  "cargo_lock_sha256": "dc9ca5f2fc32fcbc1b7a46f3430d64b4860de6d8a4ceba561addb877f48e4b34",
-  "cargo_manifest_sha256": "4d13acf347e60e374efff636cc411af04469fdab02d8c70f66c5fb67f9112edc",
+  "cargo_lock_sha256": "71b949ab998e9f5e24f28fb7b4a2edd3ec83fe910d7da5794f0fbf475937d3dd",
+  "cargo_manifest_sha256": "e94403c8c0c962e0df683fa319027cff287791d0045687ff5287049737d9d249",
   "exports": [
     {
       "arguments": [
@@ -14,7 +14,7 @@
         "--offline",
         "--all-features"
       ],
-      "sha256": "3bf0fe0dc7076cc13684a384e5e043b2fbafe4648221c7fe527842770682a67f",
+      "sha256": "8ccd4990494e76420c89e7abd36104801d20fa5f2e13ad7d137728286897f437",
       "packages": 157,
       "third_party_packages": 139
     },
@@ -28,7 +28,7 @@
         "--filter-platform",
         "aarch64-apple-darwin"
       ],
-      "sha256": "ba2dfa2cb9568fb317d82bcfb549ce499988fffe3873dc9e282a2fc6a8bb862f",
+      "sha256": "b1857624ad44768b151bd86cbc74cdc992266ca8036dbfd846a11ec3c9a26695",
       "packages": 136,
       "third_party_packages": 118
     }
@@ -2469,7 +2469,7 @@
     },
     {
       "name": "rustix",
-      "version": "1.1.4",
+      "version": "1.1.6",
       "declared_license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
       "reviewed_license_choice": "MIT",
       "source_kind": "registry",
@@ -2480,32 +2480,32 @@
       ],
       "notices": [
         {
-          "path": "licenses/dependencies/rustix-1.1.4/COPYRIGHT",
+          "path": "licenses/dependencies/rustix-1.1.6/COPYRIGHT",
           "sha256": "377c2e7c53250cc5905c0b0532d35973392af16ffb9596a41d99d202cf3617c9",
           "source_path": "COPYRIGHT",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/rustix-1.1.4/LICENSE-APACHE",
+          "path": "licenses/dependencies/rustix-1.1.6/LICENSE-APACHE",
           "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
           "source_path": "LICENSE-APACHE",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/rustix-1.1.4/LICENSE-Apache-2.0_WITH_LLVM-exception",
+          "path": "licenses/dependencies/rustix-1.1.6/LICENSE-Apache-2.0_WITH_LLVM-exception",
           "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
           "source_path": "LICENSE-Apache-2.0_WITH_LLVM-exception",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/rustix-1.1.4/LICENSE-MIT",
+          "path": "licenses/dependencies/rustix-1.1.6/LICENSE-MIT",
           "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_path": "LICENSE-MIT",
           "source": "checksum-verified crate archive"
         }
       ],
-      "crate_sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
-      "crate_url": "https://static.crates.io/crates/rustix/rustix-1.1.4.crate"
+      "crate_sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+      "crate_url": "https://static.crates.io/crates/rustix/rustix-1.1.6.crate"
     },
     {
       "name": "rustversion",
