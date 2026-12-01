@@ -1,2 +1,6 @@
 # Preserve the byte-exact, hash-pinned upstream SQLite amalgamation.
 third_party/libsqlite3-sys-0.38.2/sqlite3/sqlite3.c whitespace=-trailing-space
+
+# Preserve fixed license/notice bytes, including upstream CRLF and final blank lines.
+LICENSE.md -text
+licenses/dependencies/** -text whitespace=cr-at-eol,-blank-at-eof

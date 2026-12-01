@@ -47,6 +47,7 @@ junit.xml
 test-results/
 
 # Temporary files and tool caches
+.yunxia/
 tmp/
 temp/
 .cache/
