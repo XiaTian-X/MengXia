@@ -186,9 +186,28 @@ fn task_011_dependency_delta_adds_no_third_party_inventory() {
         root().join("crates/mengxia-testkit/tests/fixtures/task_011/Cargo.task-010.lock"),
     )
     .unwrap();
+    for (name, previous, patched) in [
+        ("pin-project-lite", "0.2.17", "0.2.19"),
+        ("serde", "1.0.229", "1.0.230"),
+        ("serde_core", "1.0.229", "1.0.230"),
+        ("serde_derive", "1.0.229", "1.0.230"),
+        ("serde_json", "1.0.150", "1.0.157"),
+    ] {
+        let record = |version: &str| format!("name = \"{name}\"\nversion = \"{version}\"");
+        let rollback = current.replace(&record(patched), &record(previous));
+        assert_ne!(rollback, current);
+        assert!(plugin_supply::validate_task_011_lock_inventory(&rollback, &historical).is_err());
+        let altered = historical.replace(&record(previous), &record(patched));
+        assert_ne!(altered, historical);
+        assert!(plugin_supply::validate_task_011_lock_inventory(&current, &altered).is_err());
+    }
     // The accepted security patch must not become an arbitrary inventory waiver.
     for rejected in [
         historical.clone(),
+        current.replace(
+            "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+            "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+        ),
         current.replace("version = \"1.53.3\"", "version = \"1.53.4\""),
         current.replace(
             "name = \"rustix\"\nversion = \"1.1.6\"",

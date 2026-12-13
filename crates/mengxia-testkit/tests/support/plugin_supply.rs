@@ -77,7 +77,7 @@ pub fn validate_task_011_lock_inventory(current: &str, historical: &str) -> Resu
     let mut expected = third_party_lock_blocks(historical);
     // Preserve the immutable TASK-010 evidence and all dependency edges. Only
     // these exact incident-specific security updates are accepted; see the
-    // Tokio and rustix security-update records in docs/development/.
+    // security update records in docs/development/.
     replace_security_release(
         &mut expected,
         "tokio",
@@ -93,6 +93,46 @@ pub fn validate_task_011_lock_inventory(current: &str, historical: &str) -> Resu
         "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
         "1.1.6",
         "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+    )?;
+    replace_security_release(
+        &mut expected,
+        "pin-project-lite",
+        "0.2.17",
+        "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+        "0.2.19",
+        "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+    )?;
+    replace_security_release(
+        &mut expected,
+        "serde",
+        "1.0.229",
+        "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        "1.0.230",
+        "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+    )?;
+    replace_security_release(
+        &mut expected,
+        "serde_core",
+        "1.0.229",
+        "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        "1.0.230",
+        "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+    )?;
+    replace_security_release(
+        &mut expected,
+        "serde_derive",
+        "1.0.229",
+        "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        "1.0.230",
+        "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+    )?;
+    replace_security_release(
+        &mut expected,
+        "serde_json",
+        "1.0.150",
+        "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9",
+        "1.0.157",
+        "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
     )?;
     if current != expected {
         return Err(
@@ -143,7 +183,9 @@ fn third_party_lock_blocks(lock: &str) -> BTreeSet<String> {
     lock.split("[[package]]")
         .skip(1)
         .filter(|block| block.lines().any(|line| line.starts_with("source = ")))
-        .map(|block| block.trim().to_owned())
+        // A package without dependencies ends at its checksum. Keep that
+        // final line delimited for the same exact match as every other field.
+        .map(|block| format!("{}\n", block.trim()))
         .collect()
 }
 

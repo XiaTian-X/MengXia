@@ -35,7 +35,7 @@ README 页首展示的“梦夏 Mèng Xià”图标单独适用 **《允夏品�
 
 Cargo 依赖、GitHub Actions、开发工具，以及文档链接到的第三方资料，仍依其各自许可和声明处理。`Cargo.toml`、`Cargo.lock` 或工作流中列出依赖，不表示对依赖本体重新授权。
 
-2026-12-01 使用 `yunxia` 0.9.8 与 Cargo locked/offline metadata 核对了根工作区的 **139 个第三方包**；其中 **118 个**出现在 arm64 macOS、全部 feature 的工作区解析图中，包含开发和构建依赖。逐包版本、原许可表达式、核对分支和来源见 [Cargo 依赖许可清单](DEPENDENCY-LICENSES.md)，随包及补证的许可和声明保存在 [licenses/dependencies](licenses/dependencies)。这些副本保留原许可，不纳入项目允夏宽松许可。
+2026-12-13 使用 `yunxia` 0.10.0 与 Cargo locked/offline metadata 核对了根工作区的 **139 个第三方包**；其中 **118 个**出现在 arm64 macOS、全部 feature 的工作区解析图中，包含开发和构建依赖。逐包版本、原许可表达式、核对分支和来源见 [Cargo 依赖许可清单](DEPENDENCY-LICENSES.md)，随包及补证的许可和声明保存在 [licenses/dependencies](licenses/dependencies)。这些副本保留原许可，不纳入项目允夏宽松许可。
 
 除 crate 清单的许可字段外，还保留了 `unicode-ident` 和 `regex-syntax` 的 Unicode 声明，以及 `petgraph` 中仅适用于 Graphosaurus 图像的 CC BY-SA 声明。图像未复制到本项目；图像许可不扩大为整个 crate 的代码许可。四个未随 crate 附许可全文的包已按其记录的精确上游提交补入 MIT 原文。
 

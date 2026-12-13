@@ -35,12 +35,12 @@
 | .github/workflows/ci.yml | 18250af06cd28444a466f315cfe2117943f8f8166db0efb87c2bf1fd0834d794 | 所选协议范围 |
 | .gitignore | 04eacb49fa576cbfa8d4607d08b8af3867088c58e157ebc2e750bf552183a54a | 所选协议范围 |
 | AGENTS.md | 6f0d55dc39b0959ea507dc2f11d85d654fad7a405eca5ef5463633d943e410a9 | 所选协议范围 |
-| Cargo.lock | 71b949ab998e9f5e24f28fb7b4a2edd3ec83fe910d7da5794f0fbf475937d3dd | 所选协议范围 |
-| Cargo.toml | e94403c8c0c962e0df683fa319027cff287791d0045687ff5287049737d9d249 | 所选协议范围 |
-| DEPENDENCY-LICENSES.md | 58ebcbcb1defc40b34f58d21a51f8ed50064a45abd43b5adab47256220456ad9 | 保留原许可 |
+| Cargo.lock | 78432065550291d9df0a7e240a3ed4915b6d053c3d4cafdf33ae39df0bbd5054 | 所选协议范围 |
+| Cargo.toml | b552768d9716deb3d0dd03509e0b645c8486571492849f671637eafb1e52e1c1 | 所选协议范围 |
+| DEPENDENCY-LICENSES.md | a21496f3ddf44b6d50736ed1f11572a7dcdae74e599c3011ec4cd1ce782505a5 | 保留原许可 |
 | README.md | c96d70c874af220fa5d7d7ad9a204de554c8e23f8eec5630eecfefa6beb9b470 | 所选协议范围<br>公开说明：仅选入 README 的自有文字与排版。页首梦夏图标单独适用《允夏品牌标识展示许可证》2026.12.12，署名夏 Xià，选版及使用范围见 THIRD-PARTY-NOTICES.md。外部链接目标保留原许可。 |
 | SECURITY.md | a24fea199f469ba3a74e10f8346c1002c513dd021341135a0fd8d6a5dcb51ae1 | 所选协议范围 |
-| THIRD-PARTY-NOTICES.md | 87692396573f0422648d6fe59e6021e117f10eb6a13f05f339bb5f10466e43b5 | 保留原许可 |
+| THIRD-PARTY-NOTICES.md | c45ad798680b364d44fd134f2efce90ff2c5f9e9c1d4bb970858ba9e6e4cb439 | 保留原许可 |
 | bins/mengxia/Cargo.toml | 210262d83a0459527fe4837e73162c212106bd7d920be7f7ebd60137b083a3df | 所选协议范围 |
 | bins/mengxia/src/main.rs | 00c5b1dc7a7778ca454e91fa0617ba1b5a7c9bd7705e71ab1cea4db7612ab698 | 所选协议范围 |
 | bins/mengxiad/Cargo.toml | ecd52a53c4ce5d2e430bbc28327a91aaa7dfec1a7156118a8d20c5b70e82b465 | 所选协议范围 |
@@ -169,7 +169,7 @@
 | crates/mengxia-testkit/tests/fixtures/task_011/ping-sequence-1.hex | 26562d154e830eb1399cfeec051506c85f28ff8b74bf8892ee035c7303433691 | 所选协议范围 |
 | crates/mengxia-testkit/tests/fixtures/task_011/plugin-hello-v1.hex | 6c59d2af5c6932dee682c51979e6d288e0aa9faf11f4281e6879f83854f07aac | 所选协议范围 |
 | crates/mengxia-testkit/tests/fixtures/task_011/shutdown-sequence-2.hex | 8fa0f0124be38f91bb13ee0c939a43297bd21a3c4328b839f4fb5259cadda092 | 所选协议范围 |
-| crates/mengxia-testkit/tests/fixtures/types/marker-mismatch/Cargo.lock | 85e93a5835ca0d0b6d1bc7df52d740487b27dd46627c81a8fc1b7fcdd2336d43 | 所选协议范围 |
+| crates/mengxia-testkit/tests/fixtures/types/marker-mismatch/Cargo.lock | 81cc7bcfcfefda8134b846e82ad7131c28e5fdc729cef3d79ce1ada384710b77 | 所选协议范围 |
 | crates/mengxia-testkit/tests/fixtures/types/marker-mismatch/Cargo.toml | b0e737e9300fba04024c1fde231ab4d7c2e331621b33012af03e508a1fd471a4 | 所选协议范围 |
 | crates/mengxia-testkit/tests/fixtures/types/marker-mismatch/src/main.rs | 6dc0f074d0ba88fa349ba5f3962fe6c55b845bc092a254b8a9744523dc41645e | 所选协议范围 |
 | crates/mengxia-testkit/tests/naming.rs | 937e23cab0970f8f0a19f93d88a7d51e5ac2adb562da8450c390a7a39c097199 | 所选协议范围 |
@@ -178,7 +178,7 @@
 | crates/mengxia-testkit/tests/support/lifecycle.rs | 2e37fce5c3e024c5e0012e6deb7e6a73e0cd802cb511d3b50e574a0be040bb04 | 所选协议范围 |
 | crates/mengxia-testkit/tests/support/mod.rs | 38e8a3635d379b56dec37091821a7ac580009b0a09699dfcbbc35181d2cd3709 | 所选协议范围 |
 | crates/mengxia-testkit/tests/support/plugin_hostile.rs | 0b2563ced0c56aa8dc21cb7e1bb339bb20a0ada665691e48e36eb9764fe1d3dc | 所选协议范围 |
-| crates/mengxia-testkit/tests/support/plugin_supply.rs | 4bb6b7c9a8ddb8a9b107d0797351427fd512369779d2a70742e349b0c06f07ee | 所选协议范围 |
+| crates/mengxia-testkit/tests/support/plugin_supply.rs | d59415faf1b410ee9498a45fdf25fb906d49e3bbc26b75f5f62e74a5044ca1cb | 所选协议范围 |
 | crates/mengxia-testkit/tests/task_002_architecture.rs | f53787effc353e0dbac1229ce8684f9b601366f95ef81517302d48e79ba632cd | 所选协议范围 |
 | crates/mengxia-testkit/tests/task_003_foundation.rs | b9d3a33bb81a0c166c4feb0422ed1470362e1c46408277248bced20df3061d2a | 所选协议范围 |
 | crates/mengxia-testkit/tests/task_004_foundation.rs | 62f67337352ec871feba3d14bcff659250852153fc880715b1c5b8ddf8acf702 | 所选协议范围 |
@@ -188,7 +188,7 @@
 | crates/mengxia-testkit/tests/task_008_foundation.rs | 66156dc553048c6e469d1aedaed8b20b0c863be30f603544e9ffa6779fb9e772 | 所选协议范围 |
 | crates/mengxia-testkit/tests/task_009_foundation.rs | 6777bfc62fc89cd58d81226a8a451599287528f99446b60bfe70d76bdaccc0a1 | 所选协议范围 |
 | crates/mengxia-testkit/tests/task_010_foundation.rs | 55eaeafd1dad3029c55ae486ff7dcdce614c43c96763135998266d72ebef4afb | 所选协议范围 |
-| crates/mengxia-testkit/tests/task_011_foundation.rs | 7bf52c95c89a71ddd7c189979213ab1cbb392dbd31cca4de12f28d903d7dfec9 | 所选协议范围 |
+| crates/mengxia-testkit/tests/task_011_foundation.rs | b103d5ff93f3611c7800c09e3b98166e2acd09a38f124d8b770f2ceb98ec80b9 | 所选协议范围 |
 | crates/mengxia-testkit/tests/toolchain_maintenance.rs | e5519a71c9763afa6d1f8ff44c02a28ab4d3665d181e5d756f5510e4d54841fa | 所选协议范围 |
 | crates/mengxia-types/Cargo.toml | 0ad5e34262b302bc600520bc361911bcc92b7ec0ecfc671250a68d40d6eb59c7 | 所选协议范围 |
 | crates/mengxia-types/src/digest.rs | da9c490b477727b22a5cb2f9876acb283809b83913e57ed30b7ea265b61fd24b | 所选协议范围 |
@@ -198,8 +198,9 @@
 | crates/mengxia-types/src/revision.rs | c3ba0a293f0079a225a455bacd2cc4113b3edf41ba586922c35b3e68f920138b | 所选协议范围 |
 | crates/mengxia-types/src/timestamp.rs | a1894f4d1dbdcdce34fb75de127f8273447b217aacf0be18b32d96b3a076257a | 所选协议范围 |
 | crates/mengxia-types/tests/value_types.rs | 303d4db944967486664f8277416d33cf42941e23daf34f20bfcca4541401c7b9 | 所选协议范围 |
-| deny.toml | 379dc6f482fb4b346259f8ee37921a9a0fe9073da2423f5f1d4e252c2a4a2ecc | 所选协议范围 |
+| deny.toml | 8ad865984d4693a24739ebbe94ee7e2065ca725e7dd211f442ca8752fac9f3ce | 所选协议范围 |
 | docs/development/rustix-security-update-2026-12-01.md | 0c92eba50a2ec38ae02d1fed47966d095c3479ef58f1171aa57b6641ddcbc6ec | 所选协议范围 |
+| docs/development/serde-security-update-2026-12-13.md | f508268e8ccf74dc0c689da338ed5728dcfe419b7ca25691f7f79f57c60f8a3f | 所选协议范围 |
 | docs/development/tokio-security-update-2026-10-30.md | 02bc56f91c336748875a2b2f3d4060010ec2ea21e539045457d2eb310497d81a | 所选协议范围 |
 | docs/development/toolchain-maintenance.md | ea5b62a1c4052a47da2c4a8d844e5aa76d9015ff04fdd0c9ffc62d5b382b3251 | 所选协议范围 |
 | docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md | 4573b04d0aa7ae1b49f08544ff4cd900a5fa9cb56684095927cfd18508bc7b03 | 所选协议范围 |
@@ -227,7 +228,7 @@
 | docs/proposals/TASK-012-MACOS-FEASIBILITY.md | 846a433b896e335dfd9be16ffcbab9deac5e8d826b21bbd0075503fe53d77024 | 所选协议范围 |
 | docs/provenance/developer-tools-v1.toml | a17ab63eb41e0135bedd16089ffb283f3e001cf011b59dbf108ea9312e98d7ea | 所选协议范围 |
 | docs/provenance/macos-acl-ffi-toolchain-v1.toml | 8d811d81328ac23917a5c6bed16d10ea96c04119c97dbc39205c1f625b5348a3 | 所选协议范围 |
-| docs/provenance/toolchain-security-events-v1.tsv | 66535d5e219629a314fcb334fa0dac59e02ec3ab4158621c3cf6917ceaaa0b72 | 所选协议范围 |
+| docs/provenance/toolchain-security-events-v1.tsv | 72a0530f4b3e1f543cfcd3cab8d88b14cbaa3eb850d1df1082e87d70e04476a9 | 所选协议范围 |
 | docs/spec/DECISIONS.md | 372bca210878ea9b2fa1c8e0b062b764bfd378d560f5e0b31dee3268d4a480b3 | 所选协议范围 |
 | docs/spec/IMPLEMENTATION_PLAN.md | 8d402d770cc464d8b94668dcae6a6777d19716962c28514f5d8f234bb3b41eb2 | 所选协议范围 |
 | docs/spec/IMPLEMENTATION_REVIEW.md | 1b74a467d23b2ff7d2733252f2184bc90fbd3a0e9f0183110ec66d62d893db84 | 所选协议范围 |
@@ -351,7 +352,7 @@
 | licenses/dependencies/lock_api-0.4.14/LICENSE-MIT | c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5 | 保留原许可 |
 | licenses/dependencies/log-0.4.34/LICENSE-APACHE | a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2 | 保留原许可 |
 | licenses/dependencies/log-0.4.34/LICENSE-MIT | 6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb | 保留原许可 |
-| licenses/dependencies/manifest.json | 3150ce9c37762989c0fa2f58f05b1885ccb6b1330f83b0bf55fc7883a9a28fbb | 保留原许可 |
+| licenses/dependencies/manifest.json | 00cf2bb8c6fa572c8c3fd3ba4f983c0b8f6cb1dad6b93527a3c6a708a902c1d1 | 保留原许可 |
 | licenses/dependencies/memchr-2.8.3/COPYING | 01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f | 保留原许可 |
 | licenses/dependencies/memchr-2.8.3/LICENSE-MIT | 0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f | 保留原许可 |
 | licenses/dependencies/memchr-2.8.3/UNLICENSE | 7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c | 保留原许可 |
@@ -388,8 +389,8 @@
 | licenses/dependencies/petgraph-0.8.3/LICENSE-APACHE | a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2 | 保留原许可 |
 | licenses/dependencies/petgraph-0.8.3/LICENSE-MIT | 7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545 | 保留原许可 |
 | licenses/dependencies/petgraph-0.8.3/assets/images/LICENSE.md | 608fdcbb7daea2541c57228f21fc97deec310b19dafde70b2f4b84a96bf779f8 | 保留原许可 |
-| licenses/dependencies/pin-project-lite-0.2.17/LICENSE-APACHE | 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594 | 保留原许可 |
-| licenses/dependencies/pin-project-lite-0.2.17/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
+| licenses/dependencies/pin-project-lite-0.2.19/LICENSE-APACHE | 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594 | 保留原许可 |
+| licenses/dependencies/pin-project-lite-0.2.19/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
 | licenses/dependencies/powerfmt-0.2.0/LICENSE-Apache | 155420c6403d4e0fca34105e3c03fdd6939b64c393c7ec6f95f5b72c5474eab0 | 保留原许可 |
 | licenses/dependencies/powerfmt-0.2.0/LICENSE-MIT | 070dbc7dda03a29296f2d58bdb9b7331af90f2abc9f31df22875d1eabaf29852 | 保留原许可 |
 | licenses/dependencies/ppv-lite86-0.2.21/LICENSE-APACHE | 0218327e7a480793ffdd4eb792379a9709e5c135c7ba267f709d6f6d4d70af0a | 保留原许可 |
@@ -442,14 +443,14 @@
 | licenses/dependencies/scopeguard-1.2.0/LICENSE-MIT | fb77f0a9c53e473abe5103c8632ef9f0f2874d4fb3f17cb2d8c661aab9cee9d7 | 保留原许可 |
 | licenses/dependencies/semver-1.0.28/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
 | licenses/dependencies/semver-1.0.28/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
-| licenses/dependencies/serde-1.0.229/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
-| licenses/dependencies/serde-1.0.229/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
-| licenses/dependencies/serde_core-1.0.229/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
-| licenses/dependencies/serde_core-1.0.229/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
-| licenses/dependencies/serde_derive-1.0.229/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
-| licenses/dependencies/serde_derive-1.0.229/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
-| licenses/dependencies/serde_json-1.0.150/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
-| licenses/dependencies/serde_json-1.0.150/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
+| licenses/dependencies/serde-1.0.230/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
+| licenses/dependencies/serde-1.0.230/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
+| licenses/dependencies/serde_core-1.0.230/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
+| licenses/dependencies/serde_core-1.0.230/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
+| licenses/dependencies/serde_derive-1.0.230/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
+| licenses/dependencies/serde_derive-1.0.230/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
+| licenses/dependencies/serde_json-1.0.157/LICENSE-APACHE | 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a | 保留原许可 |
+| licenses/dependencies/serde_json-1.0.157/LICENSE-MIT | 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3 | 保留原许可 |
 | licenses/dependencies/sha2-0.11.0/LICENSE-APACHE | a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5 | 保留原许可 |
 | licenses/dependencies/sha2-0.11.0/LICENSE-MIT | 831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25 | 保留原许可 |
 | licenses/dependencies/signal-hook-registry-1.4.8/LICENSE-APACHE | a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2 | 保留原许可 |

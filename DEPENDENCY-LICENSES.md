@@ -1,6 +1,6 @@
 # Cargo 依赖许可清单
 
-核对日期：2026-12-01。采用 `yunxia` 0.9.8 静态扫描及 Cargo 的 locked/offline metadata 格式 1 解析，依赖解析本身未执行项目构建脚本。本次另将 rustix 从 1.1.4 更新至修复安全公告的 1.1.6；其余包版本和依赖边保持不变，详见[rustix 修复记录](docs/development/rustix-security-update-2026-12-01.md)。
+2026 年 12 月 13 日使用 `yunxia` 0.10.0 和 Cargo 的 locked/offline metadata 格式 1 核对了依赖清单。解析过程未执行项目构建脚本。本次更新 serde_json、serde、serde_core、serde_derive 和 pin-project-lite，依赖关系保持不变。详见[安全修复记录](docs/development/serde-security-update-2026-12-13.md)。
 
 ## 核对范围
 
@@ -100,7 +100,7 @@
 | `parking_lot_core 0.9.12` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/parking_lot_core-0.9.12/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/parking_lot_core-0.9.12/LICENSE-MIT) |
 | `percent-encoding 2.3.2` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/percent-encoding-2.3.2/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/percent-encoding-2.3.2/LICENSE-MIT) |
 | `petgraph 0.8.3` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/petgraph-0.8.3/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/petgraph-0.8.3/LICENSE-MIT) · [assets/images/LICENSE.md](licenses/dependencies/petgraph-0.8.3/assets/images/LICENSE.md) |
-| `pin-project-lite 0.2.17` | 传递 | macOS | `Apache-2.0 OR MIT` | `MIT` | [LICENSE-APACHE](licenses/dependencies/pin-project-lite-0.2.17/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/pin-project-lite-0.2.17/LICENSE-MIT) |
+| `pin-project-lite 0.2.19` | 传递 | macOS | `Apache-2.0 OR MIT` | `MIT` | [LICENSE-APACHE](licenses/dependencies/pin-project-lite-0.2.19/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/pin-project-lite-0.2.19/LICENSE-MIT) |
 | `powerfmt 0.2.0` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-Apache](licenses/dependencies/powerfmt-0.2.0/LICENSE-Apache) · [LICENSE-MIT](licenses/dependencies/powerfmt-0.2.0/LICENSE-MIT) |
 | `ppv-lite86 0.2.21` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/ppv-lite86-0.2.21/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/ppv-lite86-0.2.21/LICENSE-MIT) |
 | `proc-macro2 1.0.107` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/proc-macro2-1.0.107/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/proc-macro2-1.0.107/LICENSE-MIT) |
@@ -128,10 +128,10 @@
 | `rustversion 1.0.23` | 传递 | 其他锁定项 | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/rustversion-1.0.23/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/rustversion-1.0.23/LICENSE-MIT) |
 | `scopeguard 1.2.0` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/scopeguard-1.2.0/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/scopeguard-1.2.0/LICENSE-MIT) |
 | `semver 1.0.28` | 直接 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/semver-1.0.28/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/semver-1.0.28/LICENSE-MIT) |
-| `serde 1.0.229` | 直接 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde-1.0.229/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde-1.0.229/LICENSE-MIT) |
-| `serde_core 1.0.229` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde_core-1.0.229/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde_core-1.0.229/LICENSE-MIT) |
-| `serde_derive 1.0.229` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde_derive-1.0.229/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde_derive-1.0.229/LICENSE-MIT) |
-| `serde_json 1.0.150` | 直接 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde_json-1.0.150/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde_json-1.0.150/LICENSE-MIT) |
+| `serde 1.0.230` | 直接 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde-1.0.230/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde-1.0.230/LICENSE-MIT) |
+| `serde_core 1.0.230` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde_core-1.0.230/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde_core-1.0.230/LICENSE-MIT) |
+| `serde_derive 1.0.230` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde_derive-1.0.230/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde_derive-1.0.230/LICENSE-MIT) |
+| `serde_json 1.0.157` | 直接 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/serde_json-1.0.157/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/serde_json-1.0.157/LICENSE-MIT) |
 | `sha2 0.11.0` | 直接 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/sha2-0.11.0/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/sha2-0.11.0/LICENSE-MIT) |
 | `signal-hook-registry 1.4.8` | 传递 | macOS | `MIT OR Apache-2.0` | `MIT` | [LICENSE-APACHE](licenses/dependencies/signal-hook-registry-1.4.8/LICENSE-APACHE) · [LICENSE-MIT](licenses/dependencies/signal-hook-registry-1.4.8/LICENSE-MIT) |
 | `slab 0.4.12` | 传递 | 其他锁定项 | `MIT` | `MIT` | [LICENSE](licenses/dependencies/slab-0.4.12/LICENSE) |
