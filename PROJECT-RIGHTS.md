@@ -2,7 +2,7 @@
 
 状态：依据记录中的用户授权生成；权限依据未经独立核验。
 
-- 项目：梦夏 Mèng Xià（MengXia）
+- 项目：梦夏 MèngXià
 - 许可人：夏 Xià
 - 公开署名：夏 Xià
 - 身份：个人
@@ -34,13 +34,13 @@
 | .github/dependabot.yml | 923c52183dc8463c271de07fe5baa850f43a688347354500b5d0fbde98d2242f | 所选协议范围 |
 | .github/workflows/ci.yml | 18250af06cd28444a466f315cfe2117943f8f8166db0efb87c2bf1fd0834d794 | 所选协议范围 |
 | .gitignore | 04eacb49fa576cbfa8d4607d08b8af3867088c58e157ebc2e750bf552183a54a | 所选协议范围 |
-| AGENTS.md | 6f0d55dc39b0959ea507dc2f11d85d654fad7a405eca5ef5463633d943e410a9 | 所选协议范围 |
+| AGENTS.md | 68c5713edbdcb9dc3b425832faf4384b5d6bcf7d54b39302774262c30b19ac65 | 所选协议范围 |
 | Cargo.lock | 78432065550291d9df0a7e240a3ed4915b6d053c3d4cafdf33ae39df0bbd5054 | 所选协议范围 |
 | Cargo.toml | b552768d9716deb3d0dd03509e0b645c8486571492849f671637eafb1e52e1c1 | 所选协议范围 |
 | DEPENDENCY-LICENSES.md | a21496f3ddf44b6d50736ed1f11572a7dcdae74e599c3011ec4cd1ce782505a5 | 保留原许可 |
-| README.md | c96d70c874af220fa5d7d7ad9a204de554c8e23f8eec5630eecfefa6beb9b470 | 所选协议范围<br>公开说明：仅选入 README 的自有文字与排版。页首梦夏图标单独适用《允夏品牌标识展示许可证》2026.12.12，署名夏 Xià，选版及使用范围见 THIRD-PARTY-NOTICES.md。外部链接目标保留原许可。 |
+| README.md | 7b2ce320d32810d9d0a6fcf7fdc07c6cc720057c7ebc6adefb8533c501a996ca | 所选协议范围<br>公开说明：仅选入 README 的自有文字与排版。页首梦夏图标单独适用《允夏品牌标识展示许可证》2026.12.12，署名 夏 Xià，选版及使用范围见 THIRD-PARTY-NOTICES.md。外部链接目标保留原许可。 |
 | SECURITY.md | a24fea199f469ba3a74e10f8346c1002c513dd021341135a0fd8d6a5dcb51ae1 | 所选协议范围 |
-| THIRD-PARTY-NOTICES.md | c45ad798680b364d44fd134f2efce90ff2c5f9e9c1d4bb970858ba9e6e4cb439 | 保留原许可 |
+| THIRD-PARTY-NOTICES.md | 86c035fd161f29676d9d68cba90a8fb82ff69bf2054ec4896c3d0ee07b201d54 | 保留原许可 |
 | bins/mengxia/Cargo.toml | 210262d83a0459527fe4837e73162c212106bd7d920be7f7ebd60137b083a3df | 所选协议范围 |
 | bins/mengxia/src/main.rs | 00c5b1dc7a7778ca454e91fa0617ba1b5a7c9bd7705e71ab1cea4db7612ab698 | 所选协议范围 |
 | bins/mengxiad/Cargo.toml | ecd52a53c4ce5d2e430bbc28327a91aaa7dfec1a7156118a8d20c5b70e82b465 | 所选协议范围 |
