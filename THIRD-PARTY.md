@@ -7,7 +7,7 @@
   公开说明：依赖许可索引与证据记录；原许可和其他可选授权按来源保留。本索引不对依赖本体重新授权。
 - 对象：THIRD-PARTY-NOTICES.md
   声明文件：THIRD-PARTY-NOTICES.md、third_party/libsqlite3-sys-0.38.2/LICENSE
-  公开说明：本文件汇集分别适用的来源与许可；图标适用品牌标识展示许可证2026.11.30，其他范围依各项原有依据。
+  公开说明：梦夏 r1 图标依夏 Xià 的独立声明以《允夏品牌标识展示许可证》2026.12.12 为基准，本次选用该版，可按来源声明选用后续正式版。其他材料保留各自的许可和署名。
 - 对象：licenses/dependencies/ahash-0.8.12/LICENSE-APACHE
   声明文件：licenses/dependencies/ahash-0.8.12/LICENSE-APACHE、licenses/dependencies/ahash-0.8.12/LICENSE-MIT
   公开说明：保留ahash 0.8.12原许可、署名及声明。crate原许可字段：MIT OR Apache-2.0。具体材料范围与额外声明见DEPENDENCY-LICENSES.md，不按项目允夏许可改授。

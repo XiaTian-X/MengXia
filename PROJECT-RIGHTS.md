@@ -7,15 +7,24 @@
 - 公开署名：夏 Xià
 - 身份：个人
 
-- 许可证：允夏宽松许可证 / YunXia Permissive License（`2026.11.29`，released）
+- 许可证：允夏宽松许可证 / YunXia Permissive License（`2026.12.12`，released）
 - 协议 ID：`yunxia-license`
-- 固定全文：`LICENSE.md`（SHA-256 `a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a`）
-- 交付范围：经审查后通过 XiaTian-X/MengXia 特性分支和PR提供的源码快照与随附许可材料；具体内容以本声明逐文件摘要及实际提交为准。不含原工作区未提交的开发变更、构建产物、依赖缓存或私有 .yunxia 记录。
-- 接收者：公开GitHub源码仓库的接收者
+- 固定全文：`LICENSE.md`（SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`）
+- 交付范围：XiaTian-X/MengXia 仓库中随本声明提供的源码与许可材料，具体范围以逐文件摘要为准。不含本地未提交的开发内容、构建产物、依赖缓存或私有 .yunxia 记录。
+- 接收者：公开 GitHub 源码仓库的接收者
 
-采用日期：2026-12-01
+采用日期：2026-12-13
 
-上述许可人依据其确认的权限，将下表“所选协议范围”中的内容按上述固定版本授权。各行的公开说明可进一步限定该文件中选入的部分。
+- 版本策略：明示跟随后续版本
+- 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
+- 实际选用版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
+在下列原声明允许的范围内，接收者可保留基准版或选择同一协议首次正式交付日晚于基准版的官方正式版。每次使用须完整遵守所选一版，原授权范围和例外不变。
+
+许可人的原选版声明
+
+<pre>夏 Xià 允许接收者对本声明选入的内容，在授权范围内完整选用《允夏宽松许可证》2026.12.12 或同一协议（yunxia-license）的任一后续正式版。同一次使用须完整遵守所选的一版，不得跨版拼接条款。</pre>
+
+下表“所选协议范围”中的内容依原声明及上述版本策略使用。各行的公开说明可进一步限定该文件中选入的部分。
 分别许可和排除项不因本声明改授；原有有效授权、署名和适用条件按其依据保留。
 
 | 文件 | 内容 SHA-256 | 范围 |
@@ -29,9 +38,9 @@
 | Cargo.lock | 71b949ab998e9f5e24f28fb7b4a2edd3ec83fe910d7da5794f0fbf475937d3dd | 所选协议范围 |
 | Cargo.toml | e94403c8c0c962e0df683fa319027cff287791d0045687ff5287049737d9d249 | 所选协议范围 |
 | DEPENDENCY-LICENSES.md | 58ebcbcb1defc40b34f58d21a51f8ed50064a45abd43b5adab47256220456ad9 | 保留原许可 |
-| README.md | 062a618c6f392a5086f3fdc1d42844413f209c85690e51f130461fde6c52f06b | 所选协议范围<br>公开说明：仅将README中的自有文字与排版纳入；页首引用的梦夏图标保留《允夏品牌标识展示许可证》2026.11.30及夏 Xià署名，见THIRD-PARTY-NOTICES.md。外部链接目标不因本文件采用而改授。 |
+| README.md | c96d70c874af220fa5d7d7ad9a204de554c8e23f8eec5630eecfefa6beb9b470 | 所选协议范围<br>公开说明：仅选入 README 的自有文字与排版。页首梦夏图标单独适用《允夏品牌标识展示许可证》2026.12.12，署名夏 Xià，选版及使用范围见 THIRD-PARTY-NOTICES.md。外部链接目标保留原许可。 |
 | SECURITY.md | a24fea199f469ba3a74e10f8346c1002c513dd021341135a0fd8d6a5dcb51ae1 | 所选协议范围 |
-| THIRD-PARTY-NOTICES.md | adee80f6b61c5154c847ec6c54621d26c4642454d0a4c9c991faaa74f5b275ab | 保留原许可 |
+| THIRD-PARTY-NOTICES.md | 87692396573f0422648d6fe59e6021e117f10eb6a13f05f339bb5f10466e43b5 | 保留原许可 |
 | bins/mengxia/Cargo.toml | 210262d83a0459527fe4837e73162c212106bd7d920be7f7ebd60137b083a3df | 所选协议范围 |
 | bins/mengxia/src/main.rs | 00c5b1dc7a7778ca454e91fa0617ba1b5a7c9bd7705e71ab1cea4db7612ab698 | 所选协议范围 |
 | bins/mengxiad/Cargo.toml | ecd52a53c4ce5d2e430bbc28327a91aaa7dfec1a7156118a8d20c5b70e82b465 | 所选协议范围 |
