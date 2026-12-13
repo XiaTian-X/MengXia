@@ -4,7 +4,7 @@
 
 ## 梦夏品牌图标
 
-README 页首展示的“梦夏 Mèng Xià”图标单独适用 **《允夏品牌标识展示许可证》**，不纳入项目的《允夏宽松许可证》授权范围。根据夏 Xià 于 2026 年 12 月 13 日发布的[使用声明](https://github.com/XiaTian-X/xia-logo/blob/bf4b947a81aa528db1d85ff9a469ea1c0b824e30/README.md#使用声明)，基准版和本次选用版均为 `2026.12.12`。
+README 页首展示的“梦夏 MèngXià”图标单独适用 **《允夏品牌标识展示许可证》**，不纳入项目的《允夏宽松许可证》授权范围。根据 夏 Xià 于 2026 年 12 月 13 日发布的[使用声明](https://github.com/XiaTian-X/xia-logo/blob/bf4b947a81aa528db1d85ff9a469ea1c0b824e30/README.md#使用声明)，基准版和本次选用版均为 `2026.12.12`。
 
 - 许可人及公开署名为 **夏 Xià**（个人）。使用声明允许 MengXia 官方项目用对应标志标识自身。
 - [梦夏 r1 主标志](https://github.com/XiaTian-X/xia-logo/blob/68cef3f5ecb9789096b37f6aa6295c9aea0de72e/mengxia/latest/mengxia-primary-latest.svg)为 `primary` 彩色横版。2026 年 12 月 13 日核对时，README 引用的 `latest` 图样与该固定图样字节一致。

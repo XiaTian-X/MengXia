@@ -15,6 +15,25 @@
 若文档与仓库现实不一致，不得静默解决。先记录差异，并按规范中的
 `EXPECTED_GAP`、`SPEC_STALE`、`REPO_STALE`、`CONFLICT` 或 `UNKNOWN` 分类。
 
+## 按任务取用 规夏 GuīXià 规范
+
+本仓跟随 `1.x` 正式版。完成上述必读后，只取本次任务触发的规范。若入口被截断，补读本文件末尾的「工作规则」。
+
+- 首页：编写、修改或审查根目录 `README.md`，或改动影响该页的配置、模板、生成逻辑时，读 `docs/project-readme.md`。先核实各区域的维护来源和最终写入方。只查启动命令或用已确认输入离线重建时跳过。
+- 项目命名：制定、修改或审查展示名、品牌图替代文本、GitHub About 或项目标识时，读 `docs/project-naming.md`。涉及名称或跨仓关系时，另取同一提交的 `registry/projects.toml`（独立于 `files`），用 `projects.mengxia` 和 `https://github.com/XiaTian-X/MengXia` 核实身份。登记不明时单列「待确认」。审查 About 要查实际简介并记下读取时间和原文，改名或修改远端信息需另有授权。
+- 个人署名：编写、修改或审查个人公开署名时，读 `docs/personal-attribution.md`。核实身份和适用范围，保留固定原文、历史记录和第三方指定署名。
+- 发布版本：仅制定、分配或审查发布版本号时读 `docs/project-versioning.md`，先确认独立发布对象和版本历史。普通提交、内部测试和固定输入重建不分配新号。
+
+无触发项时不取清单和正文。多项并用或中途扩展任务时，共用本次唯一一次读取的清单和同一源提交，按需补读。例如完整审查含项目名和署名的首页时取前三项。
+
+1. 原样读取以下完整清单地址，保留 `main/`，不要自行拼接。
+
+   `https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/latest/manifest.json`
+
+   清单须为非空 JSON 对象，各层键名不重复，顶层仅含 `version`、`released_at`、`source_commit`、`files`。`version` 为主版本 1 的三段十进制正式号，各段无前导零。`released_at` 为不晚于北京时间当天的有效日期 `YYYY-MM-DD`。
+2. 将 40 位小写十六进制的 `source_commit` 和上述原路径代入 `https://raw.githubusercontent.com/XiaTian-X/GuiXia/{source_commit}/{path}`。每份规范按 `files` 对应原路径的 64 位小写十六进制 SHA-256 校验原始字节，通过后再使用。记录实际版本、完整提交、路径和校验结果。
+3. 来源不可核实、清单无效、越界、缺项或摘要不符时，相关结论记「待确认」，暂停受影响的写入。跨主版本需评估迁移。仅有维护者已确认的固定回退时才可整次按该提交重核并说明原因，不改用开发稿或旧缓存。保留本仓既有准入、许可与历史，冲突按上文分类记录。
+
 ## 当前状态
 
 CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
