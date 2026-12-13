@@ -1,10 +1,10 @@
 {
   "format_version": 1,
-  "reviewed_date": "2026-12-01",
+  "reviewed_date": "2026-12-13",
   "scope": "Root workspace locked dependency inventory, including development/build and other-platform packages; not a binary distribution bill of materials.",
-  "tool": "yunxia 0.9.8 with Cargo metadata format 1",
-  "cargo_lock_sha256": "71b949ab998e9f5e24f28fb7b4a2edd3ec83fe910d7da5794f0fbf475937d3dd",
-  "cargo_manifest_sha256": "e94403c8c0c962e0df683fa319027cff287791d0045687ff5287049737d9d249",
+  "tool": "yunxia 0.10.0 with Cargo metadata format 1",
+  "cargo_lock_sha256": "78432065550291d9df0a7e240a3ed4915b6d053c3d4cafdf33ae39df0bbd5054",
+  "cargo_manifest_sha256": "b552768d9716deb3d0dd03509e0b645c8486571492849f671637eafb1e52e1c1",
   "exports": [
     {
       "arguments": [
@@ -14,7 +14,7 @@
         "--offline",
         "--all-features"
       ],
-      "sha256": "8ccd4990494e76420c89e7abd36104801d20fa5f2e13ad7d137728286897f437",
+      "sha256": "1b3d8823b3e9d07a57f9a4f88f742cb3cd3b03253c36acb3f6bdfdfd173b6a76",
       "packages": 157,
       "third_party_packages": 139
     },
@@ -28,7 +28,7 @@
         "--filter-platform",
         "aarch64-apple-darwin"
       ],
-      "sha256": "b1857624ad44768b151bd86cbc74cdc992266ca8036dbfd846a11ec3c9a26695",
+      "sha256": "e6dd267e16fd72a2507afe4dfd55f85257668d76cb65b5957b08facf30538bdb",
       "packages": 136,
       "third_party_packages": 118
     }
@@ -1855,7 +1855,7 @@
     },
     {
       "name": "pin-project-lite",
-      "version": "0.2.17",
+      "version": "0.2.19",
       "declared_license": "Apache-2.0 OR MIT",
       "reviewed_license_choice": "MIT",
       "source_kind": "registry",
@@ -1864,20 +1864,20 @@
       "direct_dependency_kinds": [],
       "notices": [
         {
-          "path": "licenses/dependencies/pin-project-lite-0.2.17/LICENSE-APACHE",
+          "path": "licenses/dependencies/pin-project-lite-0.2.19/LICENSE-APACHE",
           "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
           "source_path": "LICENSE-APACHE",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/pin-project-lite-0.2.17/LICENSE-MIT",
+          "path": "licenses/dependencies/pin-project-lite-0.2.19/LICENSE-MIT",
           "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_path": "LICENSE-MIT",
           "source": "checksum-verified crate archive"
         }
       ],
-      "crate_sha256": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
-      "crate_url": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.17.crate"
+      "crate_sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+      "crate_url": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.19.crate"
     },
     {
       "name": "powerfmt",
@@ -2589,7 +2589,7 @@
     },
     {
       "name": "serde",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "declared_license": "MIT OR Apache-2.0",
       "reviewed_license_choice": "MIT",
       "source_kind": "registry",
@@ -2600,24 +2600,24 @@
       ],
       "notices": [
         {
-          "path": "licenses/dependencies/serde-1.0.229/LICENSE-APACHE",
+          "path": "licenses/dependencies/serde-1.0.230/LICENSE-APACHE",
           "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_path": "LICENSE-APACHE",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/serde-1.0.229/LICENSE-MIT",
+          "path": "licenses/dependencies/serde-1.0.230/LICENSE-MIT",
           "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_path": "LICENSE-MIT",
           "source": "checksum-verified crate archive"
         }
       ],
-      "crate_sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
-      "crate_url": "https://static.crates.io/crates/serde/serde-1.0.229.crate"
+      "crate_sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+      "crate_url": "https://static.crates.io/crates/serde/serde-1.0.230.crate"
     },
     {
       "name": "serde_core",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "declared_license": "MIT OR Apache-2.0",
       "reviewed_license_choice": "MIT",
       "source_kind": "registry",
@@ -2626,24 +2626,24 @@
       "direct_dependency_kinds": [],
       "notices": [
         {
-          "path": "licenses/dependencies/serde_core-1.0.229/LICENSE-APACHE",
+          "path": "licenses/dependencies/serde_core-1.0.230/LICENSE-APACHE",
           "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_path": "LICENSE-APACHE",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/serde_core-1.0.229/LICENSE-MIT",
+          "path": "licenses/dependencies/serde_core-1.0.230/LICENSE-MIT",
           "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_path": "LICENSE-MIT",
           "source": "checksum-verified crate archive"
         }
       ],
-      "crate_sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
-      "crate_url": "https://static.crates.io/crates/serde_core/serde_core-1.0.229.crate"
+      "crate_sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "crate_url": "https://static.crates.io/crates/serde_core/serde_core-1.0.230.crate"
     },
     {
       "name": "serde_derive",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "declared_license": "MIT OR Apache-2.0",
       "reviewed_license_choice": "MIT",
       "source_kind": "registry",
@@ -2652,24 +2652,24 @@
       "direct_dependency_kinds": [],
       "notices": [
         {
-          "path": "licenses/dependencies/serde_derive-1.0.229/LICENSE-APACHE",
+          "path": "licenses/dependencies/serde_derive-1.0.230/LICENSE-APACHE",
           "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_path": "LICENSE-APACHE",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/serde_derive-1.0.229/LICENSE-MIT",
+          "path": "licenses/dependencies/serde_derive-1.0.230/LICENSE-MIT",
           "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_path": "LICENSE-MIT",
           "source": "checksum-verified crate archive"
         }
       ],
-      "crate_sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
-      "crate_url": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.229.crate"
+      "crate_sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+      "crate_url": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.230.crate"
     },
     {
       "name": "serde_json",
-      "version": "1.0.150",
+      "version": "1.0.157",
       "declared_license": "MIT OR Apache-2.0",
       "reviewed_license_choice": "MIT",
       "source_kind": "registry",
@@ -2680,20 +2680,20 @@
       ],
       "notices": [
         {
-          "path": "licenses/dependencies/serde_json-1.0.150/LICENSE-APACHE",
+          "path": "licenses/dependencies/serde_json-1.0.157/LICENSE-APACHE",
           "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
           "source_path": "LICENSE-APACHE",
           "source": "checksum-verified crate archive"
         },
         {
-          "path": "licenses/dependencies/serde_json-1.0.150/LICENSE-MIT",
+          "path": "licenses/dependencies/serde_json-1.0.157/LICENSE-MIT",
           "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
           "source_path": "LICENSE-MIT",
           "source": "checksum-verified crate archive"
         }
       ],
-      "crate_sha256": "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9",
-      "crate_url": "https://static.crates.io/crates/serde_json/serde_json-1.0.150.crate"
+      "crate_sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "crate_url": "https://static.crates.io/crates/serde_json/serde_json-1.0.157.crate"
     },
     {
       "name": "sha2",

@@ -241,17 +241,17 @@ allow = ["default", "perf", "perf-backtrack", "perf-cache", "perf-dfa", "perf-in
 exact = true
 
 [[bans.features]]
-crate = "serde@1.0.229"
+crate = "serde@1.0.230"
 allow = ["alloc", "default", "derive", "serde_derive", "std"]
 exact = true
 
 [[bans.features]]
-crate = "serde_derive@1.0.229"
+crate = "serde_derive@1.0.230"
 allow = ["default"]
 exact = true
 
 [[bans.features]]
-crate = "serde_json@1.0.150"
+crate = "serde_json@1.0.157"
 allow = ["default", "float_roundtrip", "std"]
 exact = true
 
