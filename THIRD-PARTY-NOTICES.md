@@ -4,21 +4,20 @@
 
 ## 梦夏品牌图标
 
-README 页首展示的“梦夏 Mèng Xià”图标适用 **《允夏品牌标识展示许可证》正式版 `2026.11.30`**，协议 ID 为 `yunxia-brand-mark-display-license`，不纳入项目的《允夏宽松许可证》授权范围。
+README 页首展示的“梦夏 Mèng Xià”图标单独适用 **《允夏品牌标识展示许可证》**，不纳入项目的《允夏宽松许可证》授权范围。根据夏 Xià 于 2026 年 12 月 13 日发布的[使用声明](https://github.com/XiaTian-X/xia-logo/blob/bf4b947a81aa528db1d85ff9a469ea1c0b824e30/README.md#使用声明)，基准版和本次选用版均为 `2026.12.12`。
 
-- **许可人及公开署名**：夏 Xià（个人）。原许可证文书中的“夏Xià”署名按原文保留。
-- **所指对象与素材版本**：MengXia 项目的梦夏主标志，发布 `r1`，`primary` 彩色横版。
-- **采用声明**：[xia-logo 使用声明的固定版本](https://github.com/XiaTian-X/xia-logo/blob/9fc6b19015150a349b5ccae4ca399400c0f3b6aa/README.md#使用声明)。该声明将 MengXia 列为可用对应标志标识自身的官方项目。
-- **固定图样**：[梦夏 r1 主标志](https://github.com/XiaTian-X/xia-logo/blob/68cef3f5ecb9789096b37f6aa6295c9aea0de72e/mengxia/latest/mengxia-primary-latest.svg)。README 沿用来源仓库的 `latest` 展示地址；截至 2026-12-01，其字节与该固定图样一致。
-- **视觉规范**：[梦夏 r1 使用指南](https://github.com/XiaTian-X/xia-logo/blob/68cef3f5ecb9789096b37f6aa6295c9aea0de72e/mengxia/releases/r1/guide.md)。README 使用宽度 380px，保留原图比例、底板与配色。
-- **许可全文**：[固定来源副本](https://github.com/XiaTian-X/xia-logo/blob/9fc6b19015150a349b5ccae4ca399400c0f3b6aa/LICENSE.md) · [正式发布](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-brand-mark-display-license/v2026.11.30)。
+- 许可人及公开署名为 **夏 Xià**（个人）。使用声明允许 MengXia 官方项目用对应标志标识自身。
+- [梦夏 r1 主标志](https://github.com/XiaTian-X/xia-logo/blob/68cef3f5ecb9789096b37f6aa6295c9aea0de72e/mengxia/latest/mengxia-primary-latest.svg)为 `primary` 彩色横版。2026 年 12 月 13 日核对时，README 引用的 `latest` 图样与该固定图样字节一致。
+- README 依照[梦夏 r1 使用指南](https://github.com/XiaTian-X/xia-logo/blob/68cef3f5ecb9789096b37f6aa6295c9aea0de72e/mengxia/releases/r1/guide.md)以 380 px 宽度展示，保留原图比例、底板与配色。
+- 接收者可在原授权范围内完整选用 [`2026.12.12` 版全文](https://github.com/XiaTian-X/xia-logo/blob/bf4b947a81aa528db1d85ff9a469ea1c0b824e30/LICENSE.md)或同一协议（`yunxia-brand-mark-display-license`）的任一后续正式版。同一次使用须完整遵守所选的一版。选版不扩大图样、账号或发行身份的授权范围，也不改变视觉规范或已有补正期限。[正式发布记录](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-brand-mark-display-license/v2026.12.12)
+- 依[原使用声明](https://github.com/XiaTian-X/xia-logo/blob/9fc6b19015150a349b5ccae4ca399400c0f3b6aa/README.md#使用声明)和[原许可 `2026.11.30`](https://github.com/XiaTian-X/xia-logo/blob/9fc6b19015150a349b5ccae4ca399400c0f3b6aa/LICENSE.md)取得的有效授权继续按原条件行使。转交历史材料时保留原署名。
 
 核对摘要（SHA-256）：
 
 | 材料 | SHA-256 |
 | --- | --- |
 | 固定图样 | `ec4fef7114ab8b9cb15a7dc68580883143b9bebf42d18fe95c7369bc0e4e0df3` |
-| 品牌标识展示许可全文 | `721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9` |
+| 品牌标识展示许可基准版及本次选用版 `2026.12.12` | `78502f33eede8fca8849a20302ec707240e6f679299d9bf4d5ab51d0f5dd5a55` |
 
 后续 `latest` 图样发生变化时，应重新核对所指版本与采用声明。展示、转交及项目身份用途依品牌许可和相应声明处理，项目的代码许可不替代这些依据。
 
