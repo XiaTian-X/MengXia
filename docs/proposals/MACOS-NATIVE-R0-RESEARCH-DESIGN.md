@@ -11,37 +11,13 @@ repository_head_reviewed: "4fcf3470a6a98ad09feaf12152cee8c69740e467"
 
 ## 1. 决策与边界
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
-
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Latest completion: reviewed plan §5 pure foundation is DONE with exact PR/main
-evidence in its §9. Implementation and product authority are NONE. Next is the
-non-executing BROKER_FOUNDATION gate draft; older routing below is historical.
-No R0/VM experiment or strict-backend acceptance is authorized.
-
-Current routing amendment / 当前路线更新：ADR-0021 已接受审核准入原生插件方向。
-纯准入基础已经完成；下一步起草 BROKER_FOUNDATION 的有界非执行合同 gate；
-不再要求选择 VM 或重复原生硬内存探针。reviewed profile 明确接受剩余内存 DoS
-风险，但不放宽文件/网络/IPC、身份、Broker/凭据与生命周期边界。产品权限仍为 NONE。
-本文件下文的研究结论、候选与当时下一步属于保留的历史/严格 profile 范围，
-不能覆盖新的方向，也不能作为 reviewed runtime 已合格的证据。
-
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 本文细化 [原生补全路线](MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md) 的 R0，
 不另设产品路线。目标是用有限实验回答“哪些 OS 机制足以支撑一个可实施的后端”，
 不是先建设完整插件平台，再发现资源保证不成立。
 
-最新排期：用户明确继续解决原生问题，[第一批](MACOS-NATIVE-R0B-001.md)与
+历史排期：用户明确继续解决原生问题，[第一批](MACOS-NATIVE-R0B-001.md)与
 [第二批](MACOS-NATIVE-R0B-002.md)有限实验均已完成，批次授权结束。
 第二批确认另一限额入口拒绝及 DATA 既有映射反例；接下来按第二批 §5 比较执行
 边界候选，不重复已失效的普通进程组合论证，不推断所有原生架构永远不可行。

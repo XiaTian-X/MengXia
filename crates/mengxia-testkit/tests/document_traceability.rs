@@ -348,6 +348,60 @@ fn builtin_start_accounting_and_migrations_do_not_require_future_completion() {
 }
 
 #[test]
+fn guixia_entry_routes_eight_topics_and_preserves_release_checks() {
+    let entry = fs::read_to_string(workspace_root().join("AGENTS.md")).unwrap();
+    let routes = entry
+        .split_once("## 按任务取用 规夏")
+        .unwrap()
+        .1
+        .split_once("### 首次命中时核验")
+        .unwrap()
+        .0;
+    let expected = [
+        "project-readme",
+        "project-naming",
+        "personal-attribution",
+        "project-versioning",
+        "development-workflow",
+        "agent-collaboration",
+        "git-workflow",
+        "project-standard",
+    ];
+    assert_eq!(
+        routes.lines().filter(|line| line.starts_with("- ")).count(),
+        expected.len()
+    );
+    for name in expected {
+        let path = format!("`docs/{name}.md`");
+        assert_eq!(routes.matches(&path).count(), 1, "{name}");
+    }
+    for marker in [
+        "未命中时跳过清单和正文",
+        "同一任务只读一次清单",
+        "只补读新命中项",
+        "https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/latest/manifest.json",
+        "https://raw.githubusercontent.com/XiaTian-X/GuiXia/{source_commit}/{path}",
+        "SHA-256",
+        "摘要不符",
+        "暂停受影响的写入",
+        "主版本 1",
+        "docs/templates/change-brief.md",
+    ] {
+        assert!(entry.contains(marker), "missing adoption rule: {marker}");
+    }
+    assert!(!entry.contains("docs/skill-maintenance.md"));
+    assert_eq!(
+        entry.lines().filter(|line| *line == "## 当前状态").count(),
+        1,
+        "preserve the status anchor linked from the project homepage"
+    );
+    assert!(
+        entry.len() <= 32 * 1024,
+        "entry exceeds the verified loading budget"
+    );
+}
+
+#[test]
 fn current_next_action_is_consistent_across_route_documents() {
     fn expected_action(status: &str, broker: Option<&str>) -> Result<&'static str, &'static str> {
         if let Some(broker) = broker {
@@ -366,7 +420,7 @@ fn current_next_action_is_consistent_across_route_documents() {
             _ => Err("unknown foundation lifecycle cannot select a next action"),
         }
     }
-    const STALE_ROUTES: [&str; 10] = [
+    const STALE_ROUTES: &[&str] = &[
         "TASK012_NEXT_ACTION: INDEPENDENT_REVIEW_AND_EXPLICIT_ACCEPTANCE",
         "这是当前重点",
         "Next work should resolve backend feasibility",
@@ -377,6 +431,11 @@ fn current_next_action_is_consistent_across_route_documents() {
         "当前行动是起草 TASK-015",
         "下一步是 TASK-015 的纯",
         "The immediate next action is drafting",
+        "Next is drafting BROKER_FOUNDATION",
+        "the next action is the non-executing BROKER_FOUNDATION",
+        "当前应起草 TASK-015",
+        "下一步起草 BROKER_FOUNDATION",
+        "## 9. 当前下一步",
     ];
     fn validate_at(document: &str, status: &str, broker: Option<&str>) -> Result<(), &'static str> {
         let action = expected_action(status, broker)?;
@@ -387,6 +446,20 @@ fn current_next_action_is_consistent_across_route_documents() {
             .collect();
         if actions != [action] {
             return Err("route documents must name one consistent current bounded action");
+        }
+        if document.matches("<a id=\"current-action\"></a>").count() != 1 {
+            return Err("expected a unique current-action target");
+        }
+        Ok(())
+    }
+
+    fn validate_route(document: &str, link: Option<&str>) -> Result<(), &'static str> {
+        if let Some(link) = link
+            && (document.matches(link).count() != 1
+                || document.matches("[当前行动](").count() != 1
+                || document.contains("CURRENT_PROJECT_NEXT_ACTION:"))
+        {
+            return Err("expected one reference to the plan and no local action declaration");
         }
         for (document_identity, status_prefix, accepted_status) in [
             (
@@ -440,7 +513,54 @@ fn current_next_action_is_consistent_across_route_documents() {
     let status = records["reviewed_native_foundation.status"].as_str();
     let broker = records.get("broker_foundation.status").map(String::as_str);
     let action = expected_action(status, broker).unwrap();
-    let validate = |document: &str| validate_at(document, status, broker);
+    let path = "docs/spec/IMPLEMENTATION_PLAN.md";
+    let document = fs::read_to_string(root.join(path)).unwrap();
+    let history = fs::read_to_string(root.join("docs/proposals/REVIEWED-EXECUTION-HISTORY.md"))
+        .expect("retained qualification history");
+    assert!(!history.contains("CURRENT_PROJECT_NEXT_ACTION:"));
+    assert!(history.contains("Current scoped completion (2026-09-21)"));
+    assert!(history.contains("Foundation completion (2026-09-20)"));
+    let validate = |text: &str| validate_at(text, status, broker);
+    assert!(validate(&document.replace("id=\"current-action\"", "id=\"obsolete\"")).is_err());
+    validate(&document).unwrap();
+    assert!(validate(&document.replace(action, "")).is_err(), "{path}");
+    assert!(
+        validate(&format!("{document}\n{action}\n")).is_err(),
+        "{path}"
+    );
+    for wrong_action in [
+        "REVIEW_TASK012_NATIVE",
+        "IMPLEMENT_TASK015_PRODUCTION",
+        "CHOOSE_BUILTIN_DIRECTION",
+        "DRAFT_TASK015_PLAN_FOUNDATION",
+        "IMPLEMENT_TASK012_PRODUCTION",
+        "EXECUTE_NATIVE_R0B_FEASIBILITY",
+        "IMPLEMENT_BROKER_FOUNDATION",
+        "IMPLEMENT_REVIEWED_NATIVE_EXECUTION",
+    ] {
+        let mutated = document.replace(
+            action,
+            &format!("CURRENT_PROJECT_NEXT_ACTION: {wrong_action}"),
+        );
+        assert_ne!(mutated, document);
+        assert!(validate(&mutated).is_err(), "{path}: {wrong_action}");
+    }
+    for (state, other_state) in [("IN_PROGRESS", "DONE"), ("DONE", "IN_PROGRESS")] {
+        let candidate = document.replace(action, expected_action(state, None).unwrap());
+        validate_at(&candidate, state, None).unwrap();
+        assert!(
+            validate_at(&candidate, other_state, None).is_err(),
+            "{path}"
+        );
+        assert!(validate_at(&candidate, "UNKNOWN", None).is_err(), "{path}");
+        let candidate = document.replace(action, expected_action("DONE", Some(state)).unwrap());
+        validate_at(&candidate, "DONE", Some(state)).unwrap();
+        assert!(validate_at(&candidate, "DONE", Some(other_state)).is_err());
+        assert!(validate_at(&candidate, "IN_PROGRESS", Some(state)).is_err());
+        assert!(validate_at(&candidate, "DONE", Some("UNKNOWN")).is_err());
+        assert!(validate_at(&candidate, "DONE", None).is_err());
+    }
+
     for path in [
         "AGENTS.md",
         "docs/spec/IMPLEMENTATION_SPEC.md",
@@ -461,45 +581,33 @@ fn current_next_action_is_consistent_across_route_documents() {
         "docs/proposals/REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md",
     ] {
         let document = fs::read_to_string(root.join(path)).unwrap();
+        assert!(document.contains("REVIEWED-EXECUTION-HISTORY.md"), "{path}");
+        let link = match path {
+            "docs/spec/IMPLEMENTATION_PLAN.md" => None,
+            "AGENTS.md" => Some("[当前行动](docs/spec/IMPLEMENTATION_PLAN.md#current-action)"),
+            p if p.starts_with("docs/spec/adr/") => {
+                Some("[当前行动](../IMPLEMENTATION_PLAN.md#current-action)")
+            }
+            p if p.starts_with("docs/proposals/") => {
+                Some("[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)")
+            }
+            _ => Some("[当前行动](IMPLEMENTATION_PLAN.md#current-action)"),
+        };
+        let validate = |text: &str| validate_route(text, link);
         validate(&document).unwrap_or_else(|error| panic!("{path}: {error}"));
-        assert!(validate(&document.replace(action, "")).is_err(), "{path}");
-        assert!(
-            validate(&format!("{document}\n{action}\n")).is_err(),
-            "{path}"
-        );
-        for wrong_action in [
-            "REVIEW_TASK012_NATIVE",
-            "IMPLEMENT_TASK015_PRODUCTION",
-            "CHOOSE_BUILTIN_DIRECTION",
-            "DRAFT_TASK015_PLAN_FOUNDATION",
-            "IMPLEMENT_TASK012_PRODUCTION",
-            "EXECUTE_NATIVE_R0B_FEASIBILITY",
-            "IMPLEMENT_BROKER_FOUNDATION",
-            "IMPLEMENT_REVIEWED_NATIVE_EXECUTION",
-        ] {
-            let mutated = document.replace(
-                action,
-                &format!("CURRENT_PROJECT_NEXT_ACTION: {wrong_action}"),
-            );
-            assert_ne!(mutated, document);
-            assert!(validate(&mutated).is_err(), "{path}: {wrong_action}");
-        }
-        for (state, other_state) in [("IN_PROGRESS", "DONE"), ("DONE", "IN_PROGRESS")] {
-            let candidate = document.replace(action, expected_action(state, None).unwrap());
-            validate_at(&candidate, state, None).unwrap();
+        if let Some(link) = link {
+            assert!(validate(&document.replace(link, "")).is_err(), "{path}");
             assert!(
-                validate_at(&candidate, other_state, None).is_err(),
+                validate(&document.replace("#current-action", "#stale")).is_err(),
                 "{path}"
             );
-            assert!(validate_at(&candidate, "UNKNOWN", None).is_err(), "{path}");
-            let candidate = document.replace(action, expected_action("DONE", Some(state)).unwrap());
-            validate_at(&candidate, "DONE", Some(state)).unwrap();
-            assert!(validate_at(&candidate, "DONE", Some(other_state)).is_err());
-            assert!(validate_at(&candidate, "IN_PROGRESS", Some(state)).is_err());
-            assert!(validate_at(&candidate, "DONE", Some("UNKNOWN")).is_err());
-            assert!(validate_at(&candidate, "DONE", None).is_err());
+            assert!(validate(&format!("{document}\n{link}")).is_err(), "{path}");
+            assert!(
+                validate(&format!("{document}\n{action}")).is_err(),
+                "{path}"
+            );
         }
-        // Keep the correct top-level declaration and reintroduce each stale body
+        // Keep the correct top-level route and reintroduce each stale body
         // instruction: a header alone must not hide a conflicting next action.
         for stale in STALE_ROUTES {
             assert!(

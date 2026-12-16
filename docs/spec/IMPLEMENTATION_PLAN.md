@@ -25,22 +25,22 @@ Task 不得仅因文件存在或 happy-path 通过而标记 `DONE`。每个 task
 
 ## 2. Current State versus Target State
 
-### Current delivery: reviewed native, built-in integration first — 2026-09-20
+<a id="current-action"></a>
+
+### 当前行动
 
 CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
 
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
+[生命周期记录](task-lifecycle-records.toml)已记录纯准入和 Broker 基础结项。
+下一步仅起草审核准入执行环境的资格验证方案。实施和产品权限均为 `NONE`。
+严格 TASK-012 仍为 `BLOCKED`，不启动插件、不重开 R0 或 VM 实验，也不授予持久化权限。
 
-Local implementation complete (2026-09-21): full Developer validation passed for
+阶段改变时先核对专项决策和验收证据，按原合同更新生命周期字段。
+下一步仅在此处维护，其他入口引用本节。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)保留已完成范围及当时的限制。
+
+### 历史范围与依赖
+
+Historical local implementation checkpoint (superseded by Broker proposal §17, 2026-09-21): full Developer validation passed for
 the pure Broker scope. Evidence and exclusions: Broker proposal §15. The remaining
 completion work is reviewed PR/main validation; scope stays IN_PROGRESS and product
 authority stays NONE. No execution-profile implementation starts from local PASS.
@@ -56,25 +56,18 @@ add an explicit plugin-trust fact independent of ProjectTrust/review/runtime.
 Related precedence, audit and negative-test obligations belong to the same scope;
 no member-identity mapping or rewrite of completed asset functionality is needed.
 
-Current step: the pure foundation has verified PR/main evidence and is scoped DONE
+Historical pre-Broker step: the pure foundation has verified PR/main evidence and is scoped DONE
 with authority NONE. Draft the BROKER_FOUNDATION gate next; define its pure typed
 inputs/outputs, finite budgets, scope and tests before any implementation start.
 BROKER_FOUNDATION remains required before execution-profile implementation.
 
-Foundation completion (2026-09-20): the pure reviewed-native foundation is DONE
-with PR #16 and exact merged-main evidence in reviewed plan §9 and the scoped
-lifecycle ledger. Its implementation authority is revoked to NONE; product authority
-remains NONE. Old strict TASK-012 stays BLOCKED and its parent is not completed.
-Next is drafting the non-executing BROKER_FOUNDATION gate, not implementing Broker,
-launching plugins or repeating R0/VM experiments. Earlier start/validation/routing
-statements below are historical and cannot grant current implementation authority.
 
 ADR-0021 accepts reviewed-only native admission with explicit residual
 host-memory/DoS risk and retained OS filesystem/network/IPC, custody, Broker and
 lifecycle boundaries. It is not all-ENFORCED SANDBOX_ONLY or blanket TRUSTED_NATIVE.
 The pure admission foundation in REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md §5
-is complete; its scoped implementation authority is NONE. Next is drafting
-BROKER_FOUNDATION without implementation authority. Product authority remains
+and the [Broker foundation](../proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md) §17
+are complete within their own scopes. Both authorities are revoked. Product authority remains
 NONE, no candidate runtime is qualified, and unknown/unreviewed packages stay
 disabled. Necessary scoped refactoring is permitted with regression/compatibility
 evidence. Existing DONE, protocol bytes and applied migrations remain unchanged.
@@ -392,7 +385,7 @@ MAINT-002 的 DONE / NONE 记录、ADR-0015 执行图和所有产品 task 的既
 | Review | TASK-001, TASK-002, TASK-004, TASK-003, TASK-005, TASK-006, TASK-007, TASK-008 and TASK-009 are implemented with retained local/formal evidence | retain reproducible evidence; activate any later task only through its explicit independent start record | `FACT / VERIFIED / DECISION` |
 | Phase 0 decisions | OQ-003, early OQ-006 and foundation Client/Admin boundary accepted | retained until superseded | `DECISION / ACCEPTED` |
 
-Current plan state: `REVIEWED_FOUNDATION_DONE_NO_ACTIVE_AUTHORITY`. TASK-001, TASK-002,
+Current plan state: see [the active scope](#current-action) and [lifecycle records](task-lifecycle-records.toml). TASK-001, TASK-002,
 TASK-004, TASK-003, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010 foundation, TASK-011 and MAINT-001 are verified complete.
 Specification v1.1.65, ADR-0008 and
 accepted TASK-006 proposal v0.2.2 retain the Asset domain, durable command/event
@@ -421,7 +414,7 @@ not TASK-008; its temporary authority is revoked to `NONE`.
 - Authorized files: `.github/workflows/ci.yml`, `scripts/verify-*` and one exact
   classifier/driver, `crates/mengxia-testkit/tests/**`, canonical documents,
   `docs/spec/adr/ADR-0010-layered-ci-orchestration.md`, and `AGENTS.md`.
-- Required behavior: only `AGENTS.md`, `docs/spec/**` and `docs/proposals/**` are
+- Original behavior (path list amended by ADR-0024): only `AGENTS.md`, `docs/spec/**` and `docs/proposals/**` are
   eligible for docs-only validation; machine-consumed `docs/provenance/**`, every
   other path and mixed changes fail closed to code. Code pull requests run developer
   validation; main code pushes/manual dispatch run formal validation;
@@ -570,7 +563,18 @@ Completion condition: the first task's full dependency set is accepted and there
 
 ## 4. Task start and completion contract
 
-Before starting any task, Codex MUST answer from the documents:
+Apply [ADR-0024](adr/ADR-0024-development-workflow.md) and the [repository entry](../../AGENTS.md).
+Classify by impact before sizing the plan. Check indirect writes and reassess when the scope changes.
+
+| Work | Record and minimum checks |
+| --- | --- |
+| Discussion or lookup | Answer from the relevant sources. No implementation, state transition or new report is required. |
+| Small, reversible edit with no behavior or contract change | Record the scope, verification and result in the task or reply. Use the applicable repository checks. |
+| Ordinary change | Map the goal, boundaries, invariants and required checks to an existing issue, proposal or equivalent brief. Fill gaps once. |
+| High impact, including authority, compatibility, migrations or release | Add step-specific authorization, independent review, tested recovery and stop conditions before the affected step. Preserve every applicable gate. |
+
+For implementation, answer the following from the relevant documents before starting.
+Small edits and read-only work cannot be used to waive a task gate.
 
 ```text
 Feature/Requirement/AC/TEST IDs; exact files and dependency direction;
@@ -581,7 +585,15 @@ positive, negative, concurrency, abuse and failure tests; completion evidence.
 
 If any answer affects correctness/security/data integrity and is absent, classify and record it; do not infer it. Every external/process/file side effect requires a durable intent/recovery answer before implementation.
 
-At task start, stable AC/TEST obligations must already be defined and copied into the task-start record; their repository commands may be created by that task. At task completion, every referenced TEST ID must map to a deterministic repository command/target/check and have recorded PASS evidence. This staged contract prevents both prose-only completion and a bootstrap circular dependency.
+For a gated task, define stable AC/TEST obligations before start and identify them in the start record.
+Reference the accepted source for details. Keep any exact records required by the gate.
+The task may create its own commands. At completion, every referenced TEST ID must map to a
+deterministic repository command, target or check with recorded PASS evidence.
+
+At handoff, retain the baseline, ownership, authorized scope, results, missing evidence and next step.
+Reuse only records covering the actual candidate, environment and conditions when the gate permits it.
+Separate required results from suggestions and distinguish not tested from not applicable.
+An implementation approval does not authorize publication. Verify the final delivery at its destination.
 
 ## 5. Task traceability and order
 

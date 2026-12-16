@@ -10,18 +10,7 @@ language: "zh-CN"
 
 # 梦夏（MengXia）决策日志
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
-
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
+[当前行动](IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 本文件记录已接受决策、开放问题、规范冲突和 ADR 索引。详细规范仍以
 `IMPLEMENTATION_SPEC.md` 为主要 Source of Truth。
@@ -1920,6 +1909,13 @@ remain compile-option assertions. This changes no security boundary.
 | `ADR-0019` | Shared core with independently qualified macOS and Ubuntu editions | `ACCEPTED / PLANNING ONLY` | 2026-09-20 |
 | `ADR-0020` | Built-in-first macOS delivery; scoped dependencies retained, reviewed-native exception in ADR-0021 | `ACCEPTED / AMENDED BY ADR-0021` | 2026-09-20 |
 | `ADR-0021` | Reviewed native admission, retained runtime boundaries and explicit residual memory risk | `ACCEPTED / POLICY; NO PRODUCT AUTHORITY` | 2026-09-20 |
+| [ADR-0024](adr/ADR-0024-development-workflow.md) | 按任务取用规范、集中维护当前行动与限定文档检查 | `ACCEPTED` | 2026-12-16 |
+
+### 2026-12-16 开发流程整改
+
+REPO_STALE / ROUTING：六个入口重复维护进度，17 份文档分别声明当前行动，入口工作规则可能被截断。
+CONFLICT：原五文档全读、跨文档复制及 ADR-0010、ADR-0015 的路径限制与本次确认的分级流程存在冲突。
+按 ADR-0024 将规夏扩至八项，由实施计划维护当前行动，保留历史和验证边界。
 
 建议命名：`docs/spec/adr/ADR-0001-short-title.md`。
 

@@ -1,8 +1,12 @@
 mod support;
 
 use std::fs;
+use std::os::unix::fs::{DirBuilderExt, PermissionsExt, symlink};
+use std::path::PathBuf;
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
 
+use sha2::{Digest, Sha256};
 use support::workspace_root;
 
 fn classify(paths: &[&str]) -> String {
@@ -23,6 +27,8 @@ fn classify(paths: &[&str]) -> String {
 
 #[test]
 fn documentation_classification_is_exact_and_fail_closed() {
+    assert_eq!(classify(&["README.md", "AGENTS.md"]), "docs");
+    assert_eq!(classify(&["docs/proposals/流程.md"]), "docs");
     assert_eq!(classify(&["docs/spec/IMPLEMENTATION_SPEC.md"]), "docs");
     assert_eq!(
         classify(&["docs/proposals/TASK-007-GATE-PROPOSAL.md"]),
@@ -36,7 +42,13 @@ fn documentation_classification_is_exact_and_fail_closed() {
     for paths in [
         vec![],
         vec!["docs"],
-        vec!["README.md"],
+        vec!["nested/README.md"],
+        vec!["README.md", "PROJECT-RIGHTS.md"],
+        vec!["PROJECT-RIGHTS.md"],
+        vec!["docs/spec/.."],
+        vec!["docs/spec//x.md"],
+        vec!["docs/spec/.git/x"],
+        vec!["docs/proposals/x.md\nCargo.toml"],
         vec![".github/workflows/ci.yml"],
         vec!["scripts/verify-repository.sh"],
         vec!["docs/provenance/macos-acl-ffi-toolchain-v1.toml"],
@@ -55,6 +67,171 @@ fn documentation_classification_is_exact_and_fail_closed() {
         .expect("CI classifier must start");
     assert!(output.status.success());
     assert_eq!(String::from_utf8(output.stdout).unwrap().trim(), "code");
+}
+
+struct ClassificationRepo(PathBuf);
+
+impl ClassificationRepo {
+    fn new() -> Self {
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let path = std::env::temp_dir().join(format!("mengxia-ci-{}-{stamp}", std::process::id()));
+        fs::DirBuilder::new().mode(0o700).create(&path).unwrap();
+        let repo = Self(path);
+        fs::create_dir(repo.0.join("scripts")).unwrap();
+        for name in [
+            "scripts/classify-ci-change.sh",
+            "scripts/classify-ci-change.py",
+        ] {
+            fs::copy(workspace_root().join(name), repo.0.join(name)).unwrap();
+        }
+        repo.run("git", &["init", "-q", "--template="]);
+        repo
+    }
+
+    fn output(&self, command: &str, args: &[&str]) -> std::process::Output {
+        // Do not inherit GIT_DIR, an outer index, filters, hooks or user identity.
+        Command::new(command)
+            .current_dir(&self.0)
+            .env_clear()
+            .env("PATH", std::env::var_os("PATH").unwrap())
+            .env("HOME", &self.0)
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .args(args)
+            .output()
+            .unwrap()
+    }
+
+    fn run(&self, command: &str, args: &[&str]) -> String {
+        let result = self.output(command, args);
+        assert!(result.status.success(), "{command} {args:?}: {result:?}");
+        String::from_utf8(result.stdout).unwrap().trim().to_owned()
+    }
+
+    fn snapshot(&self, readme: &str, rights: &str) -> String {
+        fs::write(self.0.join("README.md"), readme).unwrap();
+        fs::write(self.0.join("PROJECT-RIGHTS.md"), rights).unwrap();
+        self.run("git", &["add", "--all"]);
+        let tree = self.run("git", &["write-tree"]);
+        self.run(
+            "git",
+            &[
+                "-c",
+                "user.name=fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "commit-tree",
+                &tree,
+                "-m",
+                "fixture",
+            ],
+        )
+    }
+
+    fn scope(&self, base: &str, head: &str) -> String {
+        self.run("./scripts/classify-ci-change.sh", &[base, head])
+    }
+}
+
+impl Drop for ClassificationRepo {
+    fn drop(&mut self) {
+        fs::remove_dir_all(&self.0).unwrap();
+    }
+}
+
+#[test]
+fn classifier_propagates_git_failures_after_resolving_revisions() {
+    let repo = ClassificationRepo::new();
+    let base = repo.snapshot("old", "notice");
+    let head = repo.snapshot("new", "notice");
+    assert_eq!(repo.scope(&base, &head), "docs");
+    // Simulate a missing tree in this isolated fixture, leaving both commits intact.
+    let tree = repo.run("git", &["rev-parse", &format!("{head}^{{tree}}")]);
+    fs::remove_file(
+        repo.0
+            .join(".git/objects")
+            .join(&tree[..2])
+            .join(&tree[2..]),
+    )
+    .unwrap();
+    let result = repo.output("./scripts/classify-ci-change.sh", &[&base, &head]);
+    assert!(!result.status.success());
+    assert!(result.stdout.is_empty());
+}
+
+#[test]
+fn rights_sync_requires_exact_old_and_new_document_blobs() {
+    let repo = ClassificationRepo::new();
+    let row = |name: &str, body: &str| {
+        let hash: String = Sha256::digest(body)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        format!("| {name} | {hash} | 所选协议范围<br>公开说明：保留例外 |\n")
+    };
+    let rights = |date: &str, body: &str| {
+        format!(
+            "采用日期：{date}\n\n| 文件 | 内容 SHA-256 | 范围 |\n|---|---|---|\n{}{}\n原声明\n",
+            row("README.md", body),
+            row("AGENTS.md", "guide")
+        )
+    };
+    fs::write(repo.0.join("AGENTS.md"), "guide").unwrap();
+    let old = rights("2026-12-14", "old");
+    let new = rights("2026-12-15", "new");
+    let base = repo.snapshot("old", &old);
+    let head = repo.snapshot("new", &new);
+    let stale = repo.snapshot("old", &rights("2026-12-14", "wrong"));
+    assert_eq!(repo.scope(&base, &base), "code");
+    assert_eq!(repo.scope(&base, &head), "docs"); // Working copy now differs.
+    assert_eq!(repo.scope(&stale, &head), "code");
+    assert_eq!(repo.scope(&base, &repo.snapshot("new", &old)), "docs");
+    assert_eq!(
+        repo.scope(&base, &repo.snapshot("new", &rights("2026-12-14", "new"))),
+        "docs"
+    );
+    assert_eq!(repo.scope(&base, &repo.snapshot("old", &new)), "code");
+    for invalid in [
+        rights("2026-12-15", "wrong"),
+        rights("2026-12-15", "old"),
+        rights("2026-02-30", "new"),
+        rights("2026-12-13", "new"),
+        new.replace("保留例外", "修改例外"),
+        new.replace("原声明", "新声明"),
+        new.replace(&row("AGENTS.md", "guide"), ""),
+        new.replace(&row("AGENTS.md", "guide"), &row("AGENTS.md", "other")),
+        new.replace(
+            "\n原声明",
+            &format!("{}\n原声明", row("docs/spec/x.md", "x")),
+        ),
+    ] {
+        assert_eq!(repo.scope(&base, &repo.snapshot("new", &invalid)), "code");
+    }
+    // A pre-existing duplicate makes the table ambiguous, even outside the changed rows.
+    let entry = row("AGENTS.md", "guide");
+    let duplicate = entry.repeat(2);
+    let before = repo.snapshot("old", &old.replace(&entry, &duplicate));
+    let after = repo.snapshot("new", &new.replace(&entry, &duplicate));
+    assert_eq!(repo.scope(&before, &after), "code");
+    let missing = repo.snapshot("old", &old.replace(&entry, ""));
+    fs::write(repo.0.join("AGENTS.md"), "changed").unwrap();
+    let incomplete = repo.snapshot("new", &new.replace(&entry, ""));
+    assert_eq!(repo.scope(&missing, &incomplete), "code");
+    assert_eq!(repo.scope(&base, &repo.snapshot("new", &new)), "code");
+    let both = new.replace(&row("AGENTS.md", "guide"), &row("AGENTS.md", "changed"));
+    assert_eq!(repo.scope(&base, &repo.snapshot("new", &both)), "docs");
+    let file = repo.0.join("AGENTS.md");
+    fs::set_permissions(&file, fs::Permissions::from_mode(0o755)).unwrap();
+    assert_eq!(repo.scope(&base, &repo.snapshot("new", &both)), "code");
+    fs::remove_file(&file).unwrap();
+    symlink("changed", &file).unwrap();
+    assert_eq!(repo.scope(&base, &repo.snapshot("new", &both)), "code");
+    fs::remove_file(&file).unwrap();
+    fs::write(&file, "guide").unwrap();
+    fs::write(repo.0.join("Cargo.toml"), "mixed").unwrap();
+    assert_eq!(repo.scope(&base, &repo.snapshot("new", &new)), "code");
 }
 
 #[test]

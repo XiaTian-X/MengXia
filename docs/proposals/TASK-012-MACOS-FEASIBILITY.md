@@ -10,37 +10,12 @@ date: "2026-09-20"
 
 ## 1. 结论
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
-
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Latest completion: reviewed plan §5 pure foundation is DONE with exact PR/main
-evidence in its §9. Implementation and product authority are NONE. Next is the
-non-executing BROKER_FOUNDATION gate draft; older routing below is historical.
-No R0/VM experiment or strict-backend acceptance is authorized.
-
-Current routing amendment / 当前路线更新：ADR-0021 已接受审核准入原生插件方向。
-纯准入基础已经完成；下一步起草 BROKER_FOUNDATION 的有界非执行合同 gate；
-不再要求选择 VM 或重复原生硬内存探针。reviewed profile 明确接受剩余内存 DoS
-风险，但不放宽文件/网络/IPC、身份、Broker/凭据与生命周期边界。产品权限仍为 NONE。
-本文件下文的研究结论、候选与当时下一步属于保留的历史/严格 profile 范围，
-不能覆盖新的方向，也不能作为 reviewed runtime 已合格的证据。
-
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 后续决定：用户已同意“先完成内置功能”，ADR-0020 与规范 §0.7 已接受该首版
 范围及作用域依赖。下文比较/建议保留为决策依据，不再要求重复确认同一方向。
 这没有接受任何执行 backend、未界定资源风险或生产实现启动；第三方 Native
-产品候选保持禁用。后续用户优先推进有界 R0-B 研究，最新结果和下一步统一见
-MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md §9，而不是转向纯 Recipe/ExecutionPlan 草案。
+产品候选保持禁用。后续有界 R0-B 研究已经结束，范围见 MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md §9。
 
 现有 macOS 基础功能与开发工具没有因本轮规划修改失效；两处执行规则已修复。
 但“普通用户、公开 API、直接运行不可信 Mach-O、所有 sandbox 维度 ENFORCED、
@@ -162,13 +137,12 @@ Apple Virtualization 的 `memorySize` 指 guest 看到的物理内存，当前 S
 若未来重新要求不可信 Native，必须有新的明确范围决定及独立可行性验证，
 不能把尚未选择的 VM 等替代架构当成既定方案。
 
-当前应起草 TASK-015 PLAN_FOUNDATION 的有界启动草案；基础实施仍须该 gate，
-但不再等待延期 Native 候选或重复确认产品方向。内置执行资源风险仍未获接受，
-本文不授予生产实现权限。
+TASK-015 PLAN_FOUNDATION 的基础实施仍须单独启动，不依赖延期的 Native 候选。
+本文不授予生产实现权限，审核准入范围的剩余风险决定见 ADR-0021。
 
 ## 6. 停止条件
 
 本轮已经重复验证最有希望的现有 API 路径，不建议再围绕同一 API 增加措辞审查。
 只有发现新的公开机制及可重复证据才考虑重开延期 Native 候选。
-已接受的内置路线按 §0.7 推进，当前停在启动草案阶段，不是再次等待方向选择。
+已接受的内置路线按规范 §0.7、§0.8 推进。
 Ubuntu 不在当前验证或修复范围，亦不作为绕过 macOS 阻塞的借口。

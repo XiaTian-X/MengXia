@@ -12,20 +12,9 @@ reviewed_spec: "IMPLEMENTATION_SPEC.md v1.1.65"
 
 ## Current disposition: reviewed-native direction accepted — 2026-09-20
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
+[当前行动](IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Broker 当前本地复核（2026-09-21）：v0.1.1 已接受并完成纯合同本地实现；完整
+Broker 历史本地复核（后续结项见 Broker 提案 §17，2026-09-21）：v0.1.1 已接受并完成纯合同本地实现；完整
 Developer 门禁 PASS，未发现新的 scope 内阻断。详细命令、范围与未执行项见
 `docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md` §15。scope 仍为 IN_PROGRESS，
 等待 reviewed PR/main；不是外部审计、真实第二 UID 或生产安全资格 PASS。
@@ -51,20 +40,13 @@ merged-main verification; completion evidence is in reviewed plan §9. No unreso
 blocking finding was found within that pure scope. Implementation/product authority
 are NONE. This does not claim an independent external runtime audit.
 
-Foundation completion (2026-09-20): the pure reviewed-native foundation is DONE
-with PR #16 and exact merged-main evidence in reviewed plan §9 and the scoped
-lifecycle ledger. Its implementation authority is revoked to NONE; product authority
-remains NONE. Old strict TASK-012 stays BLOCKED and its parent is not completed.
-Next is drafting the non-executing BROKER_FOUNDATION gate, not implementing Broker,
-launching plugins or repeating R0/VM experiments. Earlier start/validation/routing
-statements below are historical and cannot grant current implementation authority.
 
 ADR-0021 accepts reviewed-only native admission with explicit residual
 host-memory/DoS risk and retained OS filesystem/network/IPC, custody, Broker and
 lifecycle boundaries. It is not all-ENFORCED SANDBOX_ONLY or blanket TRUSTED_NATIVE.
 The pure admission foundation in REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md §5
-is complete; its scoped implementation authority is NONE. Next is drafting
-BROKER_FOUNDATION without implementation authority. Product authority remains
+and the [Broker foundation](../proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md) §17
+are complete within their own scopes. Both authorities are revoked. Product authority remains
 NONE, no candidate runtime is qualified, and unknown/unreviewed packages stay
 disabled. Necessary scoped refactoring is permitted with regression/compatibility
 evidence. Existing DONE, protocol bytes and applied migrations remain unchanged.
@@ -247,8 +229,8 @@ mechanism is still unproven, and OQ-001/OQ-002/OQ-006 acceptance plus exact-tupl
 production/hosted evidence remain required. Correcting draft assumptions is not
 security acceptance. Only if new mechanism/evidence justifies reopening this
 deferred candidate must its backend feasibility be resolved before its start gate.
-Production implementation of that proposal is not the current action; bounded
-R0-B research has now been authorized as described above.
+Both R0-B batches have ended. Their evidence does not authorize another run
+or a production implementation. See [the active scope](IMPLEMENTATION_PLAN.md#current-action).
 
 ## TASK-011 POST-COMPLETION SESSION CORRECTION VERIFIED / DONE
 
@@ -1028,7 +1010,7 @@ Category: `REPO_STALE / CONFLICT`
   main-only push CI, same-group cancellation, one repository-level baseline and one
   component execution per task. Standalone task commands retain their historical
   aggregate defaults; formal code evidence retains all owned mappings and the
-  separate real second-UID job. The docs-only allowlist is limited to `AGENTS.md`,
+  separate real second-UID job. Before ADR-0024 the docs-only allowlist was limited to `AGENTS.md`,
   `docs/spec/**` and `docs/proposals/**`; machine-consumed `docs/provenance/**` and
   unknown future documentation subtrees fail closed to code.
 - Scope is limited to workflow, verification scripts, orchestration tests and
