@@ -13,35 +13,10 @@ repository_head_reviewed: "4fcf3470a6a98ad09feaf12152cee8c69740e467"
 
 ## 0. Strict-profile gate verdict
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Latest completion: reviewed plan §5 pure foundation is DONE with exact PR/main
-evidence in its §9. Implementation and product authority are NONE. Next is the
-non-executing BROKER_FOUNDATION gate draft; older routing below is historical.
-No R0/VM experiment or strict-backend acceptance is authorized.
-
-Current routing amendment / 当前路线更新：ADR-0021 已接受审核准入原生插件方向。
-纯准入基础已经完成；下一步起草 BROKER_FOUNDATION 的有界非执行合同 gate；
-不再要求选择 VM 或重复原生硬内存探针。reviewed profile 明确接受剩余内存 DoS
-风险，但不放宽文件/网络/IPC、身份、Broker/凭据与生命周期边界。产品权限仍为 NONE。
-本文件下文的研究结论、候选与当时下一步属于保留的历史/严格 profile 范围，
-不能覆盖新的方向，也不能作为 reviewed runtime 已合格的证据。
-
-
-Scheduling update: the user prioritizes bounded R0-B research; latest results and
-next evidence conditions are indexed in MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md
-section 9, not this product proposal. ADR-0020 retains built-in-first
+Historical scheduling: the bounded R0-B research is complete. Its limits are
+recorded in MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md section 9. ADR-0020 retains built-in-first
 macOS delivery. This unaccepted
 Native candidate is DEFERRED and remains feasibility-blocked; it is not the gate
 for the pure/non-executing foundations in Specification §0.7. A built-in execution

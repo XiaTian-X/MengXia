@@ -1,33 +1,53 @@
 # MengXia 项目指南
 
-本文件是项目入口地图，不替代详细规范。
+先确认目标仓、工作区、操作对象、授权和实际影响，包含生成物、暂存区及工具的间接写入。
+只查用法、历史或状态时直接查对应来源。任务变化时先重判，只补读新增事项所需的原文。
 
-## 必读文档
+## 当前状态
 
-开始分析、规划或实现前，按顺序阅读：
+- 初次接管先核对仓库现状和[当前行动](docs/spec/IMPLEMENTATION_PLAN.md#current-action)。查进度同时核对[生命周期记录](docs/spec/task-lifecycle-records.toml)。历史记录、完成标记和其他仓的指令均不授予新权限。
 
-1. `docs/spec/IMPLEMENTATION_SPEC.md` — 目标架构与规范性要求（主要 Source of Truth）
-2. `docs/spec/DECISIONS.md` — 已接受决策、开放问题与冲突记录
-3. `docs/spec/IMPLEMENTATION_REVIEW.md` — 当前实现可行性、安全审查与阻塞项
-4. `docs/spec/IMPLEMENTATION_PLAN.md` — 当前阶段、任务顺序与验收条件
-5. `docs/spec/PROJECT_INTAKE_REPORT.md` — 当前 repository/host/tooling 的只读基线证据
+## 工作规则
 
-若文档与仓库现实不一致，不得静默解决。先记录差异，并按规范中的
-`EXPECTED_GAP`、`SPEC_STALE`、`REPO_STALE`、`CONFLICT` 或 `UNKNOWN` 分类。
+- 讨论、只读审查只交付结论。改动前核对范围、既有差异、必须保留的行为和验证方法。已明确授权且仍覆盖的步骤不重复请示。保留用户工作，禁止绕过审查、钩子和 CI。
+- 存在适用于本任务的 `BLOCKER` 或 `BLOCKED` 时，仅做证据、决策和文档工作。冲突先按 `EXPECTED_GAP`、`SPEC_STALE`、`REPO_STALE`、`CONFLICT` 或 `UNKNOWN` 记录。不得猜测 `OPEN` 或 `TBD`。变更 `CONFIRMED` 项先有获接受的 ADR。
+- macOS 先行，Ubuntu 延后。纯准入和 Broker 基础已完成，实施和产品权限均为 `NONE`。严格 TASK-012 仍阻塞。不得据此启动原生插件、重跑历史实验或接通产品运行时。
+- 内置路线遵循规范 §0.7、§0.8。BROKER_FOUNDATION 仅为内存合同。执行资格验证后才进入 BROKER_PERSISTENCE（0003/0004），真实 Run、租约和审计由 RUN_INTEGRATION（0005）验收。保留分阶段验收、独立复审和证据留存。
+
+## 本仓按需阅读
+
+| 任务 | 阅读范围 |
+| --- | --- |
+| 只查命令、历史、状态或记录反馈 | 查命令定义、相应记录或计划对应段落即可，不启动构建或生成 |
+| 维护文档、脚本或测试 | 查受影响的原文、调用方、维护来源和对应验证。涉及行为、接口、权限或准入时同时走下行 |
+| 开发、修复或审查实现 | 按下列顺序读适用章节，至少核对规范、审查阻塞项和计划中的任务合同。对照受影响的决策、平台事实和专项 gate |
+| 架构、安全、权限、数据迁移、正式验收或其他高风险变更 | 按序核对下列五份文档及专项方案。执行前核对独立复审、恢复验证、明确授权和停止条件 |
+
+1. [实现规范](docs/spec/IMPLEMENTATION_SPEC.md) 定义需求、边界、验收与测试编号。实施前读 §0、§29 及相关章节。
+2. [决策日志](docs/spec/DECISIONS.md) 记录决策和冲突。架构或强约束调整先登记，必要时建立 ADR。
+3. [实施审查](docs/spec/IMPLEMENTATION_REVIEW.md) 核对当前适用的阻塞项与风险处置。
+4. [实施计划](docs/spec/IMPLEMENTATION_PLAN.md) 维护当前行动、任务顺序及验收合同，按 §4 确认前置义务。
+5. [接管报告](docs/spec/PROJECT_INTAKE_REPORT.md) 提供仓库、宿主和工具链基线。依赖当前环境时另验实况。
 
 ## 按任务取用 规夏 GuīXià 规范
 
-本仓只采用下列四项，跟随 `1.x` 正式版。完成上述必读后，先确认目标仓、操作对象和预期影响（包括工具间接写入），逐项判断。若入口被截断，补读本文件末尾的「工作规则」。
+本仓跟随 `1.x` 正式版，仅采用以下八项。先判断实际影响，逐项取用。未命中时跳过清单和正文。
 
-- 首页：编写、修改或审查根目录 `README.md`，或通过配置、模板、生成逻辑、许可工具等改变该页时，读 `docs/project-readme.md`。先核实各区域的维护来源和最终写入方。作品或子目录的同名文件不触发本项。
-- 项目命名：制定、修改或审查展示名、品牌图替代文本、GitHub About 或项目标识时，读 `docs/project-naming.md`。涉及名称或跨仓关系时，另取同一提交的 `registry/projects.toml`（独立于 `files`），用 `projects.mengxia` 和 `https://github.com/XiaTian-X/MengXia` 核实身份。登记不明时单列「待确认」。审查 About 要查实际简介并记下读取时间和原文，改名或修改远端信息需另有授权。
-- 个人署名：编写、修改或审查个人公开署名时，读 `docs/personal-attribution.md`。核实身份和适用范围，保留固定原文、历史记录和第三方指定署名。
-- 发布版本：仅制定、分配或审查发布版本号时读 `docs/project-versioning.md`，先确认独立发布对象和版本历史。普通提交、内部测试和固定输入重建不分配新号。
+- 首页：编写或审查根 `README.md`、直接或经配置、模板、许可工具等改变首页时读 `docs/project-readme.md`。先核实各区块的维护来源和最终写入方。子目录或作品的同名文件不触发。
+- 项目命名：制定、修改或审查展示名、品牌图替代文本、GitHub About 或项目标识时读 `docs/project-naming.md`。涉及名称或跨仓关系时另取同一提交的 `registry/projects.toml`（独立于 `files`），用 `projects.mengxia` 和 `https://github.com/XiaTian-X/MengXia` 核实身份。登记不明记待确认。审查 About 记录实际原文和读取时间，改名或远端修改须另有授权。
+- 个人署名：编写、修改或审查个人公开署名时读 `docs/personal-attribution.md`。核实身份与适用范围，保留固定原文、历史记录和第三方指定署名。
+- 发布版本：制定、分配或审查发布版本号时读 `docs/project-versioning.md`。核实独立发布对象和版本历史。普通提交、内部测试和固定输入重建不分配新号。
+- 开发流程：制定开发方案、实施或审查变更、修复缺陷及验收交付时读 `docs/development-workflow.md`。只核对现有页面或单项规范时按该主题处理。
+- Agent 协作：分工、交接、整合或独立复审时读 `docs/agent-collaboration.md`。明确基线、写入边界、整合人和复审独立性。单人连续处理无需拆分。
+- Git：准备、审查或执行提交、推送及核对远端交付时读 `docs/git-workflow.md`。仅查历史不触发。核对实际暂存树、全部新增历史和远端结果。提交、推送、合并、发布分别按授权执行。
+- 项目规范：制定或调整正式规范、维护跨 Agent 文档约定、按通用规则汇总审查判定时读 `docs/project-standard.md`。区分文档符合性、工具兼容性和实际验收，建议项单列。
 
-只查用法、状态或历史，运行既有命令、按已确认输入离线重建或仅记录反馈，若均未命中，跳过规夏清单和正文。单个操作涉及多项时，先核对全部影响。例如完整审查含项目名和署名的首页时取前三项。
+只查用法、状态或历史，运行既有命令、按固定输入离线重建或仅记录反馈，未命中时不取规夏。
+完整审查含名称和署名的首页取前三项。开发中追加提交时只补 Git 项。跨仓各自确认身份、范围、版本方式和权限，分别记录结果。仅同源且接受同一版本时共用清单。影响不明先只读核实。
 
-- 目标仓、对象或影响改变时，先重判再行动。新任务首次命中时只取一次清单。同一任务追加或交接时，沿用已核验的清单和提交，只补读新命中项。按职责实读适用原文，不能只凭摘要或转述下结论。
-- 跨仓分别核实身份、采用项、版本方式和授权，分别记录结果，不继承其他仓的规则或权限。仅同源且接受同一版本的仓库共用清单，各自校验所需文件。影响不明时先只读核实，暂停无法拆分的关联写入。本仓准入、构建、分支、审核和 CI 要求照常适用。
+### 首次命中时核验
+
+同一任务只读一次清单。追加或交接时沿用已核验的清单与提交，只补读新命中项。按职责实读原文。
 
 1. 原样读取以下完整清单地址，保留 `main/`，不要自行拼接。
 
@@ -37,68 +57,25 @@
 2. 将 40 位小写十六进制的 `source_commit` 和上述原路径代入 `https://raw.githubusercontent.com/XiaTian-X/GuiXia/{source_commit}/{path}`。每份规范按 `files` 对应原路径的 64 位小写十六进制 SHA-256 校验原始字节，通过后再使用。记录实际版本、完整提交、路径和校验结果。
 3. 来源不可核实、清单无效、越界、缺项或摘要不符时，相关结论记「待确认」，暂停受影响的写入。跨主版本需评估迁移。仅有维护者已确认的固定回退时才可整次按该提交重核并说明原因，不改用开发稿或旧缓存。保留本仓既有准入、许可与历史，冲突按上文分类记录。
 
-## 当前状态
+## 记录与检查
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
+- 按实际影响分档。小改动可在回复中记录范围和验证，无需变更单。普通和高风险改动复用已有工单或计划，按需取同一清单的 `docs/templates/change-brief.md` 补缺项。高风险补充分步验收与回退。已约定的必验项照常执行。
+- 文档验证用 `scripts/verify-repository.sh docs`，代码开发验收用 `scripts/verify-repository.sh developer` 并补专项检查。快速反馈不能替代正式证据。CI 分类与回退见 [ADR-0024](docs/spec/adr/ADR-0024-development-workflow.md)。保留 PR、合并门禁及合并后 main 复验。
+- 变更受管文件时核对允夏许可范围和例外。阶段结束记录已验、未验和证据位置。当前行动只改计划，历史保存在[执行记录](docs/proposals/REVIEWED-EXECUTION-HISTORY.md)和对应专项提案中。
 
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
+## 已验收范围索引
 
-当前草案：`docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md` v0.1.1。
-2026-09-21 已起草纯 Run-input read 判定与审计候选合同，仍为 DRAFT，待审查和
-显式接受；没有 BROKER_FOUNDATION 实施授权，原生执行/持久化权限不变。
-复审修复：沿用 Resource ID + member ordinal，并显式区分插件信任、ProjectTrust、
-审核与 runtime 判定；只修正文档合同，不修改已实现功能或授予启动权限。
+TASK-001/TASK-002/TASK-004/TASK-003、TASK-005 至 TASK-009、TASK-010 foundation、TASK-011 complete。
+下列字段供现有追踪测试核对。历史授权已撤销，不代表父任务完成。
 
-Foundation completion (2026-09-20): the pure reviewed-native foundation is DONE
-with PR #16 and exact merged-main evidence in reviewed plan §9 and the scoped
-lifecycle ledger. Its implementation authority is revoked to NONE; product authority
-remains NONE. Old strict TASK-012 stays BLOCKED and its parent is not completed.
-Next is drafting the non-executing BROKER_FOUNDATION gate, not implementing Broker,
-launching plugins or repeating R0/VM experiments. Earlier start/validation/routing
-statements below are historical and cannot grant current implementation authority.
-
-ADR-0021 已接受“审核准入原生插件”方向：独立原生进程、逐版本/精确产物与依赖
-闭包审核、最小权限与持续撤销。只对 reviewed profile 明确接受未建立硬物理内存
-限制的宿主 DoS 剩余风险；文件/网络/IPC、可执行身份、Broker/凭据、生命周期等
-边界不放宽，不等于 SANDBOX_ONLY 或无限权限 TRUSTED_NATIVE。
-
-纯准入判定基础已按 `docs/proposals/REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md` §9
-完成，scope 为 DONE，实施与产品 authority 均为 NONE。下一步仅起草 BROKER_FOUNDATION gate。
-用户允许必要时重构已实现代码，但须限定必要接口/测试、保留功能/数据/协议兼容
-及回归证据；不要求整体重写，不自动授权生产执行或外部插件运行。
-
-R0/R0-B 证据保持原结论；原严格 TASK-012 候选继续 BLOCKED，新 profile 不继承
-其全维度 ENFORCED 要求或 PASS。此前 VM 比较和反复硬内存研究不再是当前动作。
-Ubuntu 继续延后，内置集成先行；纯 scoped 完成不能冒充父任务 DONE。
-
-- 项目阶段：Implementation / Phase 3A Plugin private protocol；TASK-001、TASK-002、TASK-004、TASK-003、TASK-005、TASK-006、TASK-007、TASK-008、TASK-009、TASK-010 foundation、TASK-011 complete
-- 实现范围：V1 / MVP
-- 已接受双版本方向：ADR-0019；macOS / Ubuntu 共用业务核心、独立验收。先完成 macOS，再启动 Ubuntu；Ubuntu 版本选择、接管、开发和产品 CI 搁置。ADR-0020 接受 macOS 内置集成优先；ADR-0021 接受后续审核准入第三方方向，产品安装/激活/执行仍保持禁用；TASK-015 草案保留为独立后续工作。作用域依赖以规范 §0.7 为准；内置执行仍须独立 profile 验证，凭据/Broker/Rights/Admin 等适用安全门禁不降低。既有 DONE 不表示 Linux 支持；当前产品实现权限仍为 NONE。
-- 当前仓库：TASK-001/TASK-002/TASK-004/TASK-003/TASK-005/TASK-006/TASK-007/TASK-008/TASK-009、TASK-010 foundation、TASK-011 已完成；原 TASK-009 implementation head `fa7a0047c95c8b8eba12e859284223a1a78f51e2` 与 reviewed run `34552988098` 保留为交付证据，completion-gate correction `decfc82fadfd2a26221007fc67a5bc189845985d` 由 reviewed run `34554608874` 覆盖，post-completion ledger-validation correction `c3fa74a` 由 exact descendant head `05bce461b18fad6da77efe085913c1142c98c9e6` 的 reviewed run `34559210695` 覆盖；MAINT-001 已由 PR `#1` 合并为 `2dd5bcb76a8eb6b804ef55b10d78dd715bdaebe4`，最终 PR run `34565503807` 与 merged-main run `34566194911` 为正式证据；TASK-010 foundation implementation head `e2311ed1dea992ce85db2547a1af799d0d8cf045` 由 PR `#4` reviewed run `34667611801` 覆盖；TASK-011 PR head `fc817200d2a60c88c4d16cc5e4c60a6be2dd1cbf` 由 run `34761111053` 覆盖，合并提交 `8416e01335e4fb8ff58e3381cf888fbcf69b9005` 由 main run `34761648787` 覆盖；TASK-011 session correction head `96bc2224030fd054f3f272a4ee6ee5a179766ec6` 由 PR `#14` run `34808311370` 覆盖，合并提交 `b7ce104750a5aff54ee7576d2adb0ceb0c1fa3d2` 由 main run `34808937770` 覆盖，PR/main CodeQL runs `34808310341` / `34808937066` 均通过
-- MAINT-002 CI 维护已完成：PR `#5` run `34676854969` 与合并提交 `19e2e613728c2a2c11f6c3dfc185b04e3a625316` 的 main run `34677363307` 均已核验；执行规则见 ADR-0015，详细证据见 MAINT-002 规划 §12。
-- MAINT-003 工具链维护已完成：PR `#8` run `34731852394` 与合并提交 `7b6fa4f17373ab94aa86057d8ddc9b4d23c23b8c` 的 main run `34732388943` 均已核验；详细证据及覆盖边界见 MAINT-003 规划 §14。
-- Build-host ACL 安全修复已完成：PR `#10` run `34739311995` 与合并提交 `632a2aac725001332fb8541806abe9cdcfcc65ee` 的 main run `34739722410` 均已核验；精确证据见 IMPLEMENTATION_PLAN.md 的 ACL correction completion。
-- 当前实施与产品权限均为 `NONE`；纯准入基础、TASK-011 authority 均已撤销。下一步仅起草 BROKER_FOUNDATION gate；TASK-012+、root rebind、Admin、Plugin installation/activation、production spawn/kill/sandbox/Broker、Credential、Rights 与 destructive behavior 仍未授权
-
+```text
 MAINT002_DECISION: ADR-0015
-当前 task 表的 DONE 仅表示已接受的 macOS 范围完成，可以满足 macOS 后续任务和 TASK-023；不等待 Ubuntu，也不声称双版本完成。TASK-012 必须区分前置可行性、封闭测试资格验证与最终生产资格验证；完整 hostile-suite 不是编写其实现的前置条件，但硬内存可行性仍未通过；该阻塞针对严格 profile，reviewed profile 按 ADR-0021 单独验收，产品 authority 仍为 NONE，已完成的纯基础不授予后续实施权限。
 
 MAINT003_DECISION: ADR-0016
 MAINT003_LIFECYCLE: DONE
 MAINT003_IMPLEMENTATION_AUTHORITY: NONE
 MAINT003_PRODUCT_AUTHORITY: NONE
 
-2026-09-13 MAINT-003 已通过 reviewed PR 与 merged-main 验收，历史启动授权已撤销。
-ADR-0016 的工具链规则继续有效；工具版本与产品范围未改变，常驻修复代理未启用。
 
 MAINT002_LIFECYCLE: DONE
 MAINT002_IMPLEMENTATION_AUTHORITY: NONE
@@ -162,21 +139,4 @@ TASK009_SPECIFICATION_VERSION: 1.1.34
 TASK009_LIFECYCLE: DONE
 TASK009_IMPLEMENTATION_AUTHORITY: NONE
 TASK009_PROPOSAL: docs/proposals/TASK-009-GATE-PROPOSAL.md
-
-## 工作规则
-
-内置路线按规范 §0.7：启动前确定分阶段验收规则/文件/测试，首次实施中建立
-验证器，记录或消费完成状态前必须通过。BROKER_FOUNDATION 仅为纯内存合同；
-执行资格验证后才进入 BROKER_PERSISTENCE（0003/0004），真实 Run/租约/审计组合
-由 RUN_INTEGRATION（0005）验收。不得跳迁移、伪造产品 Run 或用纯合同替代持久化。
-
-2026-09-13 独立 ACL 修复历史启动：用户曾授权 BUILD_ACL_CORRECTION_ONLY，范围见
-DECISIONS.md 的 Build-host ACL correction start；现经 reviewed PR/main 验收，
-该临时授权已撤销。本修复未升级工具、未改产品代码，未授权 TASK-011+。
-
-- 首次接管时先检查项目和文档，不直接修改实现代码。
-- `IMPLEMENTATION_REVIEW.md` 仍有适用于当前 task 的 `BLOCKER` 或 plan 标记 `BLOCKED` 时，只能执行证据、决策和文档工作，不得初始化实现代码。
-- 以 `IMPLEMENTATION_SPEC.md` 中的 `CONFIRMED` 条目为强约束。
-- 架构冲突或强约束变更必须先记录到 `DECISIONS.md`，必要时建立 ADR。
-- 每个实施阶段开始前确认前置决策，结束后运行相应验证命令并更新计划状态。
-- 不编造标记为 `OPEN` 或 `TBD` 的选择和指标。
+```

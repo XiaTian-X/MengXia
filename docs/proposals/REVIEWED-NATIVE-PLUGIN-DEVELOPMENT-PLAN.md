@@ -8,20 +8,9 @@ decision: "ADR-0021"
 
 # 审核准入原生插件开发计划
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-当前具体草案（2026-09-21）：BROKER-FOUNDATION-GATE-PROPOSAL.md v0.1.1。
+历史起草检查点（2026-09-21，已由 Broker 提案 §17 结项）：BROKER-FOUNDATION-GATE-PROPOSAL.md v0.1.1。
 仅定义无执行权的 Run-input read / audit 候选合同；仍待审查与显式接受，
 不授权实现，不改变本计划 §9 的已完成基础或后续执行/持久化顺序。
 复审修正成员定位为既有 Resource ID + ordinal，并增加独立 plugin_trust fact；
@@ -212,8 +201,8 @@ cargo fmt --all --check
 ```
 
 按现有 CI 策略补齐完整 formal/second-UID/supply 证据后才完成该 code scope；
-已有稳定 ID 不删减，纯基础完成不会解除任何生产 blocker。下一步先起草
-BROKER_FOUNDATION gate，完成该前置后才进入原生执行 profile 的有界实施 gate；
+已有稳定 ID 不删减，纯基础完成不会解除任何生产 blocker。BROKER_FOUNDATION 是
+原生执行 profile 有界实施的前置条件，结项见 Broker 提案 §17。
 不回到相同硬内存探针，也不自动引入 VM。
 
 ### 5.4 启动审查冻结的实现合同
@@ -261,12 +250,12 @@ TEST-REVIEWED-CONTRACT-001 映射到
 | 分类 | 本次处理 | 后续必须闭合 |
 |---|---|---|
 | CONFLICT：第三方必须全硬限制 vs 审核准入 | ADR-0021 + Specification §0.8 + 新义务，旧 AC 不改写 | profile 逐维度证据；不是强隔离同义词 |
-| SPEC_STALE：当前动作仍为 R0-B/VM 选择 | §5 已完成；全入口转为起草 BROKER_FOUNDATION，研究正文明确历史范围 | 不再循环探测同一失败机制 |
+| SPEC_STALE：当前动作仍为 R0-B/VM 选择 | §5 已完成；当时转为起草 BROKER_FOUNDATION，研究正文明确历史范围 | 不再循环探测同一失败机制 |
 | EXPECTED_GAP：没有 production sandbox、准入/撤销服务 | 首个纯合同 gate 与后续职责分开 | 候选 tuple/OS 边界、Admin、发布信任根/撤销/持久化 |
 | UNKNOWN：性能、GPU/媒体可用性、具体资源数值 | 不编造预算/性能，不删除媒体目标 | 使用代表性工作负载与原生路径实测 |
 
 本阶段仅完成 §5 基础模块，正式结项证据见 §9；不宣称产品准入完成，安装、第三方包
-运行与环境改动仍未授权。下一步起草 BROKER_FOUNDATION gate，不再重复选择已接受方向。
+运行与环境改动仍未授权。当时的 BROKER_FOUNDATION 起草步骤已完成。
 
 ## 7. 本地实现与验证记录（历史检查点） — 2026-09-20
 
@@ -362,7 +351,7 @@ product authority 仍为 NONE；父 TASK-012 NOT_CLAIMED，严格 Native 候选�
 变更归类为 docs-only；按既有 code PR/main 门禁复验。该记录修正不改变上述产品
 代码 tree 的实施证据；其最终 PR/main 引用记录在结项 PR 中，避免递归证据提交。
 
-下一步仅起草 Specification §0.7 的 BROKER_FOUNDATION gate：明确纯 typed
+当时的后续工作（已完成）为起草 Specification §0.7 的 BROKER_FOUNDATION gate：明确纯 typed
 request/Run/lease/policy/audit facts 的输入、拒绝与有界成本，不执行 IO，不伪造真实
 Run，不签发生产授权。精确文件、测试、前置与未完成义务需在草案中冻结，另行接受
 后才开始实现；不跳过 Broker 直接进入原生执行，也不重复相同内存探针。

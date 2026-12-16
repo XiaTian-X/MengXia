@@ -11,31 +11,7 @@ decision: "ADR-0019"
 
 ## 1. 目标和本轮边界
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
-
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Latest completion: reviewed plan §5 pure foundation is DONE with exact PR/main
-evidence in its §9. Implementation and product authority are NONE. Next is the
-non-executing BROKER_FOUNDATION gate draft; older routing below is historical.
-No R0/VM experiment or strict-backend acceptance is authorized.
-
-Current routing amendment / 当前路线更新：ADR-0021 已接受审核准入原生插件方向。
-纯准入基础已经完成；下一步起草 BROKER_FOUNDATION 的有界非执行合同 gate；
-不再要求选择 VM 或重复原生硬内存探针。reviewed profile 明确接受剩余内存 DoS
-风险，但不放宽文件/网络/IPC、身份、Broker/凭据与生命周期边界。产品权限仍为 NONE。
-本文件下文的研究结论、候选与当时下一步属于保留的历史/严格 profile 范围，
-不能覆盖新的方向，也不能作为 reviewed runtime 已合格的证据。
-
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 同一仓库、同一业务核心，分别验收和交付 macOS 版与 Ubuntu 版。
 按用户最新决定，先完成 macOS 版，再启动 Ubuntu；当前不并行开发两版。
@@ -86,7 +62,7 @@ CI 使用 Ubuntu runner 做分类等工作，不代表 Ubuntu 产品已经被构
 ### 当前：完成 macOS 版
 
 ADR-0020 已接受先完成 macOS 内置功能，第三方 Native 安装/激活/执行延后。
-后续用户已将有界 R0-B 原生研究设为当前优先项；批次结果及下一步统一见
+有界 R0-B 原生研究已结束，批次结果见
 MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md §9，不把已结束批次当成新的实验授权；
 规范 §0.7 的非执行性基础在技术依赖上仍不等待
 原 TASK-012 Native 候选。内置执行仍有自己的 profile/资源/隔离验证门禁，
@@ -143,7 +119,7 @@ Ubuntu foundation 稳定后，为目标架构的 Plugin package 制定版本化�
 - macOS：现有 `TASK-012-GATE-PROPOSAL.md` 仅约束已延期的 Native candidate。
   只有出现新机制或可重复证据才考虑重开；届时仍须解决 hard-memory、镜像绑定、
   same-image re-exec 和 lifecycle 的真实证据，不能把该候选当成已合格的内置后端。
-  当前已由用户重开有界 R0-B 取证，不直接实施该旧草案，也不转向 TASK-015。
+  有界 R0-B 取证已经结束，未授权实施旧草案。
 - Ubuntu：当前搁置，未来 B 完成后接受独立 backend gate；可在 A 后另行限定可行性取证。
   必须证明 filesystem/network/process/IPC/resources 的完整强制隔离、精确镜像绑定、
   无不受限执行窗口、限额/终止/回收及 hostile matrix。不能凭机制清单直接接受。
@@ -207,7 +183,7 @@ macOS 主机不自动连接 Ubuntu 代执行，不增加远程服务或网络暴
 
 本轮完成：架构决策、canonical 依赖解释、macOS 优先计划、草案范围和接管说明
 保持一致，通过文档门禁；不声称实现完成。
-下一步按用户后续优先级推进 R0-B 原生取证；PLAN_FOUNDATION 保留为独立后续工作，
+PLAN_FOUNDATION 保留为独立后续工作，
 不新增其对 Native 的技术依赖。也不索取 Ubuntu 版本/架构或提前细化
 Linux 实现。Ubuntu 路线留待 macOS 完成后重新接管。
 仅当真实新证据改变安全合同、

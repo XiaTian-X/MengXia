@@ -9,20 +9,11 @@ date: "2026-09-21"
 
 ## Current local observation — 2026-09-20
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
+[当前行动](IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
+接管时区分本地工作区、暂存树与公开分支。按任务核对当前宿主和工具实况，历史记录不证明环境未变。
 
-2026-09-21 implementation intake: BROKER_FOUNDATION v0.1.1 is accepted and locally
+Historical 2026-09-21 implementation intake (superseded by Broker proposal §17): BROKER_FOUNDATION v0.1.1 is accepted and locally
 implemented on the same HEAD plus worktree. Full Developer validation passed;
 exact commands and unverified hosted/production boundaries are in Broker proposal
 §15. Existing completed ledger evidence, dependencies, wire and migrations remain
@@ -59,20 +50,13 @@ actions/c-cpp/rust. No protection or scan configuration was changed. Main Rust
 analysis retains one historical dismissed fixture false positive; no open alert
 was found at the exact completion head. This is not a claim of zero security risk.
 
-Foundation completion (2026-09-20): the pure reviewed-native foundation is DONE
-with PR #16 and exact merged-main evidence in reviewed plan §9 and the scoped
-lifecycle ledger. Its implementation authority is revoked to NONE; product authority
-remains NONE. Old strict TASK-012 stays BLOCKED and its parent is not completed.
-Next is drafting the non-executing BROKER_FOUNDATION gate, not implementing Broker,
-launching plugins or repeating R0/VM experiments. Earlier start/validation/routing
-statements below are historical and cannot grant current implementation authority.
 
 ADR-0021 accepts reviewed-only native admission with explicit residual
 host-memory/DoS risk and retained OS filesystem/network/IPC, custody, Broker and
 lifecycle boundaries. It is not all-ENFORCED SANDBOX_ONLY or blanket TRUSTED_NATIVE.
 The pure admission foundation in REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md §5
-is complete; its scoped implementation authority is NONE. Next is drafting
-BROKER_FOUNDATION without implementation authority. Product authority remains
+and the [Broker foundation](../proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md) §17
+are complete within their own scopes. Both authorities are revoked. Product authority remains
 NONE, no candidate runtime is qualified, and unknown/unreviewed packages stay
 disabled. Necessary refactoring requires a subsequent precise accepted scope and
 regression/compatibility evidence. Existing DONE, protocol bytes and applied migrations remain unchanged.
@@ -388,7 +372,7 @@ is NOT_ENABLED; no product authority or later-task dependency was added.
 | secret store、Provider、Rights、retention 未决定 | `UNKNOWN / LATER BLOCKING` | close OQ-004/OQ-005/OQ-008/OQ-009 at their documented gates |
 | Repository-local TASK-001 build/lint/test/supply-chain/doc commands 已存在并在当前 arm64 macOS 复核通过 | `FACT / VERIFIED` | 保留这些 gates；后续 task 必须在开始前增加自身稳定 AC/TEST registry 与完成证据 |
 
-## First safe next action
+## Historical foundation handoff
 
 TASK-001/TASK-002/TASK-004/TASK-003/TASK-005/TASK-006/TASK-007/TASK-008/TASK-009 are implemented and verified. Reviewed
 runner-XIP CI run `32695815747` proves TASK-004, reviewed real-second-UID run

@@ -7,30 +7,7 @@ date: "2026-09-20"
 
 # 原生执行边界候选比较
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
-
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Latest completion: reviewed plan §5 pure foundation is DONE with exact PR/main
-evidence in its §9. Implementation and product authority are NONE. Next is the
-non-executing BROKER_FOUNDATION gate draft; older routing below is historical.
-No R0/VM experiment or strict-backend acceptance is authorized.
-
-Current routing amendment / 当前路线更新：ADR-0021 已接受审核准入原生插件方向。
-纯准入基础已经完成；下一步起草 BROKER_FOUNDATION 的有界非执行合同 gate；
-不再要求选择 VM 或重复原生硬内存探针。reviewed profile 明确接受剩余内存 DoS
-风险，但不放宽文件/网络/IPC、身份、Broker/凭据与生命周期边界。产品权限仍为 NONE。
-本文件下文的研究结论、候选与当时下一步属于保留的历史/严格 profile 范围，
-不能覆盖新的方向，也不能作为 reviewed runtime 已合格的证据。
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 BOUNDARY_BACKEND_SELECTION: NONE
 BOUNDARY_PRODUCT_AUTHORITY: NONE
@@ -208,7 +185,7 @@ macOS guest 则增加恢复镜像、安装/升级、系统状态、发行条件�
 
 | 阶段 | 做什么 | 进入下一阶段的必要结果 |
 |---|---|---|
-| 兼容性选择（当前出口） | 明确必须保留 Darwin worker，还是可接受 ELF worker；明确是否接受内部 VM | 用户选一条；不默认双后端，不把“开始下一步”当作采纳新架构 |
+| 兼容性选择（历史出口） | 明确必须保留 Darwin worker，还是可接受 ELF worker；明确是否接受内部 VM | 用户选一条；不默认双后端，不把“开始下一步”当作采纳新架构 |
 | 单候选有界研究 gate | 精确 SDK/运行镜像来源、签名/entitlement、文件范围、磁盘/内存/CPU/时限/输出预算和清理责任 | 审查并授权；没有候选镜像/硬件最低要求，不能编造精确预算或直接下载 |
 | 无产品准入的机制验证 | 先合法配置/可信小夹具启停、通道绑定；再有限分配和输出边界反例 | guest 及 host 每项资源证据；停止/回收确认；UNKNOWN 不可变 PASS |
 | 单后端 R1 选择 | 审查支持性、功能/性能样本、供应链、部署及未决风险 | 接受 ADR、精确平台 tuple、功能范围与后续 gate；或明确 NO-GO/INCONCLUSIVE |

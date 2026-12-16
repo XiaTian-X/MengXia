@@ -7,31 +7,7 @@ date: "2026-09-20"
 
 # R0-B 第一批实验
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
-
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Latest completion: reviewed plan §5 pure foundation is DONE with exact PR/main
-evidence in its §9. Implementation and product authority are NONE. Next is the
-non-executing BROKER_FOUNDATION gate draft; older routing below is historical.
-No R0/VM experiment or strict-backend acceptance is authorized.
-
-Current routing amendment / 当前路线更新：ADR-0021 已接受审核准入原生插件方向。
-纯准入基础已经完成；下一步起草 BROKER_FOUNDATION 的有界非执行合同 gate；
-不再要求选择 VM 或重复原生硬内存探针。reviewed profile 明确接受剩余内存 DoS
-风险，但不放宽文件/网络/IPC、身份、Broker/凭据与生命周期边界。产品权限仍为 NONE。
-本文件下文的研究结论、候选与当时下一步属于保留的历史/严格 profile 范围，
-不能覆盖新的方向，也不能作为 reviewed runtime 已合格的证据。
-
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 ## 1. 授权与假设
 
@@ -155,7 +131,7 @@ footprint 增长，未证明 H1 反例，其原因未判定。保留该批次，
 
 ### 5.3 出口
 
-首批研究完成，有限实施授权结束；当前优先级仍为原生可行性，不转向 TASK-015。
+首批研究完成，有限实施授权结束；当时的优先级仍为原生可行性，不转向 TASK-015。
 下一项证据问题收敛为**覆盖已有映射和共享/内核路径的内存强制机制**；在其成立前，
 不扩建完整 Seatbelt 后端、SDK 或重开 TASK-012 生产实施。固定槽方案保留为
 逻辑输出约束候选，兼容性和完整总量覆盖待验。总体仍为 INCONCLUSIVE，

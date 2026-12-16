@@ -11,31 +11,7 @@ repository_head_reviewed: "4fcf3470a6a98ad09feaf12152cee8c69740e467"
 
 ## 1. 结论与本次范围
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
-
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Latest completion: reviewed plan §5 pure foundation is DONE with exact PR/main
-evidence in its §9. Implementation and product authority are NONE. Next is the
-non-executing BROKER_FOUNDATION gate draft; older routing below is historical.
-No R0/VM experiment or strict-backend acceptance is authorized.
-
-Current routing amendment / 当前路线更新：ADR-0021 已接受审核准入原生插件方向。
-纯准入基础已经完成；下一步起草 BROKER_FOUNDATION 的有界非执行合同 gate；
-不再要求选择 VM 或重复原生硬内存探针。reviewed profile 明确接受剩余内存 DoS
-风险，但不放宽文件/网络/IPC、身份、Broker/凭据与生命周期边界。产品权限仍为 NONE。
-本文件下文的研究结论、候选与当时下一步属于保留的历史/严格 profile 范围，
-不能覆盖新的方向，也不能作为 reviewed runtime 已合格的证据。
-
+[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 用户决定自行补齐原生支持不足的部分，本轮首先完成全面分析与开发分阶段规划。
 方向是**复用系统强制隔离，自己实现项目专属控制层**，不是自研内核、安全运行时、
@@ -375,10 +351,10 @@ v0.1.3 记录研究工具审查修复：初版存在清理/继承/证据/来源/
 采用纠正后的 schema-2 证据与故障回归，精确结果见 R0 研究设计 §9.4；初版
 36 次正常观察和 11 个负例不作为纠正后行为的验收。修复不改变 R0 汇合或产品路线。
 
-## 9. 当前下一步
+## 9. 已完成的路线选择与后续约束
 
 ADR-0021 和 [审核准入开发计划](REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md) 已接替
-旧的硬内存补全路线。审查该计划 §5 后，可单独启动纯准入判定基础；本文件不是新
+旧的硬内存补全路线。该计划 §5 的纯准入基础已完成，验收见 §9。本文件不是新
 profile 的实施白名单。后续实现仍须选定一个能提供保留隔离边界的原生候选及精确
 预算，但不再要求先证明完整硬物理内存限制。必要重构可纳入其精确 gate。
 

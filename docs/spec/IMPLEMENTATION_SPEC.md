@@ -161,26 +161,8 @@ BUILTIN_THIRD_PARTY_NATIVE: DEFERRED_DISABLED
 BUILTIN_NATIVE_RESOURCE_RISK: NOT_ACCEPTED_BY_SCOPE_DECISION
 BUILTIN_SCOPED_COMPLETION: MACHINE_CHECKED_BEFORE_CONSUMPTION
 BUILTIN_IMPLEMENTATION_AUTHORITY: NONE
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
 
-Current scoped completion (2026-09-21): BROKER_FOUNDATION v0.1.1 is DONE.
-PR #18 head 37b11896a339158807e050f007aea54fc7600349 passed run 35548864113;
-merged main 88d1ac06fa4a9bcc4c2877cf1c67dbe68f01fc6c passed run 35550089829.
-Implementation and product authority are NONE. Evidence and limits:
-docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md §17 and the scoped lifecycle ledger.
-Next is drafting the reviewed execution-profile qualification gate only, not
-launching plugins or implementing a runtime. Parent TASK-013 is NOT_CLAIMED;
-strict TASK-012 remains BLOCKED. Earlier draft/start/local-only/no-merge statements
-below are historical and superseded only for this completed pure scope.
-No production capability, migration, Ubuntu work or renewed R0/VM research follows.
-
-Foundation completion (2026-09-20): the pure reviewed-native foundation is DONE
-with PR #16 and exact merged-main evidence in reviewed plan §9 and the scoped
-lifecycle ledger. Its implementation authority is revoked to NONE; product authority
-remains NONE. Old strict TASK-012 stays BLOCKED and its parent is not completed.
-Next is drafting the non-executing BROKER_FOUNDATION gate, not implementing Broker,
-launching plugins or repeating R0/VM experiments. Earlier start/validation/routing
-statements below are historical and cannot grant current implementation authority.
+[当前行动](IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 
 The following scoped dependency map amends first-delivery scheduling, not historical
 task completion. Labels are work scopes, not new stable TASK IDs. Full-feature task
@@ -305,8 +287,8 @@ admission/persistence/authorization evidence for the latter. OQ-007 direction is
 resolved; OQ-001/OQ-002/OQ-006/OQ-010 and other applicable effectful gates remain.
 The old strict TASK-012 proposal is still blocked. The pure contract foundation
 in REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md §5 is DONE with evidence in §9.
-Its authority is NONE; the next action is the non-executing BROKER_FOUNDATION gate
-draft, not implementation or production launch. Ubuntu/VM/privileged helpers are not selected. Existing completion, package
+The pure BROKER_FOUNDATION scope is also complete (Broker proposal §17). Both
+implementation authorities are NONE. Ubuntu/VM/privileged helpers are not selected. Existing completion, package
 bytes, wire contracts and migrations are unchanged; necessary scoped refactoring
 is permitted with compatibility/regression evidence, not arbitrary weakening.
 
@@ -3625,7 +3607,10 @@ Provider-specific links from `SRC-005` are inputs to `TASK-017`, not frozen adap
 
 ## 29. Instructions for Codex
 
-1. Read this file before architecture or implementation changes.
+1. Follow [the repository entry](../../AGENTS.md) and [ADR-0024](adr/ADR-0024-development-workflow.md).
+   Before architecture or implementation changes, read this contract (§0 and §29), the affected
+   requirements, dependencies, acceptance criteria and tests. Check all applicable decisions,
+   open blockers and task gates. For high-impact changes, review all five core documents in order.
 2. Treat this file as the current primary Source of Truth.
 3. Do not change a `CONFIRMED` decision without an accepted ADR.
 4. If repository reality conflicts with this specification, record the conflict before changing either.
@@ -3907,7 +3892,7 @@ Post-TASK-007 realizability correction 2026-09-01 (`1.1.27`):
 - changed no fatal-store read/write denial, orphan deletion/accounting, root rebind,
   Admin authority or TASK-008+ production implementation.
 
-CI orchestration correction 2026-09-01 (`1.1.28`):
+CI orchestration correction 2026-09-01 (`1.1.28`, historical path list amended by ADR-0024):
 
 - classified unrestricted push/pull-request duplication and recursively repeated
   retained gates as `REVIEW-CONFLICT-023 / REPO_STALE / CONFLICT`;

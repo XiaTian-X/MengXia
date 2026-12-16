@@ -13,7 +13,7 @@
 - 交付范围：XiaTian-X/MengXia 仓库中随本声明提供的源码与许可材料，具体范围以逐文件摘要为准。不含本地未提交的开发内容、构建产物、依赖缓存或私有 .yunxia 记录。
 - 接收者：公开 GitHub 源码仓库的接收者
 
-采用日期：2026-12-14
+采用日期：2026-12-16
 
 - 版本策略：明示跟随后续版本
 - 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
@@ -34,7 +34,7 @@
 | .github/dependabot.yml | 923c52183dc8463c271de07fe5baa850f43a688347354500b5d0fbde98d2242f | 所选协议范围 |
 | .github/workflows/ci.yml | 18250af06cd28444a466f315cfe2117943f8f8166db0efb87c2bf1fd0834d794 | 所选协议范围 |
 | .gitignore | 04eacb49fa576cbfa8d4607d08b8af3867088c58e157ebc2e750bf552183a54a | 所选协议范围 |
-| AGENTS.md | eda041d635105cbcda7476d960f6b266ff3171b8fba09b353f89919837ec76ef | 所选协议范围 |
+| AGENTS.md | 58abed2770a4ec93526db0547b1596e1a743547c5307099da951ed7378291720 | 所选协议范围 |
 | Cargo.lock | 78432065550291d9df0a7e240a3ed4915b6d053c3d4cafdf33ae39df0bbd5054 | 所选协议范围 |
 | Cargo.toml | b552768d9716deb3d0dd03509e0b645c8486571492849f671637eafb1e52e1c1 | 所选协议范围 |
 | DEPENDENCY-LICENSES.md | a21496f3ddf44b6d50736ed1f11572a7dcdae74e599c3011ec4cd1ce782505a5 | 保留原许可 |
@@ -141,8 +141,8 @@
 | crates/mengxia-testkit/tests/architecture.rs | 0203190118843324762ee7f3d154414fd2af25d721597321a8e7cc6765d508de | 所选协议范围 |
 | crates/mengxia-testkit/tests/broker_foundation.rs | cf83827c832a392b55d75015c4026995a2d84d6e1f40ae7906b93af500ff6ac8 | 所选协议范围 |
 | crates/mengxia-testkit/tests/ci_evidence.rs | 3a37cb815487f81741ef2af8fcf5ea2f4b859d00666acde46a07c261635e24d9 | 所选协议范围 |
-| crates/mengxia-testkit/tests/ci_orchestration.rs | 54ebacbca1e17b651a8ac2ff7a72077dc2afe45298d44e26ee95c75bb6e23c95 | 所选协议范围 |
-| crates/mengxia-testkit/tests/document_traceability.rs | 607c722f80891350e388070fbc59cf2ea460a76bbf239b809f69287be832e1c4 | 所选协议范围 |
+| crates/mengxia-testkit/tests/ci_orchestration.rs | 18d765563ecd2cc79658f0979f455acdbe72c65c76003400cbab5084ebf45c9a | 所选协议范围 |
+| crates/mengxia-testkit/tests/document_traceability.rs | 005684fd9c3f0cf600ce17d181f797981bbe86bd5c418a3621ace57b4c4c4752 | 所选协议范围 |
 | crates/mengxia-testkit/tests/fixtures/architecture/forbidden-edge/Cargo.lock | b08bfa46a8b0c141cd846cb55eba01b3e635e4926a3b5763407f8082ff73fb54 | 所选协议范围 |
 | crates/mengxia-testkit/tests/fixtures/architecture/forbidden-edge/Cargo.toml | a1de9b57c6cad1f233e4dbb14f128f57ea23f35d200e89cc293de8071351f7bc | 所选协议范围 |
 | crates/mengxia-testkit/tests/fixtures/architecture/forbidden-edge/app/Cargo.toml | 79747148a202d745c51249f4e864465dd207084b2e09516bb8a50e492ce4f9e7 | 所选协议范围 |
@@ -204,15 +204,16 @@
 | docs/development/tokio-security-update-2026-10-30.md | 02bc56f91c336748875a2b2f3d4060010ec2ea21e539045457d2eb310497d81a | 所选协议范围 |
 | docs/development/toolchain-maintenance.md | ea5b62a1c4052a47da2c4a8d844e5aa76d9015ff04fdd0c9ffc62d5b382b3251 | 所选协议范围 |
 | docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md | 4573b04d0aa7ae1b49f08544ff4cd900a5fa9cb56684095927cfd18508bc7b03 | 所选协议范围 |
-| docs/proposals/DUAL-EDITION-DEVELOPMENT-PLAN.md | ed2ddd6f4ef14e55cb1597250ec60141d344d95389f21f969fe065b49eeb985e | 所选协议范围 |
-| docs/proposals/MACOS-NATIVE-EXECUTION-BOUNDARY-COMPARISON.md | bc8cac828dc04640d793d2d62d1a5bfaaf528fb2535a2040430593ad5394e239 | 所选协议范围 |
-| docs/proposals/MACOS-NATIVE-R0-RESEARCH-DESIGN.md | bf275e893b142b631f865ab634632b958b99a4b6a66f51ee9050c8d0a2c94203 | 所选协议范围 |
-| docs/proposals/MACOS-NATIVE-R0B-001.md | 64b1888f5901e47dd45a08b5baa63851dab28b1f900facd7b06e2457ad9f9ce3 | 所选协议范围 |
-| docs/proposals/MACOS-NATIVE-R0B-002.md | aa487fe98de82c84a01a684abf0f8c09e38cab4f8080edb8b94d44b027b5cfed | 所选协议范围 |
-| docs/proposals/MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md | 9d55f9520dad2180c41e970fe1dd1016cc92e5072ad115abddb51582a0fb1915 | 所选协议范围 |
+| docs/proposals/DUAL-EDITION-DEVELOPMENT-PLAN.md | 7c805741b3c3baf45b5e9b996fabe43eeb315a3c40f4062eb691c6a4a1bab15d | 所选协议范围 |
+| docs/proposals/MACOS-NATIVE-EXECUTION-BOUNDARY-COMPARISON.md | 2e830548a3e44f8c38a867e1cd1df7a351f910d71a0b915db7387999290ab4b2 | 所选协议范围 |
+| docs/proposals/MACOS-NATIVE-R0-RESEARCH-DESIGN.md | 7320074629446dc89fc639861875c0cbaeb60158b0a7801046f98445629bca69 | 所选协议范围 |
+| docs/proposals/MACOS-NATIVE-R0B-001.md | 6db4862b0fd84a3fe9f97ecf4302b7b4de2b18a7b848effde2308fec02565c3f | 所选协议范围 |
+| docs/proposals/MACOS-NATIVE-R0B-002.md | e93aec96695ebb6dcf2a3e045cf12e564d545ec26a3401d0eeda12c678987973 | 所选协议范围 |
+| docs/proposals/MACOS-NATIVE-SUPPORT-DEVELOPMENT-PLAN.md | 172d2e003d448fcd83da93438714a5b0709e4c2f3e2c338aef70f4cc1d281f94 | 所选协议范围 |
 | docs/proposals/MAINT-002-CI-SIMPLIFICATION-PLAN.md | 48dac8bdb46130f8097e9a70f5dba798ee5ee0ec1d8c452634dc3dd2836fe593 | 所选协议范围 |
 | docs/proposals/MAINT-003-TOOLCHAIN-MAINTENANCE-PLAN.md | 06c62f6976c10e26363749f45868c59d7856fc1c5926d9d400d64f406f8f05a9 | 所选协议范围 |
-| docs/proposals/REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md | a5e9caf49f4424e6029720a56a1bb643fc1a438b6c0842621ad070447f65511a | 所选协议范围 |
+| docs/proposals/REVIEWED-EXECUTION-HISTORY.md | c97fbdc9438038a7cfa51d7d373970911982a549b60ffa4dfb8469c056a9e1bd | 所选协议范围 |
+| docs/proposals/REVIEWED-NATIVE-PLUGIN-DEVELOPMENT-PLAN.md | 5a96520c8ea646d4f0dd1e535b44d370796544bc3e31714dd762cfaf8be4cdc5 | 所选协议范围 |
 | docs/proposals/TASK-002-GATE-PROPOSAL.md | 394f10e9b2c69d0fda336485557e18fa80aaea69d78b64bba82eb7b235670591 | 所选协议范围 |
 | docs/proposals/TASK-003-GATE-PROPOSAL.md | 7a507ed753086cd790430d6936928dcad42272f0953ec6c322724ff55acfb19c | 所选协议范围 |
 | docs/proposals/TASK-004-GATE-PROPOSAL.md | 84457b6dc60a440ed1cd919bd93db1c3b6632781ac4c944efaa077d0c4b6d92d | 所选协议范围 |
@@ -224,16 +225,16 @@
 | docs/proposals/TASK-009-GATE-PROPOSAL.md | 98ead7295869ed97bec03b5b308a459e0234756ca93e1ebca10116dfff30ab84 | 所选协议范围 |
 | docs/proposals/TASK-010-GATE-PROPOSAL.md | 7cb1011ed3ac6cc1ab4edafaa6eaf3cb74cb3e41d0f1d8b91defcb10ae3fd3fe | 所选协议范围 |
 | docs/proposals/TASK-011-GATE-PROPOSAL.md | 93121626a147ee8e718d444339a977481900757250095572ce8720a276a41a86 | 所选协议范围 |
-| docs/proposals/TASK-012-GATE-PROPOSAL.md | e98284f93b4524ef0d8ce4d45bd8293ec8d29cae26fb1b77484ea97eb355a429 | 所选协议范围 |
-| docs/proposals/TASK-012-MACOS-FEASIBILITY.md | 846a433b896e335dfd9be16ffcbab9deac5e8d826b21bbd0075503fe53d77024 | 所选协议范围 |
+| docs/proposals/TASK-012-GATE-PROPOSAL.md | 3856b8a14cf9de4130dce27dd4d8d0d113febb94e839a858ecb605018a07eaae | 所选协议范围 |
+| docs/proposals/TASK-012-MACOS-FEASIBILITY.md | 9c20e9672af8bb89c3e0c1bac8395a483103ce6e74b83a23725c6f91b06921d3 | 所选协议范围 |
 | docs/provenance/developer-tools-v1.toml | a17ab63eb41e0135bedd16089ffb283f3e001cf011b59dbf108ea9312e98d7ea | 所选协议范围 |
 | docs/provenance/macos-acl-ffi-toolchain-v1.toml | 8d811d81328ac23917a5c6bed16d10ea96c04119c97dbc39205c1f625b5348a3 | 所选协议范围 |
 | docs/provenance/toolchain-security-events-v1.tsv | 72a0530f4b3e1f543cfcd3cab8d88b14cbaa3eb850d1df1082e87d70e04476a9 | 所选协议范围 |
-| docs/spec/DECISIONS.md | 372bca210878ea9b2fa1c8e0b062b764bfd378d560f5e0b31dee3268d4a480b3 | 所选协议范围 |
-| docs/spec/IMPLEMENTATION_PLAN.md | 8d402d770cc464d8b94668dcae6a6777d19716962c28514f5d8f234bb3b41eb2 | 所选协议范围 |
-| docs/spec/IMPLEMENTATION_REVIEW.md | 1b74a467d23b2ff7d2733252f2184bc90fbd3a0e9f0183110ec66d62d893db84 | 所选协议范围 |
-| docs/spec/IMPLEMENTATION_SPEC.md | 46ad3bec675979756a306ce391a79418a6c2df5d14fe146aa0f5ab2527fd1261 | 所选协议范围 |
-| docs/spec/PROJECT_INTAKE_REPORT.md | f1df0914d38520f7a7ae825caf925020b9c6e7f7f194c3332a49f1df2aaaa9c6 | 所选协议范围 |
+| docs/spec/DECISIONS.md | 966739f079db470798490295906f8fda9cf5f85d93736f5e126e1158d44a609e | 所选协议范围 |
+| docs/spec/IMPLEMENTATION_PLAN.md | 6d3c5aa32342b2f24f941e7a269ffcd36742583b349f3120ab465d0c59defce2 | 所选协议范围 |
+| docs/spec/IMPLEMENTATION_REVIEW.md | 387c99570f2b332225f8fd7eaf0c7b2bedc520b196a28c69fb171edc9427c698 | 所选协议范围 |
+| docs/spec/IMPLEMENTATION_SPEC.md | d7761d18dbf1aab213d5a58545b9f91d3e5d424eef9207f8a62a89b8023e834b | 所选协议范围 |
+| docs/spec/PROJECT_INTAKE_REPORT.md | ce31d5e8d9e0b0bba807f9d07f3a9ff526898d0c9627ff1eb6687601b69ee866 | 所选协议范围 |
 | docs/spec/adr/ADR-0001-local-authority-boundary.md | 53010d6ef3b7df1a18136f1e2ff84d4a93d1a9eb49aefec91a52cfe1bb4a1a2f | 所选协议范围 |
 | docs/spec/adr/ADR-0002-copy-only-initial-ingest.md | 43f6c45ead669ccafbd1405d42e0fceb1c27350a0e2c2af6a6e841f734201028 | 所选协议范围 |
 | docs/spec/adr/ADR-0003-foundation-toolchain-and-sqlite.md | fc5b5be83033be363c232179b3947185775c91b05d9bb7c6c1bfeb3ad46db8ee | 所选协议范围 |
@@ -252,8 +253,9 @@
 | docs/spec/adr/ADR-0016-toolchain-maintenance.md | 29c9e3382974c19bb50f0a237f315ab1bf129409b3049e3d92b29523fc81d2f4 | 所选协议范围 |
 | docs/spec/adr/ADR-0017-task-011-private-plugin-protocol.md | ef1271330faffd41af99944d0868ee76ccf62a7d3a6f9d96cb4007f8dbf901c9 | 所选协议范围 |
 | docs/spec/adr/ADR-0019-dual-edition-development.md | d6166a915c6fc5094f69beb7d4a5c94c2ebbf83aacc86d0c8f130cb8cc46a8c9 | 所选协议范围 |
-| docs/spec/adr/ADR-0020-builtin-first-macos-delivery.md | 93342b38a383589324bb09bc4941b527702a0702be1d73c5dd31883e1b18d3bd | 所选协议范围 |
-| docs/spec/adr/ADR-0021-reviewed-native-plugin-admission.md | c1a653b755fc551d8c6cb8b6ce7fc4426e59aa491d927212703f8444b9f8b106 | 所选协议范围 |
+| docs/spec/adr/ADR-0020-builtin-first-macos-delivery.md | 4eda201c43fd839bb3b2d02a79a37691e3cfacd3c773d4d4170a81b17e58268f | 所选协议范围 |
+| docs/spec/adr/ADR-0021-reviewed-native-plugin-admission.md | c2daa5e45bf965eeca366dd58a934e148fa7c0d4a64556b5716a23b4816d2eb9 | 所选协议范围 |
+| docs/spec/adr/ADR-0024-development-workflow.md | 162d1667e4e52a39288552cac18e71ca775f210bfbc88076eb3c6f56360fddde | 所选协议范围 |
 | docs/spec/task-lifecycle-records.toml | 0e14bd03e6a2cb1c4e3a52cba1762ee53fb9a7df78fbdc66cfd3e2a5908146aa | 所选协议范围 |
 | licenses/dependencies/ahash-0.8.12/LICENSE-APACHE | a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2 | 保留原许可 |
 | licenses/dependencies/ahash-0.8.12/LICENSE-MIT | 0444c6991eead6822f7b9102e654448d51624431119546492e8b231db42c48bb | 保留原许可 |
@@ -537,7 +539,8 @@
 | scripts/ci-baseline-mappings.txt | 83eb07bbe12d20e9d7fd40e561487e24f80e47bbf2c1ef8b0d2da1e88c0beeb3 | 所选协议范围 |
 | scripts/ci-evidence.sh | e937f8138041a36bc7ebf59d1de4892564851778ae55157d059ddf3d8dbeb401 | 所选协议范围 |
 | scripts/ci-task-011-mappings.txt | 4b01da2a7c8000d04351d47083cf99469038aabeca2a1f1c6d0d7d9cf2db30d3 | 所选协议范围 |
-| scripts/classify-ci-change.sh | bdfd1a8e77f65102c6c6c3b550bc10020d789091972782260cb8dfbf1f34ce72 | 所选协议范围 |
+| scripts/classify-ci-change.py | f9ed0ca1d91bb2944c98de22dfe8b0e3aba8ccbf0ee7355f046c49d52020fc88 | 所选协议范围 |
+| scripts/classify-ci-change.sh | 537de9eae8343df6fb735130be7b991a40b0c740d105ba7a3036f1cb0f2980a7 | 所选协议范围 |
 | scripts/dev-toolchain.sh | 986284a145aeeaa5686dd253a93cfe2311826fc6d22c1e0f6a1f94df4bb91f28 | 所选协议范围 |
 | scripts/native-research/README.md | 13ba526668fa16c08ca6ba98db4accc65250365b8e06e4b3b1f4d0080e309f4b | 所选协议范围 |
 | scripts/native-research/cases.tsv | 90679bb7316b74141d19f88392c12932b128cfa86ae2f1d214a7097111fe2536 | 所选协议范围 |
