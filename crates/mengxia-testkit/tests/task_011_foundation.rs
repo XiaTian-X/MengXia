@@ -821,38 +821,55 @@ async fn unsolicited_response_is_detected_while_active_and_closes_the_session() 
     assert_eq!(admission.available_permits(), 1);
 }
 
+// Both tests own real fixture processes, even when Cargo runs them in parallel.
+static FIXTURE_OWNER: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 #[test]
 fn hostile_fixture_inherited_socket_transport_is_real() {
-    let (mut parent_in, child_in) = StdUnixStream::pair().unwrap();
-    let (mut parent_out, child_out) = StdUnixStream::pair().unwrap();
-    let (_parent_err, child_err) = StdUnixStream::pair().unwrap();
-    parent_out
-        .set_read_timeout(Some(Duration::from_secs(2)))
-        .unwrap();
-    let mut child = Command::new(env!("CARGO_BIN_EXE_task_011_hostile_plugin"))
-        .arg("valid_ping")
-        .stdin(Stdio::from(OwnedFd::from(child_in)))
-        .stdout(Stdio::from(OwnedFd::from(child_out)))
-        .stderr(Stdio::from(OwnedFd::from(child_err)))
-        .spawn()
-        .unwrap();
+    let _owner = FIXTURE_OWNER.blocking_lock();
     let hex = "0000002c122a08011a205a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a208080042801";
     let bytes = (0..hex.len())
         .step_by(2)
         .map(|index| u8::from_str_radix(&hex[index..index + 2], 16).unwrap())
         .collect::<Vec<_>>();
-    let write = parent_in.write_all(&bytes);
-    let mut header = [0_u8; 4];
-    let read = if write.is_ok() {
-        parent_out.read_exact(&mut header)
-    } else {
-        Err(std::io::Error::other("hostile transport write failed"))
-    };
-    let reaped = kill_and_reap_bounded(&mut child);
-    write.expect("host hello must traverse the inherited stream");
-    read.expect("hostile child must answer through inherited streams");
-    reaped.expect("transport proof child must be boundedly killed and reaped");
-    assert_eq!(u32::from_be_bytes(header), 38);
+    assert_fixture_prefix("valid_ping", &bytes, &38_u32.to_be_bytes());
+
+    // EOF before a complete HostHello must produce no reply. This exposes an
+    // early responder deterministically, without depending on process scheduling.
+    for prefix in [&bytes[..0], &bytes[..3], &bytes[..bytes.len() - 1]] {
+        assert_fixture_prefix("wrong_wire_type", prefix, &[]);
+    }
+    assert_fixture_prefix("wrong_wire_type", &bytes, &[0, 0, 0, 2, 0x0a, 0]);
+}
+
+fn assert_fixture_prefix(action: &str, input: &[u8], expected: &[u8]) {
+    let (mut parent_in, child_in) = StdUnixStream::pair().unwrap();
+    let (parent_out, child_out) = StdUnixStream::pair().unwrap();
+    let (_parent_err, child_err) = StdUnixStream::pair().unwrap();
+    parent_in
+        .set_write_timeout(Some(Duration::from_secs(2)))
+        .unwrap();
+    parent_out
+        .set_read_timeout(Some(Duration::from_secs(2)))
+        .unwrap();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_task_011_hostile_plugin"))
+        .arg(action)
+        .stdin(Stdio::from(OwnedFd::from(child_in)))
+        .stdout(Stdio::from(OwnedFd::from(child_out)))
+        .stderr(Stdio::from(OwnedFd::from(child_err)))
+        .spawn()
+        .unwrap();
+    let write = parent_in.write_all(input);
+    drop(parent_in);
+    let mut reply = Vec::new();
+    // An empty expectation still requires observing EOF on the response stream.
+    let read = parent_out
+        .take(expected.len().max(1) as u64)
+        .read_to_end(&mut reply);
+    kill_and_reap_bounded(&mut child).expect("transport proof child must be reaped");
+    write.expect("host input must traverse the inherited stream");
+    read.expect("hostile response must be readable");
+    assert_eq!(reply, expected, "{action} with {} input bytes", input.len());
 }
 
 fn kill_and_reap_bounded(child: &mut std::process::Child) -> Result<(), &'static str> {
@@ -1318,6 +1335,7 @@ async fn request_and_shutdown_writes_and_flushes_share_their_absolute_deadlines(
 async fn hostile_plugin_matrix_is_fail_closed_and_every_child_is_reaped() {
     use mengxia_plugin_host::{PluginRequestFailure, TerminationRequired};
 
+    let _owner = FIXTURE_OWNER.lock().await;
     let valid = plugin_hostile::exercise("valid_ping").await;
     assert_eq!(
         valid.driver,
