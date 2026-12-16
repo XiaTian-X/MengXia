@@ -136,7 +136,7 @@
 | crates/mengxia-store-sqlite/tests/task_009_creative.rs | 656e59046036f86ab4985c6b1bab1d3ef28b8be465c593e2753b05a60d723624 | 所选协议范围 |
 | crates/mengxia-store-sqlite/tests/wal_reset.rs | b74bb0bce2c79674d05b9acd5154b2f9c083164d97826d6a1bfa162c7d715e11 | 所选协议范围 |
 | crates/mengxia-testkit/Cargo.toml | 0d51c05994c26e8ea674d67acef12c2640840c8dbf09f2f18f113a8b52c6f7ea | 所选协议范围 |
-| crates/mengxia-testkit/src/bin/task_011_hostile_plugin.rs | 0b298aba325b6cb555a43f00055812a4c86eb0eae8285e3924093ccaa61f933c | 所选协议范围 |
+| crates/mengxia-testkit/src/bin/task_011_hostile_plugin.rs | fe9ca8147d1a6d783709705f2cb791338cdeacac88b4486fe8953a21e89c9115 | 所选协议范围 |
 | crates/mengxia-testkit/src/lib.rs | 6df3fb02095a4cfd10ebd7242583835cc4d02483b4a20c2600980e99a3fc8b7f | 所选协议范围 |
 | crates/mengxia-testkit/tests/architecture.rs | 0203190118843324762ee7f3d154414fd2af25d721597321a8e7cc6765d508de | 所选协议范围 |
 | crates/mengxia-testkit/tests/broker_foundation.rs | cf83827c832a392b55d75015c4026995a2d84d6e1f40ae7906b93af500ff6ac8 | 所选协议范围 |
@@ -188,7 +188,7 @@
 | crates/mengxia-testkit/tests/task_008_foundation.rs | 66156dc553048c6e469d1aedaed8b20b0c863be30f603544e9ffa6779fb9e772 | 所选协议范围 |
 | crates/mengxia-testkit/tests/task_009_foundation.rs | 6777bfc62fc89cd58d81226a8a451599287528f99446b60bfe70d76bdaccc0a1 | 所选协议范围 |
 | crates/mengxia-testkit/tests/task_010_foundation.rs | 55eaeafd1dad3029c55ae486ff7dcdce614c43c96763135998266d72ebef4afb | 所选协议范围 |
-| crates/mengxia-testkit/tests/task_011_foundation.rs | b103d5ff93f3611c7800c09e3b98166e2acd09a38f124d8b770f2ceb98ec80b9 | 所选协议范围 |
+| crates/mengxia-testkit/tests/task_011_foundation.rs | 8443af9ed179de4cc80c2b27fafc81e7c920bc148d0fdd02d39bbd8091351995 | 所选协议范围 |
 | crates/mengxia-testkit/tests/toolchain_maintenance.rs | e5519a71c9763afa6d1f8ff44c02a28ab4d3665d181e5d756f5510e4d54841fa | 所选协议范围 |
 | crates/mengxia-types/Cargo.toml | 0ad5e34262b302bc600520bc361911bcc92b7ec0ecfc671250a68d40d6eb59c7 | 所选协议范围 |
 | crates/mengxia-types/src/digest.rs | da9c490b477727b22a5cb2f9876acb283809b83913e57ed30b7ea265b61fd24b | 所选协议范围 |

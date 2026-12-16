@@ -12,6 +12,17 @@ const FRAME_LIMIT: u32 = 65_536;
 fn main() {
     let action = env::args().nth(1).unwrap_or_default();
     match action.as_str() {
+        "close_before_hello" => return,
+        "hang_before_hello" => hang(),
+        _ => {}
+    }
+
+    // The host writes its entire Hello before reading. Exiting during that
+    // write would hide the intended malformed reply behind a transport error.
+    let Some(host_hello) = read_frame() else {
+        return;
+    };
+    match action.as_str() {
         "zero_frame" => raw(&0_u32.to_be_bytes()),
         "oversized_frame" | "stdout_flood" => raw(&(FRAME_LIMIT + 1).to_be_bytes()),
         "truncated_header" => raw(&[0, 1]),
@@ -21,17 +32,12 @@ fn main() {
         "nonminimal_varint" => frame(&[0x08, 0x80, 0x00]),
         "wrong_wire_type" => frame(&[0x0a, 0x00]),
         "stdout_text" => raw(b"text"),
-        "close_before_hello" => {}
-        "hang_before_hello" => hang(),
-        _ => after_hello(&action),
+        _ => after_hello(&action, &host_hello),
     }
 }
 
-fn after_hello(action: &str) {
-    let Some(host_hello) = read_frame() else {
-        return;
-    };
-    let challenge = embedded_field(&host_hello, 2)
+fn after_hello(action: &str, host_hello: &[u8]) {
+    let challenge = embedded_field(host_hello, 2)
         .and_then(|hello| bytes_field(hello, 3))
         .unwrap_or(&[]);
     let reply_challenge = if action == "wrong_challenge" {
@@ -201,8 +207,11 @@ fn raw(bytes: &[u8]) {
 fn read_frame() -> Option<Vec<u8>> {
     let mut header = [0_u8; 4];
     io::stdin().read_exact(&mut header).ok()?;
-    let length = u32::from_be_bytes(header) as usize;
-    let mut payload = vec![0_u8; length];
+    let length = u32::from_be_bytes(header);
+    if !(1..=FRAME_LIMIT).contains(&length) {
+        return None;
+    }
+    let mut payload = vec![0_u8; length as usize];
     io::stdin().read_exact(&mut payload).ok()?;
     Some(payload)
 }
