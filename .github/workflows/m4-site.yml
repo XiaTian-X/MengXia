@@ -1,0 +1,305 @@
+# One branch-creation survey. No checkout, workflow inputs or execution authority.
+name: M4 macOS host survey
+
+on:
+  push:
+    branches:
+      - 'codex/m4-site-78c149b14ccb0a7f'
+
+permissions: {}
+
+jobs:
+  m4-site:
+    name: Inspect macOS host without checkout
+    if: >-
+      github.repository == 'XiaTian-X/MengXia' &&
+      github.repository_id == '1344584538' &&
+      github.ref == 'refs/heads/codex/m4-site-78c149b14ccb0a7f' &&
+      github.event.created == true &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.actor_id == '320416557' &&
+      github.run_attempt == '1' &&
+      github.workflow_sha == github.sha
+    runs-on: macos-26
+    timeout-minutes: 6
+    steps:
+      - name: Collect read-only observations for private review
+        shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+        run: |
+          set -eu
+          exec 2>/dev/null
+          umask 077
+          phase=DEBUG
+          trap 'rc=$?; if [ "$rc" -ne 0 ] && [ "$rc" -ne 78 ]; then printf "MXD1-STOP %s\n" "$phase"; fi' EXIT
+          test "${RUNNER_DEBUG:-0}" != 1
+          phase=SELECT
+          selected=$(/usr/bin/xcrun --no-cache --find python3)
+          phase=PHYSICAL
+          interpreter=$(/bin/realpath "$selected")
+          phase=LAYOUT
+          case "$interpreter" in
+              /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/*/bin/python3.*|/Applications/Xcode_26.6.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/*/bin/python3.*) ;;
+              *) exit 1 ;;
+          esac
+          phase=SIGNATURE
+          /usr/bin/codesign --verify --strict -R='anchor apple and identifier "com.apple.python3"' "$interpreter"
+          phase=ENVELOPE
+          "$interpreter" -I -B - "$interpreter" <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import plistlib
+          import re
+          import stat
+          import subprocess
+          import sys
+          import time
+          import zlib
+
+          # Only this one-time recipient's public certificate travels with the survey.
+          CERT = b"""-----BEGIN CERTIFICATE-----
+          MIIDuDCCAiACCQCR6tzV0Nvp8zANBgkqhkiG9w0BAQsFADAeMRwwGgYDVQQDDBNt
+          eC03OGMxNDliMTRjY2IwYTdmMB4XDTI2MTIyNjAxMDkzOVoXDTI3MDEwNTAxMDkz
+          OVowHjEcMBoGA1UEAwwTbXgtNzhjMTQ5YjE0Y2NiMGE3ZjCCAaIwDQYJKoZIhvcN
+          AQEBBQADggGPADCCAYoCggGBAOpsXyZXX6TsqqFICqjbTpBd9yqjqAd5eqHnFxWW
+          F8OrSqqwAb5hfqRLi+nUScENhJTkRIFV2RwA5Z9JFerQ6muMDVCxmWZLg5NLb2At
+          L1no7mWCf1+kzLS2BQ4w2oS5Ijh3ucVbC7qMFPJ6dqR/Iz46lqpv4EwL8CIqf99r
+          LxgXxL98e+i9aEyMrWa0FCklIlBRCgRIYOJG+Vfl5W2geC6ZT503HNvXU5clgLeN
+          gPLGIv/YbE16gi8lx6O/cza/SrJNavZy3MWMdlJtAH0lKcYh4AEJxpYrmcF9wWpY
+          siOPEqFwT0rYGIz/UqxvfCIhHZUc8TvrB3VdfmznElHP2eAjrChUqHd30eHCsZdx
+          K+igzKGZsqQ3CnStmWC611dMhlXWMq9jhcnIVkfZ7SU1vmhvAe6K3EvHpGsTC5rt
+          zPkkZCoeQEEAtJr1o1Gp47Bynfza36fPhPhEQKMsgaAutBH9ws5vbN4Fz/Qp8QSc
+          jZUcFNThuGR2e3lPVbbZZd8pMwIDAQABMA0GCSqGSIb3DQEBCwUAA4IBgQC7OUgw
+          iWvlMnCh3u54o51YJLznru6/aBUKIsy6LdEC1k5XALOtQZBNp4JxIXODFfXF8OLV
+          f+pjsQpBIqve6LzGN9wxhICTC8yilL91MOCJVN+0SO+HDLKy8VY1u4Di7PVMQdJt
+          GFkVzjlgoqc9VszoTHcnkvnKciZWHZlJ1jH54YPFN2SCHLJrvLm4mGBgHO1tEg2G
+          6I3O06q42D7oLRB7GodK41EJHGd63x8+/dyskrQKXp8HxBrKb4YumWU6n7G/JXnc
+          gcio3Ap+1TrlvBCFBou4QEBzUSsyWpmqpkH3xAMiw5p4mWAUV6Jz3Ix2lNCjY4MS
+          EIxmJ35YdXVnToMOgqCjLS6D+f1p0nkctOCiDFPmMRoQQDJ7jxrWvE4/F3jRiHWq
+          akgRBc65oSFMjM+f0LTsZNTC8UAEAQIkA5gZM/3Hg4SDvrvNjzSURLnua1dCgSB2
+          MLkMTz0L4bgT7Xd5YBXECjmZQk8rHEjj5kgpxkPvvvup+FJs1o/w7kEHsuQ=
+          -----END CERTIFICATE-----
+          """
+          survey = "78c149b14ccb0a7f"
+          branch = "refs/heads/codex/m4-site-78c149b14ccb0a7f"
+          repo = "XiaTian-X/MengXia"
+          job = "m4-site"
+          env = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C"}
+          start = time.monotonic_ns()
+          report = {"schema": "M4_SITE_OBSERVATION_1", "survey": survey,
+                    "qualification": "UNASSESSED", "outcome": "INCOMPLETE",
+                    "stage": "identity", "commands": {}, "nodes": {}, "files": {}}
+
+
+          def require(ok):
+              if not ok:
+                  raise ValueError("observation unavailable")
+
+
+          def stage(key):
+              report["stage"] = key
+              require(time.monotonic_ns() - start < 180_000_000_000)
+
+
+          def command(key, *args, binary=False):
+              stage(key)
+              require(key not in report["commands"])
+              result = subprocess.run([str(s) for s in args], env=env, stdin=subprocess.DEVNULL,
+                                      capture_output=True, timeout=15)
+              out, err = result.stdout, result.stderr
+              record = {"exit": result.returncode, "err": err[:2048].decode("utf-8", "replace")}
+              report["commands"][key] = record
+              if not binary:
+                  record["out"] = out[:4096].decode("utf-8", "replace")
+              require(result.returncode == 0 and len(err) <= 2048 and
+                      len(out) <= (262144 if binary else 4096))
+              return out if binary else record["out"].strip()
+
+
+          def stamp(s):
+              return [s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_gid, s.st_nlink,
+                      s.st_size, s.st_flags, s.st_mtime_ns, s.st_ctime_ns]
+
+
+          def observe_node(path):
+              stage("node:" + str(path))
+              key = str(path)
+              info = path.lstat()
+              nodes = report["nodes"]
+              if key in nodes:
+                  require(stamp(info) == nodes[key]["stat"])
+                  return
+              record = {"stat": stamp(info)}
+              if stat.S_ISLNK(info.st_mode):
+                  record["target"] = os.readlink(path)
+              nodes[key] = record
+              # Keep the ACL separate from the filename and user/group formatting.
+              listing = command("acl:" + str(len(nodes)), "/bin/ls", "-ldben", path)
+              require(listing and stamp(path.lstat()) == record["stat"])
+              record["acl"] = listing.splitlines()[1:]
+
+
+          def physical(path):
+              require(path.is_absolute() and path.resolve(strict=True) == path)
+              for node in reversed(path.parents):
+                  observe_node(node)
+              observe_node(path)
+
+
+          def fingerprint(role, path):
+              stage("file:" + role)
+              physical(path)
+              before = report["nodes"][str(path)]["stat"]
+              require(stat.S_ISREG(before[2]) and 0 < before[6] <= 256 * 1024**2)
+              digest = hashlib.sha256()
+              with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC), "rb") as stream:
+                  require(stamp(os.fstat(stream.fileno())) == before)
+                  for piece in iter(lambda: stream.read(524288), b""):
+                      digest.update(piece)
+                  require(stream.tell() == before[6] and stamp(os.fstat(stream.fileno())) == before)
+              require(stamp(path.lstat()) == before)
+              report["files"][role] = {"path": str(path), "sha256": digest.hexdigest()}
+
+
+          def collect():
+              expected = {"GITHUB_REPOSITORY_ID": "1344584538", "GITHUB_REPOSITORY": repo,
+                          "GITHUB_REF": branch, "GITHUB_EVENT_NAME": "push",
+                          "GITHUB_ACTOR_ID": "320416557", "GITHUB_RUN_ATTEMPT": "1",
+                          "GITHUB_JOB": job, "RUNNER_ENVIRONMENT": "github-hosted",
+                          "RUNNER_OS": "macOS", "RUNNER_ARCH": "ARM64",
+                          "GITHUB_WORKFLOW_REF": repo + "/.github/workflows/m4-site.yml@" + branch}
+              require(all(os.environ.get(k) == v for k, v in expected.items()))
+              commit = os.environ["GITHUB_SHA"]
+              require(os.environ["GITHUB_WORKFLOW_SHA"] == commit and
+                      re.fullmatch("[0-9a-f]{40}", commit) and
+                      re.fullmatch("[1-9][0-9]{0,19}", os.environ["GITHUB_RUN_ID"]))
+              report["identity"] = dict(expected, commit=commit, run=os.environ["GITHUB_RUN_ID"])
+              report["image"] = [os.getenv("ImageOS"), os.getenv("ImageVersion")]
+              report["host"] = [os.uname().sysname, os.uname().release, os.uname().machine,
+                                os.geteuid(), os.getegid(), os.getgroups(), os.sysconf("SC_PAGE_SIZE")]
+              require(sys.flags.isolated and sys.dont_write_bytecode and os.geteuid() != 0
+                      and sys.platform == "darwin" and os.uname().machine == "arm64")
+              keys = ("DEVELOPER_DIR", "SDKROOT", "TOOLCHAINS", "CPATH", "CC", "CFLAGS",
+                      "C_INCLUDE_PATH", "MACOSX_DEPLOYMENT_TARGET", "DYLD_INSERT_LIBRARIES")
+              report["overrides_present"] = [k for k in keys if k in os.environ]
+              command("system", "/usr/bin/sw_vers")
+              command("sip", "/usr/bin/csrutil", "status")
+              command("authenticated-root", "/usr/bin/csrutil", "authenticated-root", "status")
+              stage("workspace")
+              work = Path.cwd()
+              require(work == Path(os.environ["GITHUB_WORKSPACE"]) and not os.path.lexists(work / ".git"))
+              work_before = stamp(work.lstat())
+              report["workspace"] = {"initial": work_before, "path": str(work), "bytes": len(os.fsencode(work)),
+                                     "checkout": False}
+              volume = Path("/System/Volumes/Data")
+              disk = plistlib.loads(command("disk", "/usr/sbin/diskutil", "info", "-plist", volume,
+                                            binary=True))
+              vfs = os.statvfs(work)
+              report["volume"] = {"mount": disk["MountPoint"], "type": disk["FilesystemType"],
+                                  "mount_dev": Path(disk["MountPoint"]).stat().st_dev,
+                                  "workspace_dev": work.stat().st_dev,
+                                  "total": vfs.f_blocks * vfs.f_frsize,
+                                  "available": vfs.f_bavail * vfs.f_frsize}
+
+              stage("developer-layout")
+              roots = [Path("/Applications") / name / "Contents/Developer"
+                       for name in ("Xcode.app", "Xcode_26.6.app")]
+              selected = Path(command("selected", "/usr/bin/xcode-select", "-p"))
+              dev = selected.resolve(strict=True)
+              report["developer"] = {"logical": str(selected), "physical": str(dev)}
+              for root in roots:
+                  bundle = root.parents[1]
+                  if os.path.lexists(bundle):
+                      observe_node(bundle)
+              require(selected in roots and dev in roots)
+              physical(dev)
+              python = Path(sys.executable).resolve(strict=True)
+              require(python == Path(sys.argv[1]) and dev in python.parents)
+              fingerprint("PYTHON", python)
+              command("xcode", "/usr/bin/xcodebuild", "-version")
+              xcrun = ("/usr/bin/xcrun", "--no-cache", "--sdk", "macosx")
+              sdk_version = command("sdk-version", *xcrun, "--show-sdk-version")
+              sdk = Path(command("sdk-path", *xcrun, "--show-sdk-path"))
+              sdk_base = dev / "Platforms/MacOSX.platform/Developer/SDKs"
+              actual = sdk_base / "MacOSX.sdk"
+              require(re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", sdk_version)
+                      and sdk in (actual, sdk_base / ("MacOSX" + sdk_version + ".sdk")))
+              observe_node(sdk)
+              if sdk != actual:
+                  require(sdk.is_symlink() and os.readlink(sdk) == "MacOSX.sdk")
+              physical(actual)
+              require(sdk.resolve(strict=True) == actual)
+              settings = actual / "SDKSettings.json"
+              fingerprint("SDK_SETTINGS", settings)
+              require(settings.stat().st_size <= 2097152)
+              raw = settings.read_bytes()
+              require(hashlib.sha256(raw).hexdigest() == report["files"]["SDK_SETTINGS"]["sha256"])
+              config = json.loads(raw)
+              report["sdk"] = [str(actual), config["CanonicalName"], config["Version"]]
+              for name in ("acl", "types", "un"):
+                  header = actual / "usr/include/sys" / (name + ".h")
+                  fingerprint(name.upper() + "_HEADER", header)
+                  if name == "un":
+                      sizes = re.findall(rb"\bsun_path\s*\[\s*([0-9]+)\s*\]", header.read_bytes())
+                      report["sun_path"] = [int(n) for n in sizes]
+
+              chain = dev / "Toolchains/XcodeDefault.xctoolchain/usr"
+              for name in ("clang", "ld", "git", "libtool"):
+                  args = xcrun if name in ("clang", "libtool") else xcrun[:2]
+                  path = Path(command("find-" + name, *args, "--find", name))
+                  require(path == (dev / "usr/bin/git" if name == "git" else chain / "bin" / name))
+                  fingerprint(name.upper(), path)
+              clang = chain / "bin/clang"
+              command("clang-version", clang, "--no-default-config", "--version")
+              resource = Path(command("resources", clang, "--no-default-config", "-print-resource-dir"))
+              require(resource.parent == chain / "lib/clang" and
+                      re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", resource.name))
+              for name, suffix in (("RT", "osx.a"), ("ASAN", "asan_osx_dynamic.dylib")):
+                  fingerprint(name, resource / "lib/darwin" / ("libclang_rt." + suffix))
+              fingerprint("LLVM_NM", chain / "bin/llvm-nm")
+              for exe in ("codesign", "git", "csrutil", "sandbox-exec"):
+                  path = Path("/usr/bin") / exe
+                  fingerprint("SYSTEM_GIT" if exe == "git" else exe.upper(), path)
+                  if exe in ("csrutil", "sandbox-exec"):
+                      command("signature-" + exe, "/usr/bin/codesign", "--verify", "--strict",
+                              "--all-architectures", '-R=anchor apple and identifier "com.apple.' + exe + '"', path)
+                      command("cdhash-" + exe, "/usr/bin/codesign", "-d", "--verbose=4", path)
+              stage("workspace-readback")
+              require(not os.path.lexists(work / ".git") and stamp(work.lstat()) == work_before)
+              physical(work)
+              stage("final-readback")
+              for path, item in report["nodes"].items():
+                  stage("final-readback:" + path)
+                  require(stamp(os.lstat(path)) == item["stat"])
+              require(command("selected-end", "/usr/bin/xcode-select", "-p") == str(selected))
+              report["stage"] = "survey-complete"
+              report["outcome"] = "OBSERVED"
+
+
+          try:
+              collect()
+          except Exception as exc:
+              report["cause"] = type(exc).__name__
+
+          # Encrypt to the external reviewer. Never print plaintext, paths or diagnostics.
+          report["duration_ns"] = time.monotonic_ns() - start
+          raw = json.dumps(report, allow_nan=False, sort_keys=True, separators=(",", ":")).encode("ascii")
+          require(len(raw) <= 262144)
+          reader, writer = os.pipe()
+          try:
+              require(os.write(writer, CERT) == len(CERT))
+              os.close(writer)
+              encrypted = subprocess.run(["/usr/bin/openssl", "smime", "-encrypt", "-binary",
+                                          "-aes256", "-outform", "DER", "/dev/fd/" + str(reader)],
+                                         input=zlib.compress(raw), env=env, pass_fds=(reader,),
+                                         capture_output=True, check=True, timeout=10).stdout
+          finally:
+              os.close(reader)
+          require(256 < len(encrypted) <= 65536)
+          for index, offset in enumerate(range(0, len(encrypted), 384)):
+              print("MXD1", index, encrypted[offset:offset + 384].hex())
+          print("MXD1-END", len(encrypted), hashlib.sha256(encrypted).hexdigest())
+          sys.exit(0 if report["outcome"] == "OBSERVED" else 78)
+          PY
