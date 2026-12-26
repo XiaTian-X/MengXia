@@ -13,7 +13,7 @@
 - 交付范围：XiaTian-X/MengXia 仓库中随本声明提供的源码与许可材料，具体范围以逐文件摘要为准。不含本地未提交的开发内容、构建产物、依赖缓存或私有 .yunxia 记录。
 - 接收者：公开 GitHub 源码仓库的接收者
 
-采用日期：2026-12-16
+采用日期：2026-12-26
 
 - 版本策略：明示跟随后续版本
 - 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
@@ -33,6 +33,7 @@
 | .github/CODEOWNERS | 2f9ee273fe30ddb692e9453c2a22023c6e6b8b863619dca2dbbfd48d4d628e55 | 所选协议范围 |
 | .github/dependabot.yml | 923c52183dc8463c271de07fe5baa850f43a688347354500b5d0fbde98d2242f | 所选协议范围 |
 | .github/workflows/ci.yml | 18250af06cd28444a466f315cfe2117943f8f8166db0efb87c2bf1fd0834d794 | 所选协议范围 |
+| .github/workflows/m4-site.yml | dc66557ef337f4e090ac3d22fee2a759622a5fbe46ea7713ff22b652d8a97096 | 所选协议范围 |
 | .gitignore | 04eacb49fa576cbfa8d4607d08b8af3867088c58e157ebc2e750bf552183a54a | 所选协议范围 |
 | AGENTS.md | 58abed2770a4ec93526db0547b1596e1a743547c5307099da951ed7378291720 | 所选协议范围 |
 | Cargo.lock | 78432065550291d9df0a7e240a3ed4915b6d053c3d4cafdf33ae39df0bbd5054 | 所选协议范围 |
