@@ -28,6 +28,31 @@ const BROKER_FIELDS: &[&str] = &[
     "main_run",
 ];
 
+const PLAN_CONTRACT: &[(&str, &str)] = &[
+    ("id", "PLAN_FOUNDATION"),
+    ("owner", "TASK-015"),
+    ("product_authority", "NONE"),
+    ("gate", "ACCEPTED"),
+    ("task009", "DONE"),
+    ("features", "FUNC-005"),
+    ("requirements", "REQ-006.SEC-017.CFG-003"),
+    ("acceptance", "AC-112.AC-113.AC-114"),
+    ("test_input", "TEST-PLAN-INPUT-001"),
+    ("test_graph", "TEST-PLAN-GRAPH-001"),
+    ("accounting_test", "TEST-PLAN-ACCOUNTING-001"),
+    ("output", "NON_RUNNABLE_PLAN_CANDIDATE"),
+    ("parent_completion", "NOT_CLAIMED"),
+];
+const PLAN_STATE: &[&str] = &[
+    "status",
+    "authority",
+    "local_evidence",
+    "pr_head",
+    "pr_run",
+    "main_head",
+    "main_run",
+];
+
 // Closed subset: sections and quoted ASCII scalar values; no escapes, arrays,
 // commands, paths or executable conditions. Deliberately no TOML dependency.
 pub fn parse(text: &str) -> Result<BTreeMap<String, String>, String> {
@@ -76,7 +101,11 @@ pub fn parse(text: &str) -> Result<BTreeMap<String, String>, String> {
             continue;
         }
         if line.starts_with('[') {
+            if section == "plan_foundation" {
+                return Err("plan foundation must be the final section".into());
+            }
             section = match line {
+                "[plan_foundation]" => "plan_foundation",
                 "[versions]" => "versions",
                 "[maintenance]" => "maintenance",
                 "[reviewed_native_foundation]" => "reviewed_native_foundation",
@@ -92,7 +121,11 @@ pub fn parse(text: &str) -> Result<BTreeMap<String, String>, String> {
         let key = format!("{section}.{}", key.trim());
         let reviewed_key = key.strip_prefix("reviewed_native_foundation.");
         let broker_key = key.strip_prefix("broker_foundation.");
+        let plan_key = key.strip_prefix("plan_foundation.");
         if !allowed.contains(&key.as_str())
+            && !plan_key.is_some_and(|key| {
+                PLAN_STATE.contains(&key) || PLAN_CONTRACT.iter().any(|&(field, _)| key == field)
+            })
             && !reviewed_key.is_some_and(|key| reviewed_fields.contains(&key))
             && !broker_key.is_some_and(|key| BROKER_FIELDS.contains(&key))
         {
@@ -117,7 +150,13 @@ pub fn parse(text: &str) -> Result<BTreeMap<String, String>, String> {
     }
     let has_reviewed = sections.contains("reviewed_native_foundation");
     let has_broker = sections.contains("broker_foundation");
+    let has_plan = sections.contains("plan_foundation");
     let expected_len = allowed.len()
+        + if has_plan {
+            PLAN_CONTRACT.len() + PLAN_STATE.len()
+        } else {
+            0
+        }
         + if has_broker { BROKER_FIELDS.len() } else { 0 }
         + if has_reviewed {
             reviewed_fields.len()
@@ -178,7 +217,66 @@ pub fn parse(text: &str) -> Result<BTreeMap<String, String>, String> {
     if has_broker {
         validate_broker_foundation(&result)?;
     }
+    if has_plan {
+        validate_plan_foundation(&result)?;
+    }
     Ok(result)
+}
+
+fn validate_plan_foundation(record: &BTreeMap<String, String>) -> Result<(), String> {
+    let value = |key: &str| {
+        record
+            .get(&format!("plan_foundation.{key}"))
+            .map(String::as_str)
+            .ok_or_else(|| format!("missing plan foundation {key}"))
+    };
+    for &(key, expected) in PLAN_CONTRACT {
+        if value(key)? != expected {
+            return Err(format!("invalid plan foundation {key}"));
+        }
+    }
+    let done = match (
+        value("status")?,
+        value("authority")?,
+        value("local_evidence")?,
+    ) {
+        ("IN_PROGRESS", "PLAN_FOUNDATION_ONLY", "PENDING") => false,
+        ("DONE", "NONE", "LOCAL_PASS") => true,
+        _ => return Err("inconsistent plan foundation lifecycle".into()),
+    };
+    for (key, kind) in [
+        ("pr_head", "head"),
+        ("main_head", "head"),
+        ("pr_run", "run"),
+        ("main_run", "run"),
+    ] {
+        let evidence = value(key)?;
+        if !done && evidence == "PENDING" {
+            continue;
+        }
+        let valid = if kind == "head" {
+            evidence.len() == 40
+                && evidence.bytes().any(|b| b != b'0')
+                && evidence
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        } else {
+            !evidence.starts_with('0') && evidence.parse::<u64>().is_ok_and(|run| run > 0)
+        };
+        if !done || !valid {
+            return Err(format!("invalid plan foundation evidence {key}"));
+        }
+        // A different job role does not make another scope's evidence reusable.
+        let own = format!("plan_foundation.{key}");
+        let suffix = format!("_{kind}");
+        if record
+            .iter()
+            .any(|(other, v)| *other != own && other.ends_with(&suffix) && v == evidence)
+        {
+            return Err(format!("duplicate plan foundation evidence {key}"));
+        }
+    }
+    Ok(())
 }
 
 fn validate_broker_foundation(record: &BTreeMap<String, String>) -> Result<(), String> {

@@ -2,12 +2,12 @@
 title: "梦夏（MengXia）实施计划"
 project: "梦夏 / MengXia"
 document_role: "Living Implementation Plan"
-status: "BROKER_FOUNDATION_DONE_NO_ACTIVE_AUTHORITY"
-version: "0.3.88"
-date: "2026-09-21"
+status: "PLAN_FOUNDATION_IN_PROGRESS"
+version: "0.3.89"
+date: "2026-12-27"
 language: "zh-CN"
-source_of_truth: "IMPLEMENTATION_SPEC.md v1.1.65"
-review: "IMPLEMENTATION_REVIEW.md v1.1.87"
+source_of_truth: "IMPLEMENTATION_SPEC.md v1.1.66"
+review: "IMPLEMENTATION_REVIEW.md v1.1.88"
 ---
 
 # 梦夏（MengXia）实施计划
@@ -29,11 +29,18 @@ Task 不得仅因文件存在或 happy-path 通过而标记 `DONE`。每个 task
 
 ### 当前行动
 
-CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
+CURRENT_PROJECT_NEXT_ACTION: COMPLETE_PLAN_FOUNDATION
 
-[生命周期记录](task-lifecycle-records.toml)已记录纯准入和 Broker 基础结项。
-下一步仅起草审核准入执行环境的资格验证方案。实施和产品权限均为 `NONE`。
-严格 TASK-012 仍为 `BLOCKED`，不启动插件、不重开 R0 或 VM 实验，也不授予持久化权限。
+**2026-12-27 · TASK-015 纯内存规划。** 按[已接受合同](../proposals/TASK-015-PLAN-FOUNDATION.md)
+及[生命周期记录](task-lifecycle-records.toml)验收不可运行的 `PlanCandidate` 与独立记账。
+完整 TASK-015 仍为 PENDING。严格 TASK-012 仍为 BLOCKED，不授予产品权限。
+
+| 启动项 | 约束 |
+|---|---|
+| 作用域与前置 | macOS，PLAN_FOUNDATION，TASK-015，TASK-009 DONE，PLAN_FOUNDATION_ONLY，产品权限 NONE |
+| 追踪 | FUNC-005、REQ-006、SEC-017、CFG-003，AC-112、AC-113、AC-114 |
+| 必验 | TEST-PLAN-INPUT-001、TEST-PLAN-GRAPH-001、TEST-PLAN-ACCOUNTING-001。逐名运行，核完整目标、Doc-tests、架构、docs、developer、独立复核和源码回退。保留受审 PR 和合并后 main 的独立证据 |
+| 约束 | 仅合同 §6 文件。同步只读输入，有界计算，无 IO、持久化或授权。越界及回归时停在本阶段并保留首因 |
 
 阶段改变时先核对专项决策和验收证据，按原合同更新生命周期字段。
 下一步仅在此处维护，其他入口引用本节。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)保留已完成范围及当时的限制。
@@ -117,18 +124,10 @@ These are bounded work scopes, not new stable task IDs or current implementation
 starts. The full-feature table below remains the parent-task backlog, not an
 instruction to wait for all deferred Native features before starting a foundation.
 
-The immediate priority remains bounded R0-B native feasibility assessment,
-with latest findings in MACOS-NATIVE-R0B-002.md; not product implementation. The foundation
-work described next is retained backlog, not an instruction to divert this research.
-When resumed, TASK-015's bounded PLAN_FOUNDATION proposal must choose candidate-only output versus
-a canonical ExecutionPlan resolved from explicit typed catalog input under
-Specification §0.7/§8.3; neither choice nor invented provider/plugin/digest values
-is authorized by this roadmap. The eventual work package covers typed bounded Recipe/DAG and
-capability validation plus immutable plans, using completed TASK-009 semantics.
-No process, media parsing, network, credentials, database migration, persistence or
-product API is included. Accept its finite input/work budgets, canonical AC/TEST
-obligations and exact domain/types/test/docs scope, including the validator and
-record files required to implement scoped accounting. The stages are explicit:
+The earlier R0-B scheduling is historical. The accepted pure planning gate selects
+a non-runnable PlanCandidate under Specification §0.7. Its type, catalog, input and
+work limits are defined in the [planning contract](../proposals/TASK-015-PLAN-FOUNDATION.md).
+The parent task retains its integration prerequisites. Scoped accounting follows these stages:
 
 - Before the first scoped start, define the accounting contract, file scope and negative-test obligations; the accounting implementation need not exist.
 - Implement and test the accounting during the first scoped implementation.
@@ -387,7 +386,7 @@ MAINT-002 的 DONE / NONE 记录、ADR-0015 执行图和所有产品 task 的既
 
 Current plan state: see [the active scope](#current-action) and [lifecycle records](task-lifecycle-records.toml). TASK-001, TASK-002,
 TASK-004, TASK-003, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010 foundation, TASK-011 and MAINT-001 are verified complete.
-Specification v1.1.65, ADR-0008 and
+Specification v1.1.66, ADR-0008 and
 accepted TASK-006 proposal v0.2.2 retain the Asset domain, durable command/event
 persistence and immutable migration 0001 contract plus reviewed formal run
 `33257331689`. ADR-0009 and accepted TASK-007 proposal v0.1.4 retain the completed
@@ -400,7 +399,8 @@ temporary repository/toolchain authority is revoked after verified completion.
 Completed TASK-010/TASK-011 implementation authority is `NONE`. ADR-0017 and proposal v0.1.2 remain
 the completed TASK-011 contract. Admin, root-rebind, TCP/HTTP, Provider integration,
 Plugin installation/activation, production process execution/sandbox/Broker and
-other TASK-012+ behavior remain unauthorized. The pure reviewed-native scope is
+other effectful TASK-012+ behavior remain unauthorized. Only the bounded pure
+TASK-015 scope has implementation authority. The pure reviewed-native scope is
 DONE with authority NONE, recorded separately in task-lifecycle-records.toml;
 its completion does not complete TASK-012 or grant product execution authority.
 

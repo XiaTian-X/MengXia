@@ -2,10 +2,10 @@
 title: "梦夏（MengXia）实现可行性与安全能力审查"
 project: "梦夏 / MengXia"
 document_role: "Independent Implementation and Security Review"
-status: "BROKER_FOUNDATION_DONE_NO_ACTIVE_AUTHORITY"
-version: "1.1.87"
-date: "2026-09-21"
-reviewed_spec: "IMPLEMENTATION_SPEC.md v1.1.65"
+status: "PLAN_FOUNDATION_IN_PROGRESS"
+version: "1.1.88"
+date: "2026-12-27"
+reviewed_spec: "IMPLEMENTATION_SPEC.md v1.1.66"
 ---
 
 # 梦夏实现可行性与安全能力审查
@@ -13,6 +13,13 @@ reviewed_spec: "IMPLEMENTATION_SPEC.md v1.1.65"
 ## Current disposition: reviewed-native direction accepted — 2026-09-20
 
 [当前行动](IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
+
+### 纯规划边界 · 2026-12-27
+
+严格执行环境的阻塞不影响本次纯内存规划。按[规划合同](../proposals/TASK-015-PLAN-FOUNDATION.md)
+核验类型化输入、版本、端口、参数、依赖与不可变快照。输入目录不能证明任何能力已获安装或授权。
+回归须覆盖超限、环、跨项目绑定和证据复用。旧台账的错误必须先拒绝。
+本地检查、受审 PR 和合并后 main 分别留证，均不能为真实执行签发资格。
 
 Broker 历史本地复核（后续结项见 Broker 提案 §17，2026-09-21）：v0.1.1 已接受并完成纯合同本地实现；完整
 Developer 门禁 PASS，未发现新的 scope 内阻断。详细命令、范围与未执行项见
