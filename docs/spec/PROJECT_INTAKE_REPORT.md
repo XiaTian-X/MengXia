@@ -1,13 +1,18 @@
 ---
 title: "梦夏（MengXia）项目接管与仓库基线报告"
-status: "PLAN_FOUNDATION_IN_PROGRESS"
-version: "1.3.80"
+status: "PLAN_FOUNDATION_DONE"
+version: "1.3.81"
 date: "2026-12-27"
 ---
 
 # 项目接管与仓库基线报告
 
 ## 纯规划交付基线 · 2026-12-27
+
+2026-12-27 核对 [PR #28](https://github.com/XiaTian-X/MengXia/pull/28) 的实际合并提交
+`7fba1a237473e4a448d3a40d6df4eb4569115a14`，文件树与受审提交一致。
+[纯规划验收](../proposals/TASK-015-PLAN-FOUNDATION.md#plan-foundation-acceptance)关联该提交的独立 push 运行。
+合并后在干净检出另验规划、领域文档、架构和文档门禁共 52 项。该结论不覆盖后续工作区差异。
 
 本范围从 main `41d7ee37438fb0115e404519118b69e5ba3ae776` 的 565 个文件独立准备。
 [纯规划合同](../proposals/TASK-015-PLAN-FOUNDATION.md)仅增加领域规划能力和对应测试、范围记账及文档。

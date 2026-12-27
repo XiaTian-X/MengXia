@@ -1,6 +1,6 @@
 # TASK-015 纯内存工作流规划启动合同
 
-2026-12-26 · v0.1.1 · macOS · PLAN_FOUNDATION · ACCEPTED · 实施权限 PLAN_FOUNDATION_ONLY · 产品权限 NONE
+2026-12-26 · v0.1.1 · macOS · PLAN_FOUNDATION · ACCEPTED · 纯规划 DONE · 实施权限 NONE · 产品权限 NONE
 
 本合同落实[规范 §0.7、§8.3](../spec/IMPLEMENTATION_SPEC.md) 和
 [ADR-0020](../spec/adr/ADR-0020-builtin-first-macos-delivery.md) 中可独立进行的设计。
@@ -188,7 +188,7 @@ EXPECTED_GAP 仅指缺少纯规划类型和范围记账。按 §0.7 独立启动
   PROJECT-RIGHTS.md 只同步受审范围、编号、权限、验证和历史。当前行动只在计划中维护。
   如果必须变更 CONFIRMED 项，先另列并接受相应 ADR。
 
-`[plan_foundation]` 的封闭启动字段如下。
+`[plan_foundation]` 的历史启动样本如下。当前验收状态以台账和 §7 为准。
 
 ```toml
 [plan_foundation]
@@ -232,4 +232,29 @@ main_run = "PENDING"
 本节不得触发 LIVE 或授权其他范围。
 开发反例失败保留首因，修正后重验。需要撤回时仅反向应用本次差异，复核 565 项原始摘要，
 保留并发工作和既有证据。权限或范围不明确、旧检查退化或不能复原时停止相关工作。
-本轮不批准任务结项、执行接线、迁移或任何 LIVE 批次。
+原启动授权不含结项、执行接线、迁移或任何 LIVE 批次。
+
+<a id="plan-foundation-acceptance"></a>
+
+## 7. 纯规划范围验收（2026-12-27）
+
+用户批准合并 [PR #28](https://github.com/XiaTian-X/MengXia/pull/28) 并核验合并后的 main。
+本次只验收 §5 的三项标准，撤销本范围实施权限。第 6 节的启动样本保留供历史校验。
+
+| 检查对象 | 固定版本与独立证据 |
+|---|---|
+| 本地 | 从 `41d7ee37438fb0115e404519118b69e5ba3ae776` 独立准备 14 项改动。受审 Git 树为 `585868b9d1e2cc7406a1188aa7f864fdec849165`，共 568 项。非实现者复核、隔离回退、§5 两个完整目标、领域文档测试、架构、`scripts/verify-repository.sh docs` 和 `scripts/verify-repository.sh developer` 均通过 |
+| 受审 PR | 源提交 `811c11ca54301e7fbca692b2388276d1456f3bea`。[CI 52088256008](https://github.com/XiaTian-X/MengXia/actions/runs/52088256008) 检出测试合并提交 `8fc6b76314bddf77ca1fc953c08980706917de04`。[CodeQL 52088254687](https://github.com/XiaTian-X/MengXia/actions/runs/52088254687) 通过 |
+| 合并后 main | 压缩合并为 `7fba1a237473e4a448d3a40d6df4eb4569115a14`，父提交、文件树及差异与所审范围一致。[push CI 52109233537](https://github.com/XiaTian-X/MengXia/actions/runs/52109233537) 与 [CodeQL 52109233143](https://github.com/XiaTian-X/MengXia/actions/runs/52109233143) 独立通过 |
+
+两次仓库工作流均按首次尝试核对实际检出、正式原生检查、第二用户、共享供应链和合并门禁。
+分别核实 `validate_inputs`、`deterministic_graph`、`plan_foundation_accounting_is_closed`
+及领域文档正例与三个编译失败反例。按 §5 验收 AC-112、AC-113、AC-114。
+开发门禁按模式保留的规模与第二用户检查由远端实际执行。第二用户证据限于已测对端在读取帧前被拒，
+未单独证明产品端点拒绝连接的具体错误码。原始日志、失败更正、逐项回读及恢复记录按阶段留在本机
+`target/local-route.nye3ieue/` 和 `target/p15-main.jmUg5QTO/`。
+
+[生命周期记录](../spec/task-lifecycle-records.toml)只将 PLAN_FOUNDATION 记为 DONE，
+实施及产品权限均为 NONE。完整 TASK-015 仍为 PENDING。未运行新 LIVE、真实 Run、迁移或发布。
+本次证据不覆盖其他未提交改动、执行资格或新的工具链分发。若身份或结果发生冲突，停止依赖该结论，
+保留首因及证据，按相应基线反向核对本次记账差异，不自动恢复实施权限。

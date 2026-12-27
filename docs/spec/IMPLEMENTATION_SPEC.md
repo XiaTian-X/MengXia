@@ -2,14 +2,14 @@
 title: "梦夏（MengXia）Canonical Implementation Specification"
 project: "梦夏 / MengXia"
 document_role: "Canonical Implementation Specification / Source of Truth"
-status: "CANONICAL_PLAN_FOUNDATION_IN_PROGRESS"
-version: "1.1.66"
+status: "CANONICAL_PLAN_FOUNDATION_DONE"
+version: "1.1.67"
 date: "2026-12-27"
 language: "zh-CN"
 primary_consumers: "Codex / coding agents"
 secondary_consumers: "项目开发者"
-repository_state: "TASK_001_TASK_002_TASK_004_TASK_003_TASK_005_TASK_006_TASK_007_TASK_008_TASK_009_TASK_010_FOUNDATION_TASK_011_AND_MAINT_001_DONE; REVIEWED_NATIVE_FOUNDATION_DONE; PRODUCT_AUTHORITY_NONE"
-implementation_stage: "Non-runnable PLAN_FOUNDATION in progress. Reviewed-native and Broker foundations remain complete. Product authority NONE."
+repository_state: "TASK_001_TASK_002_TASK_004_TASK_003_TASK_005_TASK_006_TASK_007_TASK_008_TASK_009_TASK_010_FOUNDATION_TASK_011_AND_MAINT_001_DONE; REVIEWED_NATIVE_FOUNDATION_DONE; PLAN_FOUNDATION_DONE; PRODUCT_AUTHORITY_NONE"
+implementation_stage: "Non-runnable PLAN_FOUNDATION complete with authority NONE. Reviewed-native and Broker foundations remain complete. Product authority NONE."
 target_scope: "V1 / MVP"
 ---
 
@@ -73,7 +73,7 @@ Impact:
 | Scope | local-first、vendor-neutral 的生成式资产图与生产运行时 V1 | `CONFIRMED` |
 | Initial users | 个人创作者、小团队、Agent-heavy 用户 | `CONFIRMED` |
 | First production scenario | AI 短片、广告与视觉内容工作流 | `CONFIRMED` |
-| Current stage | Implementation；TASK-001、TASK-002、TASK-004、TASK-003、TASK-005、TASK-006、TASK-007、TASK-008、TASK-009、TASK-010 foundation、TASK-011 and MAINT-001 verified complete；completed-task implementation authority is `NONE`；reviewed-native pure foundation is DONE under §0.8 with authority NONE; PLAN_FOUNDATION is limited to non-runnable candidates and accounting under §0.7. No runtime authority is granted | `FACT / DECISION` |
+| Current stage | Implementation；TASK-001、TASK-002、TASK-004、TASK-003、TASK-005、TASK-006、TASK-007、TASK-008、TASK-009、TASK-010 foundation、TASK-011 and MAINT-001 verified complete；completed-task implementation authority is `NONE`；reviewed-native pure foundation is DONE under §0.8 with authority NONE; PLAN_FOUNDATION is DONE with authority NONE for non-runnable candidates and accounting under §0.7. No runtime authority is granted | `FACT / DECISION` |
 
 ### 0.5 Stable verification identifiers
 
@@ -195,7 +195,8 @@ The accepted TASK-015 PLAN_FOUNDATION gate selects only the non-runnable
 §§1–6 fixes the typed inputs, error order, independent scope, tests and limits for
 one synchronous call. The distinct candidate is immutable and conveys no authority.
 Only TASK-009 is required. The caller supplies an untrusted bounded catalog, never
-proof of availability or grants. AC-112, AC-113 and AC-114 apply to this scope.
+proof of availability or grants. AC-112, AC-113 and AC-114 were verified for this
+[limited scope](../proposals/TASK-015-PLAN-FOUNDATION.md#plan-foundation-acceptance).
 The later RUN_INTEGRATION gate retains §8.3. Canonical output requires bounded,
 validated catalog inputs and deterministic resolution of provider/plugin/version/
 package digest/runtime dependencies consistent with §8.3; placeholders or invented
