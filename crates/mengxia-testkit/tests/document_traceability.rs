@@ -401,25 +401,63 @@ fn guixia_entry_routes_eight_topics_and_preserves_release_checks() {
     );
 }
 
+fn expected_action(status: &str, broker: Option<&str>) -> Result<&'static str, &'static str> {
+    if let Some(broker) = broker {
+        if status != "DONE" {
+            return Err("Broker requires completed review foundation");
+        }
+        return match broker {
+            "IN_PROGRESS" => Ok("CURRENT_PROJECT_NEXT_ACTION: COMPLETE_BROKER_FOUNDATION"),
+            "DONE" => Ok("CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE"),
+            _ => Err("unknown Broker lifecycle"),
+        };
+    }
+    match status {
+        "IN_PROGRESS" => Ok("CURRENT_PROJECT_NEXT_ACTION: COMPLETE_REVIEWED_NATIVE_FOUNDATION"),
+        "DONE" => Ok("CURRENT_PROJECT_NEXT_ACTION: DRAFT_BROKER_FOUNDATION_GATE"),
+        _ => Err("unknown foundation lifecycle cannot select a next action"),
+    }
+}
+const PLAN_ACTION: &str = "CURRENT_PROJECT_NEXT_ACTION: COMPLETE_PLAN_FOUNDATION";
+
+fn selected_action(
+    records: &BTreeMap<String, String>,
+) -> Result<Option<&'static str>, &'static str> {
+    let status = |key: &str| records.get(key).map(String::as_str);
+    // Resolve all existing dependencies first. Planning cannot legitimize a
+    // broken legacy state.
+    let previous = match (
+        status("reviewed_native_foundation.status"),
+        status("broker_foundation.status"),
+    ) {
+        (None, None) => None,
+        (Some(review), broker) => Some(expected_action(review, broker)?),
+        _ => return Err("missing reviewed foundation"),
+    };
+    match status("plan_foundation.status") {
+        None | Some("DONE") => Ok(previous),
+        Some("IN_PROGRESS") => Ok(Some(PLAN_ACTION)),
+        _ => Err("invalid plan lifecycle"),
+    }
+}
+
+fn validate_action(document: &str, action: &str) -> Result<(), &'static str> {
+    let actions: Vec<_> = document
+        .lines()
+        .map(str::trim)
+        .filter(|line| line.starts_with("CURRENT_PROJECT_NEXT_ACTION:"))
+        .collect();
+    if actions != [action] {
+        return Err("route documents must name one consistent current bounded action");
+    }
+    if document.matches("<a id=\"current-action\"></a>").count() != 1 {
+        return Err("expected a unique current-action target");
+    }
+    Ok(())
+}
+
 #[test]
 fn current_next_action_is_consistent_across_route_documents() {
-    fn expected_action(status: &str, broker: Option<&str>) -> Result<&'static str, &'static str> {
-        if let Some(broker) = broker {
-            if status != "DONE" {
-                return Err("Broker requires completed review foundation");
-            }
-            return match broker {
-                "IN_PROGRESS" => Ok("CURRENT_PROJECT_NEXT_ACTION: COMPLETE_BROKER_FOUNDATION"),
-                "DONE" => Ok("CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE"),
-                _ => Err("unknown Broker lifecycle"),
-            };
-        }
-        match status {
-            "IN_PROGRESS" => Ok("CURRENT_PROJECT_NEXT_ACTION: COMPLETE_REVIEWED_NATIVE_FOUNDATION"),
-            "DONE" => Ok("CURRENT_PROJECT_NEXT_ACTION: DRAFT_BROKER_FOUNDATION_GATE"),
-            _ => Err("unknown foundation lifecycle cannot select a next action"),
-        }
-    }
     const STALE_ROUTES: &[&str] = &[
         "TASK012_NEXT_ACTION: INDEPENDENT_REVIEW_AND_EXPLICIT_ACCEPTANCE",
         "这是当前重点",
@@ -438,19 +476,7 @@ fn current_next_action_is_consistent_across_route_documents() {
         "## 9. 当前下一步",
     ];
     fn validate_at(document: &str, status: &str, broker: Option<&str>) -> Result<(), &'static str> {
-        let action = expected_action(status, broker)?;
-        let actions: Vec<_> = document
-            .lines()
-            .map(str::trim)
-            .filter(|line| line.starts_with("CURRENT_PROJECT_NEXT_ACTION:"))
-            .collect();
-        if actions != [action] {
-            return Err("route documents must name one consistent current bounded action");
-        }
-        if document.matches("<a id=\"current-action\"></a>").count() != 1 {
-            return Err("expected a unique current-action target");
-        }
-        Ok(())
+        validate_action(document, expected_action(status, broker)?)
     }
 
     fn validate_route(document: &str, link: Option<&str>) -> Result<(), &'static str> {
@@ -510,9 +536,7 @@ fn current_next_action_is_consistent_across_route_documents() {
         &fs::read_to_string(root.join("docs/spec/task-lifecycle-records.toml")).unwrap(),
     )
     .unwrap();
-    let status = records["reviewed_native_foundation.status"].as_str();
-    let broker = records.get("broker_foundation.status").map(String::as_str);
-    let action = expected_action(status, broker).unwrap();
+    let action = selected_action(&records).unwrap().expect("live action");
     let path = "docs/spec/IMPLEMENTATION_PLAN.md";
     let document = fs::read_to_string(root.join(path)).unwrap();
     let history = fs::read_to_string(root.join("docs/proposals/REVIEWED-EXECUTION-HISTORY.md"))
@@ -520,7 +544,7 @@ fn current_next_action_is_consistent_across_route_documents() {
     assert!(!history.contains("CURRENT_PROJECT_NEXT_ACTION:"));
     assert!(history.contains("Current scoped completion (2026-09-21)"));
     assert!(history.contains("Foundation completion (2026-09-20)"));
-    let validate = |text: &str| validate_at(text, status, broker);
+    let validate = |text: &str| validate_action(text, action);
     assert!(validate(&document.replace("id=\"current-action\"", "id=\"obsolete\"")).is_err());
     validate(&document).unwrap();
     assert!(validate(&document.replace(action, "")).is_err(), "{path}");
@@ -647,6 +671,482 @@ fn current_next_action_is_consistent_across_route_documents() {
         "candidate-only output must be a distinct type, not a partially populated ExecutionPlan."
     ));
     assert!(normalized.contains("placeholders or invented digests are forbidden."));
+}
+
+fn validate_plan_scope(record: &str, specification: &str, plan: &str) -> Result<(), String> {
+    let parsed = lifecycle::parse(record)?;
+    if !parsed.contains_key("plan_foundation.status") {
+        return Err("legacy records cannot claim the planning scope".into());
+    }
+    if let Some(action) = selected_action(&parsed)? {
+        validate_action(plan, action)?;
+    } else if plan.contains("CURRENT_PROJECT_NEXT_ACTION:") {
+        return Err("no earlier action to resume".into());
+    }
+    // A DONE word in a dependency column or a historical paragraph is not a
+    // completion record. The pure scope cannot complete the runtime task.
+    let table = plan
+        .split_once("## 5. Task traceability and order\n")
+        .and_then(|(_, tail)| tail.split_once("\n### "))
+        .ok_or("missing task table")?
+        .0;
+    for (task, state) in [("TASK-009", "DONE"), ("TASK-015", "PENDING")] {
+        let prefix = format!("| `{task}` ");
+        let mut rows = table.lines().filter(|line| line.starts_with(&prefix));
+        let status = rows
+            .next()
+            .and_then(|line| line.split('|').nth(2))
+            .map(str::trim);
+        if status != Some(format!("`{state}`").as_str()) || rows.next().is_some() {
+            return Err(format!("missing or inconsistent planning task {task}"));
+        }
+    }
+    let prerequisite = specification
+        .lines()
+        .filter(|line| line.starts_with("TASK009_LIFECYCLE:"))
+        .collect::<Vec<_>>();
+    if prerequisite != ["TASK009_LIFECYCLE: DONE"]
+        || !specification.contains("| PLAN_FOUNDATION | TASK-015 | TASK-009 |")
+    {
+        return Err("missing planning prerequisite".into());
+    }
+    let startup_row = |field: &str| {
+        let mut rows = plan.lines().filter(|line| line.starts_with(field));
+        let value = rows.next().ok_or("missing planning start record")?;
+        if rows.next().is_some() {
+            return Err("ambiguous planning start record");
+        }
+        Ok(value)
+    };
+    if startup_row("| 作用域与前置 |")?
+        != "| 作用域与前置 | macOS，PLAN_FOUNDATION，TASK-015，TASK-009 DONE，PLAN_FOUNDATION_ONLY，产品权限 NONE |"
+    {
+        return Err("planning start authority changed".into());
+    }
+    let trace = extract_ids(startup_row("| 追踪 |")?);
+    let tests = extract_ids(startup_row("| 必验 |")?);
+    if trace
+        != [
+            "FUNC-005", "REQ-006", "SEC-017", "CFG-003", "AC-112", "AC-113", "AC-114",
+        ]
+        || tests.len() != 3
+    {
+        return Err("planning start IDs changed".into());
+    }
+    for (acceptance, key, package, target, name) in [
+        (
+            "AC-112",
+            "test_input",
+            "mengxia-domain",
+            "plan_candidate",
+            "validate_inputs",
+        ),
+        (
+            "AC-113",
+            "test_graph",
+            "mengxia-domain",
+            "plan_candidate",
+            "deterministic_graph",
+        ),
+        (
+            "AC-114",
+            "accounting_test",
+            "mengxia-testkit",
+            "document_traceability",
+            "plan_foundation_accounting_is_closed",
+        ),
+    ] {
+        let id = &parsed[&format!("plan_foundation.{key}")];
+        let command = format!(
+            "`cargo test --locked --offline -p {package} --test {target} {name} -- --exact`"
+        );
+        let prefix = format!("| `{id}` | {acceptance},");
+        if specification
+            .lines()
+            .filter(|line| *line == acceptance)
+            .count()
+            != 1
+            || specification
+                .lines()
+                .filter(|line| line.starts_with(&prefix) && line.contains(&command))
+                .count()
+                != 1
+            || !tests.contains(id)
+        {
+            return Err(format!("missing planning obligation {id}"));
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn plan_foundation_accounting_is_closed() {
+    const HEADER: &str = "[plan_foundation]\n";
+    let root = workspace_root();
+    let read = |path: &str| fs::read_to_string(root.join(path)).unwrap();
+    let live = read("docs/spec/task-lifecycle-records.toml");
+    let plan = read("docs/spec/IMPLEMENTATION_PLAN.md");
+    let spec = read("docs/spec/IMPLEMENTATION_SPEC.md");
+    let proposal = read("docs/proposals/TASK-015-PLAN-FOUNDATION.md");
+    validate_plan_scope(&live, &spec, &plan).unwrap();
+    let recorded = lifecycle::parse(&live).unwrap();
+    assert_eq!(recorded["broker_foundation.status"], "DONE");
+    let (base, _) = live.split_once(HEADER).unwrap();
+    let progress = proposal
+        .split_once("```toml\n")
+        .unwrap()
+        .1
+        .split_once("```")
+        .unwrap()
+        .0;
+    assert!(progress.starts_with(HEADER));
+    assert!(proposal.contains("v0.1.1 · macOS · PLAN_FOUNDATION · ACCEPTED"));
+    assert_eq!(
+        proposal
+            .matches("[当前行动](../spec/IMPLEMENTATION_PLAN.md#current-action)")
+            .count(),
+        1
+    );
+    assert!(!proposal.contains("CURRENT_PROJECT_NEXT_ACTION:"));
+    let action = selected_action(&recorded).unwrap().expect("live action");
+    let started = plan.replace(action, PLAN_ACTION);
+    let scoped = |section: &str| format!("{base}{section}");
+    // Mutate only the appended section, never a same-named field in prior sections.
+    let change = |section: &str, key: &str, value: &str| {
+        let prefix = format!("{key} = ");
+        let line = section
+            .lines()
+            .find(|line| line.starts_with(&prefix))
+            .unwrap();
+        section.replacen(line, &format!("{prefix}\"{value}\""), 1)
+    };
+    let mut done = progress.to_owned();
+    for (key, value) in [
+        ("status", "DONE"),
+        ("authority", "NONE"),
+        ("local_evidence", "LOCAL_PASS"),
+        ("pr_head", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),
+        ("main_head", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"),
+        ("pr_run", "101"),
+        ("main_run", "102"),
+    ] {
+        done = change(&done, key, value);
+    }
+    // Synthetic values above exercise syntax only. No fixture is evidence.
+    let (reviewed_only, _) = base.split_once("[broker_foundation]").unwrap();
+    let (maintenance, _) = reviewed_only
+        .split_once("[reviewed_native_foundation]")
+        .unwrap();
+    let standalone = format!("{maintenance}{progress}");
+    validate_plan_scope(&standalone, &spec, &started).unwrap();
+    assert_eq!(
+        selected_action(&lifecycle::parse(&standalone).unwrap()),
+        Ok(Some(PLAN_ACTION))
+    );
+    let completed = format!("{maintenance}{done}");
+    assert_eq!(
+        selected_action(&lifecycle::parse(&completed).unwrap()),
+        Ok(None)
+    );
+    validate_plan_scope(&completed, &spec, &started.replace(PLAN_ACTION, "")).unwrap();
+    assert!(validate_plan_scope(&completed, &spec, &started).is_err());
+    for legacy in [reviewed_only, base] {
+        let original = lifecycle::parse(legacy).unwrap();
+        let prior_action = selected_action(&original).unwrap().expect("reviewed route");
+        let previous = plan.replace(action, prior_action);
+        validate_action(&previous, prior_action).unwrap();
+        assert!(validate_plan_scope(legacy, &spec, &previous).is_err());
+        for (section, expected, wrong) in [
+            (progress, &started, &previous),
+            (&done, &previous, &started),
+        ] {
+            let combined = format!("{legacy}{section}");
+            validate_plan_scope(&combined, &spec, expected).unwrap();
+            let values = lifecycle::parse(&combined).unwrap();
+            for (key, value) in &original {
+                assert_eq!(&values[key], value);
+            }
+            assert!(validate_plan_scope(&combined, &spec, wrong).is_err());
+            assert!(
+                validate_plan_scope(&combined, &spec, &format!("{expected}\n{prior_action}"))
+                    .is_err()
+            );
+            for (task, state, invalid) in [
+                ("TASK-009", "DONE", "PENDING"),
+                ("TASK-015", "PENDING", "DONE"),
+            ] {
+                let row = expected
+                    .lines()
+                    .find(|line| line.starts_with(&format!("| `{task}` ")))
+                    .unwrap();
+                for changed in [
+                    String::new(),
+                    row.replace(&format!("`{state}`"), invalid),
+                    format!("{row}\n{row}"),
+                ] {
+                    assert!(
+                        validate_plan_scope(&combined, &spec, &expected.replace(row, &changed))
+                            .is_err()
+                    );
+                }
+            }
+        }
+    }
+    for section in [progress, done.as_str()] {
+        for line in section.lines().filter(|l| l.contains('=')) {
+            let key = line.split_once('=').unwrap().0.trim();
+            for bad in [
+                section.replacen(line, "", 1),
+                format!("{section}{line}\n"),
+                change(section, key, "X"),
+            ] {
+                assert!(lifecycle::parse(&scoped(&bad)).is_err(), "{line}");
+            }
+        }
+        for bad in [
+            format!("{section}{base}"),
+            format!("{base}{section}{section}"),
+            format!("{base}{section}launch = \"YES\"\n"),
+            format!("{base}{section}# 非 ASCII"),
+            format!("{base}{section}#{}", "x".repeat(4096)),
+            scoped(section).replace(
+                "reviewed_foundation = \"DONE\"",
+                "reviewed_foundation = \"PENDING\"",
+            ),
+            format!("{base}[reviewed_execution_mechanism]\n{section}"),
+            scoped(section).replace("BROKER_FOUNDATION\"", "BROKER_UNVERIFIED\""),
+        ] {
+            assert!(lifecycle::parse(&bad).is_err());
+        }
+    }
+    for (key, invalid) in [
+        ("status", "DONE"),
+        ("owner", "TASK-012"),
+        ("authority", "BROKER_FOUNDATION_ONLY"),
+        ("product_authority", "PLAN_FOUNDATION_ONLY"),
+        ("parent_completion", "DONE"),
+        ("output", "EXECUTION_PLAN"),
+        ("task009", "PENDING"),
+        ("local_evidence", "LOCAL_PASS"),
+        ("pr_run", "1"),
+        ("main_head", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"),
+    ] {
+        assert!(lifecycle::parse(&scoped(&change(progress, key, invalid))).is_err());
+    }
+    for (key, bad) in [
+        ("authority", "PLAN_FOUNDATION_ONLY"),
+        ("local_evidence", "PENDING"),
+        ("pr_head", "0000000000000000000000000000000000000000"),
+        ("main_head", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"),
+        ("main_head", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),
+        ("pr_run", "102"),
+        ("main_run", "0"),
+        ("main_run", "0123"),
+        ("pr_run", "18446744073709551616"),
+    ] {
+        assert!(lifecycle::parse(&scoped(&change(&done, key, bad))).is_err());
+    }
+    for (other, evidence) in lifecycle::parse(base).unwrap() {
+        if evidence == "PENDING" {
+            continue;
+        }
+        for key in ["pr_head", "main_head", "pr_run", "main_run"] {
+            if other.ends_with(key.split_once('_').unwrap().1) {
+                assert!(
+                    lifecycle::parse(&scoped(&change(&done, key, &evidence))).is_err(),
+                    "{other}"
+                );
+            }
+        }
+    }
+    for marker in [
+        "TASK009_LIFECYCLE: DONE",
+        "| PLAN_FOUNDATION | TASK-015 | TASK-009 |",
+        "plan_candidate validate_inputs -- --exact",
+        "plan_candidate deterministic_graph -- --exact",
+        "document_traceability plan_foundation_accounting_is_closed -- --exact",
+    ] {
+        assert!(
+            validate_plan_scope(&live, &spec.replace(marker, ""), &plan).is_err(),
+            "{marker}"
+        );
+    }
+    for marker in [
+        "PLAN_FOUNDATION_ONLY",
+        "FUNC-005",
+        "TEST-PLAN-INPUT-001",
+        "AC-114",
+    ] {
+        assert!(
+            validate_plan_scope(&live, &spec, &plan.replace(marker, "")).is_err(),
+            "{marker}"
+        );
+    }
+
+    let module = read("crates/mengxia-domain/src/plan.rs");
+    let lib = read("crates/mengxia-domain/src/lib.rs");
+    let tests = read("crates/mengxia-domain/tests/plan_candidate.rs");
+    assert!(!tests.contains("#[ignore"));
+    for name in ["validate_inputs", "deterministic_graph"] {
+        assert_eq!(tests.matches(&format!("#[test]\nfn {name}()")).count(), 1);
+    }
+    check_plan_boundary(&module, &lib);
+}
+
+// A narrow source regression check complements the dependency graph, API
+// compilation checks and review. It is not a general parser or an IO sandbox.
+fn check_plan_boundary(module: &str, lib: &str) {
+    fn validate(source: &str, lib: &str) -> Result<(), &'static str> {
+        let code = source
+            .lines()
+            .map(|line| line.split("//").next().unwrap())
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut compact = code
+            .split_whitespace()
+            .collect::<String>()
+            .replace(",};", "};");
+        let imports = [
+            "usestd::collections::{BTreeMap,BTreeSet};",
+            "usestd::fmt;",
+            "usemengxia_types::Id;",
+            "usecrate::{Asset,AssetRevision,ContentKind,Project,ProjectSpecRevision,WorkItem,WorkRevision};",
+        ];
+        let words = code
+            .split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_'))
+            .collect::<Vec<_>>();
+        if words.iter().filter(|&&word| word == "use").count() != imports.len() {
+            return Err("unapproved planning import");
+        }
+        for import in imports {
+            if !compact.contains(import) {
+                return Err("unexpected planning dependency");
+            }
+            compact = compact.replacen(import, "", 1);
+        }
+        let body = compact
+            .replace("implstd::error::ErrorforPlanError{}", "")
+            .replacen("macro_rules!redacted_debug{", "", 1);
+        for denied in [
+            "std::",
+            "crate::",
+            "super::",
+            "mengxia_",
+            "extern",
+            "pub(",
+            "pubuse",
+            "pubasync",
+            "pubconst",
+            "pubtype",
+            "pubstatic",
+            "implFrom<",
+            "implInto<",
+            "implTryFrom<",
+            "implTryInto<",
+            "include!",
+            "include_bytes!",
+            "include_str!",
+            "println!",
+            "eprint!",
+            "print!",
+            "dbg!",
+            "env!",
+            "thread_local!",
+            "macro_rules!",
+            "&mutself",
+            "->&mut",
+            "try_new(",
+            "from_bytes(",
+        ] {
+            if body.contains(denied) {
+                return Err("unexpected planning call, dependency or authority");
+            }
+        }
+        for denied in [
+            "unsafe",
+            "static",
+            "mod",
+            "ExecutionPlan",
+            "Run",
+            "CapabilityLease",
+            "DerefMut",
+            "AsMut",
+        ] {
+            if words.contains(&denied) {
+                return Err("unexpected runtime or mutable planning state");
+            }
+        }
+        for name in ["PlanCandidate", "PlannedStep", "PlannedCapability"] {
+            let fields = compact
+                .split_once(&format!("pubstruct{name}{{"))
+                .and_then(|(_, tail)| tail.split_once('}'))
+                .ok_or("missing snapshot")?
+                .0;
+            if fields.contains("pub") {
+                return Err("public snapshot field");
+            }
+        }
+        let mut public = compact
+            .split("pubfn")
+            .skip(1)
+            .map(|tail| tail.split('(').next().unwrap())
+            .collect::<Vec<_>>();
+        public.sort_unstable();
+        if public
+            != [
+                "assets",
+                "bindings",
+                "build",
+                "capabilities",
+                "capability",
+                "dependencies",
+                "format_version",
+                "id",
+                "inputs",
+                "outputs",
+                "parameters",
+                "parameters",
+                "recipe",
+                "spec",
+                "steps",
+                "work",
+            ]
+            || !compact.contains("pubfnbuild(input:PlanInput<'_>)->Result<Self,PlanError>")
+        {
+            return Err("unexpected planning entry point");
+        }
+        let exports = lib.split_whitespace().collect::<String>();
+        if !exports.contains("modplan;")
+            || exports.matches("pubuseplan::").count() != 1
+            || !exports.contains("pubuseplan::{AssetFact,BindingSource,CapabilityInput,ParameterSpec,ParameterValue,PlanCandidate,PlanError,PlanInput,PlannedCapability,PlannedSource,PlannedStep,ProjectSpecFact,Recipe,RecipeFact,RecipeRevision,RecipeStep,StepInput,WorkFact,};")
+        {
+            return Err("planning exports changed");
+        }
+        Ok(())
+    }
+    validate(module, lib).unwrap();
+    for extra in [
+        "use std::fs as filesystem;",
+        "fn hidden() { std :: process :: id(); }",
+        "fn connect() { std::net::TcpStream::connect(addr); }",
+        "Id::<Recipe>::try_new();",
+        "std::time::SystemTime::now();",
+        "impl From<PlanCandidate> for Runnable {}",
+        "pub fn grant() {}",
+        "pub fn execute(&self) {}",
+        "static SHARED: u64 = 1;",
+    ] {
+        assert!(
+            validate(&format!("{module}\n{extra}"), lib).is_err(),
+            "{extra}"
+        );
+    }
+    for name in ["PlanCandidate", "PlannedStep", "PlannedCapability"] {
+        let marker = format!("pub struct {name} {{");
+        let bad = module.replace(&marker, &format!("{marker} pub granted: bool,"));
+        assert!(validate(&bad, lib).is_err(), "{name}");
+    }
+    assert!(validate(module, &format!("{lib}\npub use plan::*;")).is_err());
 }
 
 #[test]
@@ -1325,6 +1825,9 @@ fn broker_foundation_accounting_requires_dependencies_and_its_own_evidence() {
         fs::read_to_string(root.join("docs/proposals/BROKER-FOUNDATION-GATE-PROPOSAL.md")).unwrap();
     validate(&record, &spec, &proposal).unwrap();
     let (legacy, body) = record.split_once("[broker_foundation]\n").unwrap();
+    // The live record above is validated as a whole. Reopening fixtures may only
+    // change Broker fields, never another scope's authority or evidence.
+    let body = body.split("\n[").next().unwrap();
     assert!(lifecycle::parse(legacy).is_ok());
     assert!(validate(legacy, &spec, &proposal).is_err());
     // Fixtures touch only this section: no incidental rewrite of historical evidence.

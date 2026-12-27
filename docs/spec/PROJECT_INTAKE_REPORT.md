@@ -1,13 +1,19 @@
 ---
 title: "梦夏（MengXia）项目接管与仓库基线报告"
-status: "BROKER_FOUNDATION_DONE_NO_ACTIVE_AUTHORITY"
-version: "1.3.79"
-date: "2026-09-21"
+status: "PLAN_FOUNDATION_IN_PROGRESS"
+version: "1.3.80"
+date: "2026-12-27"
 ---
 
 # 项目接管与仓库基线报告
 
-## Current local observation — 2026-09-20
+## 纯规划交付基线 · 2026-12-27
+
+本范围从 main `41d7ee37438fb0115e404519118b69e5ba3ae776` 的 565 个文件独立准备。
+[纯规划合同](../proposals/TASK-015-PLAN-FOUNDATION.md)仅增加领域规划能力和对应测试、范围记账及文档。
+在该候选上独立验证，其他工作树的本地结果不能代替本次检查或远端证据。原有执行限制保持不变。
+
+## Historical local observation — 2026-09-20
 
 [当前行动](IMPLEMENTATION_PLAN.md#current-action)由实施计划统一维护。[执行历史](../proposals/REVIEWED-EXECUTION-HISTORY.md)中的阶段性结论只适用于原范围。
 

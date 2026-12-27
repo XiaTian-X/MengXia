@@ -11,7 +11,7 @@
 
 - 讨论、只读审查只交付结论。改动前核对范围、既有差异、必须保留的行为和验证方法。已明确授权且仍覆盖的步骤不重复请示。保留用户工作，禁止绕过审查、钩子和 CI。
 - 存在适用于本任务的 `BLOCKER` 或 `BLOCKED` 时，仅做证据、决策和文档工作。冲突先按 `EXPECTED_GAP`、`SPEC_STALE`、`REPO_STALE`、`CONFLICT` 或 `UNKNOWN` 记录。不得猜测 `OPEN` 或 `TBD`。变更 `CONFIRMED` 项先有获接受的 ADR。
-- macOS 先行，Ubuntu 延后。纯准入和 Broker 基础已完成，实施和产品权限均为 `NONE`。严格 TASK-012 仍阻塞。不得据此启动原生插件、重跑历史实验或接通产品运行时。
+- macOS 先行，Ubuntu 延后。TASK-015 的 `PLAN_FOUNDATION_ONLY` 限于[纯规划合同](docs/proposals/TASK-015-PLAN-FOUNDATION.md)，只生成不可运行的候选。纯准入和 Broker 基础已完成，产品权限仍为 `NONE`。严格 TASK-012 仍阻塞，不得启动原生插件、重跑历史实验或接通产品运行时。
 - 内置路线遵循规范 §0.7、§0.8。BROKER_FOUNDATION 仅为内存合同。执行资格验证后才进入 BROKER_PERSISTENCE（0003/0004），真实 Run、租约和审计由 RUN_INTEGRATION（0005）验收。保留分阶段验收、独立复审和证据留存。
 
 ## 本仓按需阅读

@@ -2,14 +2,14 @@
 title: "梦夏（MengXia）Canonical Implementation Specification"
 project: "梦夏 / MengXia"
 document_role: "Canonical Implementation Specification / Source of Truth"
-status: "CANONICAL_BROKER_FOUNDATION_DONE_NO_ACTIVE_AUTHORITY"
-version: "1.1.65"
-date: "2026-09-21"
+status: "CANONICAL_PLAN_FOUNDATION_IN_PROGRESS"
+version: "1.1.66"
+date: "2026-12-27"
 language: "zh-CN"
 primary_consumers: "Codex / coding agents"
 secondary_consumers: "项目开发者"
 repository_state: "TASK_001_TASK_002_TASK_004_TASK_003_TASK_005_TASK_006_TASK_007_TASK_008_TASK_009_TASK_010_FOUNDATION_TASK_011_AND_MAINT_001_DONE; REVIEWED_NATIVE_FOUNDATION_DONE; PRODUCT_AUTHORITY_NONE"
-implementation_stage: "Phase 3A TASK-011, reviewed-native and Broker pure foundations complete; no active implementation authority"
+implementation_stage: "Non-runnable PLAN_FOUNDATION in progress. Reviewed-native and Broker foundations remain complete. Product authority NONE."
 target_scope: "V1 / MVP"
 ---
 
@@ -73,7 +73,7 @@ Impact:
 | Scope | local-first、vendor-neutral 的生成式资产图与生产运行时 V1 | `CONFIRMED` |
 | Initial users | 个人创作者、小团队、Agent-heavy 用户 | `CONFIRMED` |
 | First production scenario | AI 短片、广告与视觉内容工作流 | `CONFIRMED` |
-| Current stage | Implementation；TASK-001、TASK-002、TASK-004、TASK-003、TASK-005、TASK-006、TASK-007、TASK-008、TASK-009、TASK-010 foundation、TASK-011 and MAINT-001 verified complete；completed-task implementation authority is `NONE`；reviewed-native pure foundation is DONE under §0.8 with authority NONE; later TASK-012+ behavior remains unauthorized | `FACT / DECISION` |
+| Current stage | Implementation；TASK-001、TASK-002、TASK-004、TASK-003、TASK-005、TASK-006、TASK-007、TASK-008、TASK-009、TASK-010 foundation、TASK-011 and MAINT-001 verified complete；completed-task implementation authority is `NONE`；reviewed-native pure foundation is DONE under §0.8 with authority NONE; PLAN_FOUNDATION is limited to non-runnable candidates and accounting under §0.7. No runtime authority is granted | `FACT / DECISION` |
 
 ### 0.5 Stable verification identifiers
 
@@ -187,18 +187,22 @@ both finite batches are complete. ADR-0021 now replaces that immediate route wit
 the reviewed-native admission-foundation start draft, not another memory probe or
 VM selection. No production TASK-012 start or qualified backend follows from it.
 Pure business foundations remain technically independent and retain their contracts.
-When resumed, TASK-015 PLAN_FOUNDATION retains its original output obligations.
 The start gate MUST choose exactly one output contract: a non-runnable
 plan candidate, or a canonical ExecutionPlan resolved from an explicit typed catalog.
-The choice remains OPEN until that gate: candidate-only output must be a distinct
-type, not a partially populated ExecutionPlan. Canonical output requires bounded,
+In particular, candidate-only output must be a distinct type, not a partially populated ExecutionPlan.
+The accepted TASK-015 PLAN_FOUNDATION gate selects only the non-runnable
+`PlanCandidate`. [The v0.1.1 contract](../proposals/TASK-015-PLAN-FOUNDATION.md)
+§§1–6 fixes the typed inputs, error order, independent scope, tests and limits for
+one synchronous call. The distinct candidate is immutable and conveys no authority.
+Only TASK-009 is required. The caller supplies an untrusted bounded catalog, never
+proof of availability or grants. AC-112, AC-113 and AC-114 apply to this scope.
+The later RUN_INTEGRATION gate retains §8.3. Canonical output requires bounded,
 validated catalog inputs and deterministic resolution of provider/plugin/version/
 package digest/runtime dependencies consistent with §8.3; placeholders or invented
 digests are forbidden. The gate must define catalog provenance, completeness,
 resolution failures and tests; resolved intent never grants execution authority or
 replaces runtime reauthorization. No production provider selection is inferred.
-New stable AC/TEST IDs and finite budgets
-must be accepted in that start gate under §0.5. Accounting follows these stages:
+Every scoped start requires stable AC/TEST IDs and finite budgets under §0.5. Accounting follows these stages:
 
 - Before the first scoped start, define the accounting contract, file scope and negative-test obligations; the accounting implementation need not exist.
 - Implement and test the accounting during the first scoped implementation.
@@ -3015,7 +3019,43 @@ And DONE revokes implementation authority without completing TASK-013
 And both lifecycle states and the legacy absent-scope route remain testable.
 ```
 
+### 19.15 TASK-015 pure planning
+
+```gherkin
+AC-112
+Given typed project, work, recipe, exact asset revisions and an explicit capability catalog
+When validating all raw counts, byte budgets, shapes, contexts, direct edges, ports and parameters
+Then reject invalid inputs in the contract's fixed priority, independent of input order
+And expose neither caller text nor a partial candidate on failure.
+
+AC-113
+Given a valid bounded graph
+When resolving a plan candidate
+Then emit an immutable owned snapshot using the smallest ready step ID on each iteration
+And retain exact versions, revision pairs and used descriptors only, independent of input order
+And reject any cycle without issuing an ExecutionPlan, a Run or authority.
+
+AC-114
+Given the optional planning ledger, the existing lifecycle and the task table
+When evaluating the effective scope
+Then require TASK-009 DONE, enforce the exact scope and the single applicable action
+And reject overreach, malformed or reused evidence and parent completion
+And retain previous obligations and non-execution boundaries.
+```
+
 ## 20. Testing Requirements
+
+### TASK-015 pure planning test registry
+
+| ID | Obligation | Owner / evidence |
+|---|---|---|
+| `TEST-PLAN-INPUT-001` | AC-112, counts, budgets, all input classes and rejection precedence | TASK-015 pure scope, `cargo test --locked --offline -p mengxia-domain --test plan_candidate validate_inputs -- --exact` |
+| `TEST-PLAN-GRAPH-001` | AC-113, deterministic topology, cycles, revisions, snapshots and private fields | TASK-015 pure scope, `cargo test --locked --offline -p mengxia-domain --test plan_candidate deterministic_graph -- --exact` and `cargo test --locked --offline -p mengxia-domain --doc` |
+| `TEST-PLAN-ACCOUNTING-001` | AC-114, independent scope, old and combined routes, evidence and module boundary | TASK-015 pure scope, `cargo test --locked --offline -p mengxia-testkit --test document_traceability plan_foundation_accounting_is_closed -- --exact` |
+
+The complete plan_candidate target and document_traceability must also pass without filters.
+The existing workspace all-targets and domain Doc-tests include these tests. Keep named logs.
+Zero matches, ignored tests or historical executions cannot prove a current result.
 
 ### Broker foundation test registry
 
