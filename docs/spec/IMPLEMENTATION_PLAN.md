@@ -2,12 +2,12 @@
 title: "梦夏（MengXia）实施计划"
 project: "梦夏 / MengXia"
 document_role: "Living Implementation Plan"
-status: "PLAN_FOUNDATION_IN_PROGRESS"
-version: "0.3.89"
+status: "PLAN_FOUNDATION_DONE"
+version: "0.3.90"
 date: "2026-12-27"
 language: "zh-CN"
-source_of_truth: "IMPLEMENTATION_SPEC.md v1.1.66"
-review: "IMPLEMENTATION_REVIEW.md v1.1.88"
+source_of_truth: "IMPLEMENTATION_SPEC.md v1.1.67"
+review: "IMPLEMENTATION_REVIEW.md v1.1.89"
 ---
 
 # 梦夏（MengXia）实施计划
@@ -29,11 +29,16 @@ Task 不得仅因文件存在或 happy-path 通过而标记 `DONE`。每个 task
 
 ### 当前行动
 
-CURRENT_PROJECT_NEXT_ACTION: COMPLETE_PLAN_FOUNDATION
+CURRENT_PROJECT_NEXT_ACTION: DRAFT_REVIEWED_EXECUTION_PROFILE_GATE
 
-**2026-12-27 · TASK-015 纯内存规划。** 按[已接受合同](../proposals/TASK-015-PLAN-FOUNDATION.md)
-及[生命周期记录](task-lifecycle-records.toml)验收不可运行的 `PlanCandidate` 与独立记账。
-完整 TASK-015 仍为 PENDING。严格 TASK-012 仍为 BLOCKED，不授予产品权限。
+**纯规划验收完成（2026-12-27）。** [PR #28](https://github.com/XiaTian-X/MengXia/pull/28)
+和[合并后 main](https://github.com/XiaTian-X/MengXia/actions/runs/52109233537) 的独立证据已核对。
+[验收记录](../proposals/TASK-015-PLAN-FOUNDATION.md#plan-foundation-acceptance)只覆盖 AC-112 至 AC-114。
+[台账](task-lifecycle-records.toml)中 PLAN_FOUNDATION 已完成，实施权限收回为 NONE。
+完整 TASK-015 仍为 PENDING，严格 TASK-012 仍为 BLOCKED，产品权限 NONE。
+后续仅起草并审查受控执行范围的准入合同。不得从纯规划验收推导执行或产品权限。
+
+**纯规划启动记录（历史）。** 表中权限仅适用于当时的启动阶段。
 
 | 启动项 | 约束 |
 |---|---|
@@ -386,7 +391,7 @@ MAINT-002 的 DONE / NONE 记录、ADR-0015 执行图和所有产品 task 的既
 
 Current plan state: see [the active scope](#current-action) and [lifecycle records](task-lifecycle-records.toml). TASK-001, TASK-002,
 TASK-004, TASK-003, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-010 foundation, TASK-011 and MAINT-001 are verified complete.
-Specification v1.1.66, ADR-0008 and
+Specification v1.1.67, ADR-0008 and
 accepted TASK-006 proposal v0.2.2 retain the Asset domain, durable command/event
 persistence and immutable migration 0001 contract plus reviewed formal run
 `33257331689`. ADR-0009 and accepted TASK-007 proposal v0.1.4 retain the completed

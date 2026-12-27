@@ -3,7 +3,7 @@ title: "梦夏（MengXia）决策日志"
 project: "梦夏 / MengXia"
 document_role: "Decision Log and ADR Index"
 status: "ACTIVE"
-version: "0.3.81"
+version: "0.3.82"
 date: "2026-12-27"
 language: "zh-CN"
 ---
@@ -16,6 +16,13 @@ language: "zh-CN"
 `IMPLEMENTATION_SPEC.md` 为主要 Source of Truth。
 
 ## 已接受的基线决策
+
+### TASK-015 纯规划范围验收（2026-12-27）
+
+用户授权合并 PR #28 并核验合并后的 main。按规范 §0.7、ADR-0020 和
+[合同 §7](../proposals/TASK-015-PLAN-FOUNDATION.md#plan-foundation-acceptance)确认
+不可运行的候选及独立记账通过，撤销 PLAN_FOUNDATION_ONLY。保留原始启动样本。
+TASK-015 父任务仍为 PENDING，不改变运行时解析、执行资格或产品权限。
 
 ### TASK-015 纯规划范围 · 2026-12-27
 
